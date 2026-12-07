@@ -1,0 +1,13 @@
+.git
+.github
+**/node_modules
+**/__pycache__
+**/.venv
+.env
+apps/desktop
+apps/agent
+packages
+ml
+evals
+docs
+examples

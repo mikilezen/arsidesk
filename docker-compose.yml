@@ -1,0 +1,22 @@
+services:
+  cloud:
+    build:
+      context: .
+      dockerfile: apps/cloud/Dockerfile
+    env_file: .env
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: arsidesk
+      POSTGRES_PASSWORD: change-me
+      POSTGRES_DB: arsidesk
+    ports:
+      - "5432:5432"
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+volumes:
+  dbdata:

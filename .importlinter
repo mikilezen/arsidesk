@@ -1,0 +1,25 @@
+[importlinter]
+root_packages =
+    arsidesk
+    arsidesk_cua
+
+[importlinter:contract:only-executor-uses-cua]
+name = Only executor may import cua
+type = forbidden
+source_modules =
+    arsidesk.agent
+    arsidesk.llm
+    arsidesk.classifier
+    arsidesk.policy
+    arsidesk.memory
+    arsidesk.trace
+forbidden_modules =
+    arsidesk_cua
+
+[importlinter:contract:cua-is-standalone]
+name = cua must not import the agent app
+type = forbidden
+source_modules =
+    arsidesk_cua
+forbidden_modules =
+    arsidesk
