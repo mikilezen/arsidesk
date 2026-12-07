@@ -1,0 +1,60 @@
+# ---------- Secrets ----------
+.env
+env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# ---------- Node / Electron ----------
+node_modules/
+out/
+release/
+*.log
+apps/desktop/node_modules
+apps/desktop/dist
+# ---------- Local data (privacy: never commit) ----------
+*.db
+*.sqlite
+*.sqlite3
+traces/
+screenshots/
+.arsidesk/
+
+# ---------- ML ----------
+ml/models/
+*.onnx
+*.pt
+*.joblib
+*.pkl
+ml/data/raw/
+
+# ---------- Docker ----------
+docker-compose.override.yml
+dbdata/
+
+# ---------- Office temp files ----------
+~$*
+*.tmp
+
+# ---------- Editors / OS ----------
+.vscode/
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
