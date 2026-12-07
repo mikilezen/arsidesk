@@ -76,20 +76,6 @@ flowchart TD
 
 Electron desktop app, Python agent, Pydantic, Windows UI Automation, OpenAI and Google Gemini models.
 
-## Test plan
-
-The prototype will be tested on 20 prepared desktop tasks. The goal is at least 18 completed, and zero actions run without the required approval. These are targets, not results.
-
-## Team
-
-Final-year project, Department of Information Technology, Arsi University. Advisor: Mr. Sadik Abas.
-
-- Mikiyas Zenebe
-- Abreham Shifera Wude
-- Kuma Abiyo Kebene
-- Betel Gadisa Demise
-- Yusuf Hashim Tibeso
-
 ## License
 
 MIT. See [LICENSE](LICENSE).
