@@ -19,12 +19,14 @@ interface SidebarProps {
   onNavigate: (page: PageId) => void;
   onFocusSearch: () => void;
   onSelectExample?: (prompt: string) => void;
+  sidebarWidth: number;
+  onSidebarWidthChange: (next: number | ((prev: number) => number)) => void;
 }
 
-const DEFAULT_WIDTH = 244;
-const COLLAPSED_WIDTH = 60;
+export const DEFAULT_SIDEBAR_WIDTH = 244;
+export const COLLAPSED_SIDEBAR_WIDTH = 60;
 const MIN_EXPANDED_WIDTH = 90;
-const HALF_COLLAPSE_POINT = (DEFAULT_WIDTH + COLLAPSED_WIDTH) / 2; // 152px
+const HALF_COLLAPSE_POINT = (DEFAULT_SIDEBAR_WIDTH + COLLAPSED_SIDEBAR_WIDTH) / 2; // 152px
 const MAX_WIDTH = 340;
 
 export function Sidebar({
@@ -32,10 +34,11 @@ export function Sidebar({
   onNavigate,
   onFocusSearch,
   onSelectExample,
+  sidebarWidth,
+  onSidebarWidthChange,
 }: SidebarProps) {
   const [workspaceOpen, setWorkspaceOpen] = useState(true);
   const [examplesOpen, setExamplesOpen] = useState(true);
-  const [sidebarWidth, setSidebarWidth] = useState(DEFAULT_WIDTH);
   const [isResizing, setIsResizing] = useState(false);
 
   const isCollapsed = sidebarWidth < MIN_EXPANDED_WIDTH;
@@ -45,13 +48,13 @@ export function Sidebar({
     if (!isResizing) return;
 
     const handleMouseMove = (e: MouseEvent) => {
-      const nextWidth = Math.max(COLLAPSED_WIDTH, Math.min(MAX_WIDTH, e.clientX));
-      setSidebarWidth(nextWidth);
+      const nextWidth = Math.max(COLLAPSED_SIDEBAR_WIDTH, Math.min(MAX_WIDTH, e.clientX));
+      onSidebarWidthChange(nextWidth);
     };
 
     const handleMouseUp = () => {
-      setSidebarWidth((prev) => {
-        if (prev < HALF_COLLAPSE_POINT) return COLLAPSED_WIDTH;
+      onSidebarWidthChange((prev) => {
+        if (prev < HALF_COLLAPSE_POINT) return COLLAPSED_SIDEBAR_WIDTH;
         if (prev < MIN_EXPANDED_WIDTH) return MIN_EXPANDED_WIDTH;
         return prev;
       });
@@ -69,11 +72,11 @@ export function Sidebar({
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mouseup', handleMouseUp);
     };
-  }, [isResizing]);
+  }, [isResizing, onSidebarWidthChange]);
 
   const toggleCollapse = () => {
-    setSidebarWidth((prev) =>
-      prev <= COLLAPSED_WIDTH ? DEFAULT_WIDTH : COLLAPSED_WIDTH
+    onSidebarWidthChange((prev) =>
+      prev <= COLLAPSED_SIDEBAR_WIDTH ? DEFAULT_SIDEBAR_WIDTH : COLLAPSED_SIDEBAR_WIDTH
     );
   };
 
@@ -114,7 +117,7 @@ export function Sidebar({
             <button
               type="button"
               className="compose-btn"
-              onClick={() => onNavigate('new-task')}
+              onClick={() => window.arsideskWindow?.enterMiniDesk()}
               title="New task (N)"
               aria-label="New task"
             >
@@ -138,7 +141,7 @@ export function Sidebar({
           <button
             type="button"
             className="compose-btn"
-            onClick={() => onNavigate('new-task')}
+            onClick={() => window.arsideskWindow?.enterMiniDesk()}
             title="New task (N)"
             aria-label="New task"
           >
