@@ -10,6 +10,7 @@ export interface WindowControlsApi {
   restoreMain: () => void;
   sendFromMini: (text: string) => void;
   onMiniTaskSubmitted: (callback: (text: string) => void) => () => void;
+  selectWorkspaceFolder: () => Promise<string | null>;
 }
 
 const windowControlsApi: WindowControlsApi = {
@@ -38,6 +39,7 @@ const windowControlsApi: WindowControlsApi = {
       ipcRenderer.removeListener('window:main-task-submitted', listener);
     };
   },
+  selectWorkspaceFolder: () => ipcRenderer.invoke('window:select-workspace-folder'),
 };
 
 contextBridge.exposeInMainWorld('arsideskWindow', windowControlsApi);
