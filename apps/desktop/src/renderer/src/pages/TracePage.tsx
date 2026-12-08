@@ -101,7 +101,7 @@ export function TracePage({
             </div>
 
             <div className="trace-actions-bar">
-              <button type="button" className="btn-primary" onClick={handleCopy}>
+              <button type="button" className="btn-primary in-0" onClick={handleCopy}>
                 {copiedId === selectedTrace.id ? (
                   <>
                     <IconCheck size={13} />
