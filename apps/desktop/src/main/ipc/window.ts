@@ -11,12 +11,14 @@ const WINDOW_CHANNELS = {
   miniSend: 'window:mini-send',
   mainTaskSubmitted: 'window:main-task-submitted',
   selectWorkspaceFolder: 'window:select-workspace-folder',
+  resizeMiniDesk: 'window:resize-mini-desk',
 } as const;
 
 interface WindowIpcCallbacks {
   onEnterMiniDesk: () => void;
   onRestoreMain: () => void;
   onMiniSend: (text: string) => void;
+  onResizeMiniDesk: (height: number) => void;
 }
 
 export function registerWindowIpc(
@@ -31,6 +33,7 @@ export function registerWindowIpc(
   ipcMain.removeAllListeners(WINDOW_CHANNELS.enterMiniDesk);
   ipcMain.removeAllListeners(WINDOW_CHANNELS.restoreMain);
   ipcMain.removeAllListeners(WINDOW_CHANNELS.miniSend);
+  ipcMain.removeAllListeners(WINDOW_CHANNELS.resizeMiniDesk);
 
   ipcMain.on(WINDOW_CHANNELS.minimize, () => {
     mainWindow.minimize();
@@ -58,6 +61,10 @@ export function registerWindowIpc(
 
   ipcMain.on(WINDOW_CHANNELS.miniSend, (_event, text: string) => {
     callbacks.onMiniSend(text);
+  });
+
+  ipcMain.on(WINDOW_CHANNELS.resizeMiniDesk, (_event, height: number) => {
+    callbacks.onResizeMiniDesk(height);
   });
 
   ipcMain.handle(WINDOW_CHANNELS.isMaximized, () => mainWindow.isMaximized());
