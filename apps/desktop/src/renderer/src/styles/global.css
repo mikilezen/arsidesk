@@ -100,6 +100,53 @@ button {
   letter-spacing: 0.2px;
 }
 
+.titlebar-nav-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 4px;
+  -webkit-app-region: no-drag;
+}
+
+.titlebar-nav-btn {
+  width: 24px;
+  height: 22px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease, opacity 120ms ease, transform 120ms ease;
+}
+
+.titlebar-nav-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.titlebar-nav-btn:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.titlebar-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.sidebar-toggle-fill {
+  opacity: 0.85;
+  transform-origin: 2.65px 8px;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.sidebar-toggle-fill.collapsed {
+  opacity: 0;
+  transform: scaleX(0.2);
+}
+
 .window-controls {
   display: flex;
   align-items: center;
@@ -333,12 +380,12 @@ button {
 }
 
 .nav-item:hover {
-  background: var(--bg-hover);
-  color: var(--text-primary);
+    color: var(--text-primary);
+    background: var(--bg-nav-active);
 }
 
 .nav-item.active {
-  background: var(--bg-nav-active);
+    background: var(--bg-hover);
   color: var(--text-primary);
 }
 
@@ -423,7 +470,7 @@ button {
   flex: 1;
   min-height: 0;
   background: var(--bg-panel);
-  border: 1px solid var(--border-hairline);
+  border: .1px solid var(--border-hairline);
   border-radius: 13px;
   display: flex;
   flex-direction: column;
@@ -454,6 +501,30 @@ button {
 
 .breadcrumb-root {
   color: var(--text-muted);
+}
+
+.breadcrumb-button {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 5px;
+  /* border: 1px solid var(--border-hairline); */
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.breadcrumb-button:hover {
+  background: var(--bg-hover, rgba(255, 255, 255, 0.06));
+  border-color: var(--border-subtle, var(--border-hairline));
+  color: var(--text-primary);
+}
+
+.breadcrumb-button:focus-visible {
+  outline: 1.5px solid var(--accent, #5b8cff);
+  outline-offset: 2px;
 }
 
 .breadcrumb-sep {
