@@ -11,6 +11,7 @@ interface ArsiDeskWindowApi {
   sendFromMini: (text: string) => void;
   onMiniTaskSubmitted: (callback: (text: string) => void) => () => void;
   selectWorkspaceFolder: () => Promise<string | null>;
+  resizeMiniDesk: (height: number) => void;
 }
 
 declare global {
