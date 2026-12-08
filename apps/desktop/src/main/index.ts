@@ -1,33 +1,23 @@
 import { app, BrowserWindow } from 'electron';
+import os from 'node:os';
 import path from 'node:path';
+import { createMainWindow } from './window';
 
-function createWindow(): void {
-    const mainWindow = new BrowserWindow({
-        width: 1100,
-        height: 750,
-        webPreferences: {
-            contextIsolation: true,
-            nodeIntegration: false
-        }
-    });
-
-    void mainWindow.loadFile(
-        path.join(__dirname, '../../src/renderer/index.html')
-    );
-}
+app.commandLine.appendSwitch('disable-gpu-shader-disk-cache');
+app.setPath('sessionData', path.join(os.tmpdir(), 'arsidesk-desktop-session'));
 
 app.whenReady().then(() => {
-    createWindow();
+  createMainWindow();
 
-    app.on('activate', () => {
-        if (BrowserWindow.getAllWindows().length === 0) {
-            createWindow();
-        }
-    });
+  app.on('activate', () => {
+    if (BrowserWindow.getAllWindows().length === 0) {
+      createMainWindow();
+    }
+  });
 });
 
 app.on('window-all-closed', () => {
-    if (process.platform !== 'darwin') {
-        app.quit();
-    }
+  if (process.platform !== 'darwin') {
+    app.quit();
+  }
 });
