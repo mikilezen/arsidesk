@@ -1,0 +1,115 @@
+import type { AppSettings, SupportedLanguage, ThemeMode } from '../types';
+
+interface SettingsPageProps {
+  settings: AppSettings;
+  onUpdateSettings: (patch: Partial<AppSettings>) => void;
+}
+
+const LANGUAGES: SupportedLanguage[] = ['English', 'Amharic', 'Afaan Oromoo', 'Tigrinya'];
+
+export function SettingsPage({ settings, onUpdateSettings }: SettingsPageProps) {
+  return (
+    <div className="panel-body">
+      <div className="panel-scroll">
+        <div className="content-column">
+          <h1 className="page-title">Settings</h1>
+          <p className="page-subtitle">
+            Configure appearance, input language, model provider, and action safeguards.
+          </p>
+
+          <h2 className="section-heading">Appearance</h2>
+          <div className="settings-group">
+            <div className="settings-row">
+              <div>
+                <div className="settings-label">Theme</div>
+                <div className="settings-desc">
+                  Switch between Linear-native Dark and Light surfaces.
+                </div>
+              </div>
+              <div className="segmented-control" role="group" aria-label="Theme">
+                {(['dark', 'light'] as ThemeMode[]).map((mode) => (
+                  <button
+                    key={mode}
+                    type="button"
+                    className={`segment-btn ${settings.theme === mode ? 'active' : ''}`}
+                    onClick={() => onUpdateSettings({ theme: mode })}
+                  >
+                    {mode === 'dark' ? 'Dark' : 'Light'}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <h2 className="section-heading">Language &amp; Model</h2>
+          <div className="settings-group">
+            <div className="settings-row">
+              <div>
+                <div className="settings-label">Instruction language</div>
+                <div className="settings-desc">
+                  Supported text and voice input language.
+                </div>
+              </div>
+              <select
+                className="select-input"
+                aria-label="Instruction language"
+                value={settings.language}
+                onChange={(e) =>
+                  onUpdateSettings({ language: e.target.value as SupportedLanguage })
+                }
+              >
+                {LANGUAGES.map((lang) => (
+                  <option key={lang} value={lang}>
+                    {lang}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="settings-row">
+              <div>
+                <div className="settings-label">Language model provider</div>
+                <div className="settings-desc">
+                  Provider used by the task planner.
+                </div>
+              </div>
+              <div className="segmented-control" role="group" aria-label="Model provider">
+                {(['OpenAI', 'Gemini'] as const).map((provider) => (
+                  <button
+                    key={provider}
+                    type="button"
+                    className={`segment-btn ${settings.provider === provider ? 'active' : ''}`}
+                    onClick={() => onUpdateSettings({ provider })}
+                  >
+                    {provider}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <h2 className="section-heading">Policy &amp; Safety</h2>
+          <div className="settings-group">
+            <div className="settings-row">
+              <div>
+                <div className="settings-label">Allow Replace / Delete actions</div>
+                <div className="settings-desc">
+                  Disabled by default. Even when enabled, each action requires individual approval.
+                </div>
+              </div>
+              <button
+                type="button"
+                className={`btn-secondary`}
+                onClick={() =>
+                  onUpdateSettings({ allowReplaceDelete: !settings.allowReplaceDelete })
+                }
+              >
+                {settings.allowReplaceDelete ? 'Enabled (Approval required)' : 'Disabled'}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
