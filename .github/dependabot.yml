@@ -4,6 +4,18 @@ updates:
     directory: /apps/agent
     schedule:
       interval: weekly
+  - package-ecosystem: pip
+    directory: /apps/cloud
+    schedule:
+      interval: weekly
+  - package-ecosystem: pip
+    directory: /packages/cua
+    schedule:
+      interval: weekly
+  - package-ecosystem: docker
+    directory: /apps/cloud
+    schedule:
+      interval: weekly
   - package-ecosystem: npm
     directory: /apps/desktop
     schedule:
