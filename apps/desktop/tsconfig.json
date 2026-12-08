@@ -11,5 +11,5 @@
     "types": ["node"],
     "noEmitOnError": true
   },
-  "include": ["src/main/**/*.ts"]
+  "include": ["src/main/**/*.ts", "src/preload/**/*.ts"]
 }
