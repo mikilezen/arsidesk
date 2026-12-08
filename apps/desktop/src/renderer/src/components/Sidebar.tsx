@@ -97,7 +97,8 @@ export function Sidebar({
           {showBrandText && (
             <>
               <span className="brand-name">arsidesk</span>
-              <span className="micro-badge">beta</span>
+              {/* <span className="micro-badge">beta</span> */}
+              <span className="micro-badge">alpha</span>
               <IconChevronDown size={12} />
             </>
           )}
