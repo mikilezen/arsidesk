@@ -1,4 +1,4 @@
-import { BrowserWindow, ipcMain } from 'electron';
+import { BrowserWindow, dialog, ipcMain } from 'electron';
 
 const WINDOW_CHANNELS = {
   minimize: 'window:minimize',
@@ -10,6 +10,7 @@ const WINDOW_CHANNELS = {
   restoreMain: 'window:restore-main',
   miniSend: 'window:mini-send',
   mainTaskSubmitted: 'window:main-task-submitted',
+  selectWorkspaceFolder: 'window:select-workspace-folder',
 } as const;
 
 interface WindowIpcCallbacks {
@@ -23,6 +24,7 @@ export function registerWindowIpc(
   callbacks: WindowIpcCallbacks
 ): void {
   ipcMain.removeHandler(WINDOW_CHANNELS.isMaximized);
+  ipcMain.removeHandler(WINDOW_CHANNELS.selectWorkspaceFolder);
   ipcMain.removeAllListeners(WINDOW_CHANNELS.minimize);
   ipcMain.removeAllListeners(WINDOW_CHANNELS.toggleMaximize);
   ipcMain.removeAllListeners(WINDOW_CHANNELS.close);
@@ -59,6 +61,17 @@ export function registerWindowIpc(
   });
 
   ipcMain.handle(WINDOW_CHANNELS.isMaximized, () => mainWindow.isMaximized());
+
+  ipcMain.handle(WINDOW_CHANNELS.selectWorkspaceFolder, async () => {
+    const result = await dialog.showOpenDialog(mainWindow, {
+      title: 'Choose workspace folder',
+      properties: ['openDirectory'],
+    });
+    if (result.canceled || result.filePaths.length === 0) {
+      return null;
+    }
+    return result.filePaths[0];
+  });
 
   const notifyMaximized = () => {
     if (!mainWindow.isDestroyed()) {
