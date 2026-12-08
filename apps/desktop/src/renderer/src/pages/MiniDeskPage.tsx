@@ -1,10 +1,44 @@
-import { useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { IconArrowUp, IconNewTask } from '../components/Icons';
+
+const MINI_MIN_HEIGHT = 112;
+const MINI_MAX_HEIGHT = 240;
+const TEXTAREA_MIN_HEIGHT = 22;
+const TEXTAREA_MAX_HEIGHT = 136;
 
 export function MiniDeskPage() {
   const [text, setText] = useState('');
   const [contexts, setContexts] = useState<string[]>([]);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const contextsRef = useRef<HTMLDivElement>(null);
+  const footerRef = useRef<HTMLDivElement>(null);
+  const lastHeightRef = useRef<number>(MINI_MIN_HEIGHT);
+
+  useLayoutEffect(() => {
+    const textarea = textareaRef.current;
+    if (!textarea) return;
+
+    const prevScrollTop = textarea.scrollTop;
+    textarea.style.height = '0px';
+    const contentHeight = Math.max(TEXTAREA_MIN_HEIGHT, textarea.scrollHeight);
+    const clampedTextareaHeight = Math.min(contentHeight, TEXTAREA_MAX_HEIGHT);
+    textarea.style.height = `${clampedTextareaHeight}px`;
+    textarea.scrollTop = prevScrollTop;
+
+    const contextsHeight = contextsRef.current ? contextsRef.current.offsetHeight + 6 : 0;
+    const footerHeight = footerRef.current ? footerRef.current.offsetHeight : 36;
+    // 24px shell padding + 24px card padding + 2px card border
+    const chromeHeight = 50 + contextsHeight + footerHeight;
+    const desiredHeight = Math.max(
+      MINI_MIN_HEIGHT,
+      Math.min(MINI_MAX_HEIGHT, chromeHeight + clampedTextareaHeight)
+    );
+    if (desiredHeight !== lastHeightRef.current) {
+      lastHeightRef.current = desiredHeight;
+      window.arsideskWindow?.resizeMiniDesk(desiredHeight);
+    }
+  }, [text, contexts]);
 
   const handleSend = () => {
     const trimmed = text.trim();
@@ -32,10 +66,28 @@ export function MiniDeskPage() {
   return (
     <div className="mini-desk-shell">
       <div className="mini-desk-card">
+        {contexts.length > 0 && (
+          <div ref={contextsRef} className="mini-desk-contexts">
+            {contexts.map((ctx) => (
+              <button
+                key={ctx}
+                type="button"
+                className="context-chip"
+                onClick={() => setContexts((prev) => prev.filter((c) => c !== ctx))}
+              >
+                <span>{ctx}</span>
+                <span aria-hidden="true">×</span>
+              </button>
+            ))}
+          </div>
+        )}
+
         <div className="mini-desk-top">
           <textarea
+            ref={textareaRef}
             className="mini-desk-textarea"
             placeholder="Type to talk"
+            rows={1}
             value={text}
             onChange={(e) => setText(e.target.value)}
             onKeyDown={handleKeyDown}
@@ -60,23 +112,7 @@ export function MiniDeskPage() {
           </button>
         </div>
 
-        {contexts.length > 0 && (
-          <div className="mini-desk-contexts">
-            {contexts.map((ctx) => (
-              <button
-                key={ctx}
-                type="button"
-                className="context-chip"
-                onClick={() => setContexts((prev) => prev.filter((c) => c !== ctx))}
-              >
-                <span>{ctx}</span>
-                <span aria-hidden="true">×</span>
-              </button>
-            ))}
-          </div>
-        )}
-
-        <div className="mini-desk-footer">
+        <div ref={footerRef} className="mini-desk-footer">
           <input
             ref={fileInputRef}
             type="file"
