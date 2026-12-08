@@ -2,13 +2,26 @@ import { BrowserWindow, Menu, screen } from 'electron';
 import path from 'node:path';
 import { registerWindowIpc } from './ipc/window';
 
-const MINI_WIDTH = 440;
-const MINI_HEIGHT = 172;
+const MINI_WIDTH = 340;
+const MINI_HEIGHT = 112;
+const MINI_MAX_HEIGHT = 240;
+const MINI_RESIZE_DURATION_MS = 120;
 const MINI_MARGIN = 20;
 const APP_ICON_PATH = path.join(__dirname, '../../../../assets/brand/arsidesk.ico');
 
 let mainWindowRef: BrowserWindow | null = null;
 let miniDeskWindowRef: BrowserWindow | null = null;
+let miniResizeTimer: NodeJS.Timeout | null = null;
+let miniAnchorX = 0;
+let miniAnchorBottomY = 0;
+let isMiniResizingProgrammatically = false;
+
+function stopMiniResizeAnimation(): void {
+  if (miniResizeTimer) {
+    clearInterval(miniResizeTimer);
+    miniResizeTimer = null;
+  }
+}
 
 function createMiniDeskWindow(): BrowserWindow {
   if (miniDeskWindowRef && !miniDeskWindowRef.isDestroyed()) {
@@ -20,6 +33,8 @@ function createMiniDeskWindow(): BrowserWindow {
   const { workArea } = screen.getPrimaryDisplay();
   const x = workArea.x + MINI_MARGIN;
   const y = workArea.y + workArea.height - MINI_HEIGHT - MINI_MARGIN;
+  miniAnchorX = x;
+  miniAnchorBottomY = y + MINI_HEIGHT;
 
   const miniWindow = new BrowserWindow({
     width: MINI_WIDTH,
@@ -50,7 +65,7 @@ function createMiniDeskWindow(): BrowserWindow {
   );
 
   miniWindow.on('moved', () => {
-    if (miniWindow.isDestroyed()) return;
+    if (miniWindow.isDestroyed() || isMiniResizingProgrammatically) return;
     const bounds = miniWindow.getBounds();
     const { workArea } = screen.getDisplayMatching(bounds);
     const clampedX = Math.min(
@@ -64,9 +79,12 @@ function createMiniDeskWindow(): BrowserWindow {
     if (clampedX !== bounds.x || clampedY !== bounds.y) {
       miniWindow.setPosition(clampedX, clampedY);
     }
+    miniAnchorX = clampedX;
+    miniAnchorBottomY = clampedY + bounds.height;
   });
 
   miniWindow.on('closed', () => {
+    stopMiniResizeAnimation();
     miniDeskWindowRef = null;
   });
 
@@ -123,6 +141,50 @@ export function createMainWindow(): BrowserWindow {
       if (mainWindowRef && !mainWindowRef.isDestroyed()) {
         mainWindowRef.webContents.send('window:main-task-submitted', text);
       }
+    },
+    onResizeMiniDesk: (requestedHeight: number) => {
+      if (!miniDeskWindowRef || miniDeskWindowRef.isDestroyed()) return;
+      const targetHeight = Math.round(
+        Math.max(MINI_HEIGHT, Math.min(MINI_MAX_HEIGHT, requestedHeight))
+      );
+      const startBounds = miniDeskWindowRef.getBounds();
+      if (startBounds.height === targetHeight && !miniResizeTimer) return;
+
+      stopMiniResizeAnimation();
+
+      const startHeight = startBounds.height;
+      const { workArea } = screen.getDisplayMatching(startBounds);
+      const startTime = Date.now();
+
+      miniResizeTimer = setInterval(() => {
+        if (!miniDeskWindowRef || miniDeskWindowRef.isDestroyed()) {
+          stopMiniResizeAnimation();
+          return;
+        }
+        const elapsed = Date.now() - startTime;
+        const progress = Math.min(1, elapsed / MINI_RESIZE_DURATION_MS);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const nextHeight = Math.round(
+          startHeight + (targetHeight - startHeight) * eased
+        );
+        const nextY = Math.max(workArea.y, miniAnchorBottomY - nextHeight);
+
+        isMiniResizingProgrammatically = true;
+        try {
+          miniDeskWindowRef.setBounds({
+            x: miniAnchorX,
+            y: nextY,
+            width: MINI_WIDTH,
+            height: nextHeight,
+          });
+        } finally {
+          isMiniResizingProgrammatically = false;
+        }
+
+        if (progress >= 1) {
+          stopMiniResizeAnimation();
+        }
+      }, 16);
     },
   });
 
