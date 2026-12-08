@@ -10,6 +10,7 @@ interface ArsiDeskWindowApi {
   restoreMain: () => void;
   sendFromMini: (text: string) => void;
   onMiniTaskSubmitted: (callback: (text: string) => void) => () => void;
+  selectWorkspaceFolder: () => Promise<string | null>;
 }
 
 declare global {
