@@ -4,6 +4,8 @@ import { IconSearch } from './Icons';
 
 interface LocationBarProps {
   activePage: PageId;
+  workspacePath: string | null;
+  onSelectWorkspace: () => void;
   detailLabel?: string;
   searchQuery: string;
   onSearchChange: (value: string) => void;
@@ -17,19 +19,42 @@ const PAGE_LABELS: Record<PageId, string> = {
   settings: 'Settings',
 };
 
+function getWorkspaceLabel(workspacePath: string | null): string {
+  if (!workspacePath) return 'Workspace';
+  const trimmed = workspacePath.replace(/[\\/]+$/, '');
+  if (!trimmed) return workspacePath;
+  const parts = trimmed.split(/[\\/]/).filter(Boolean);
+  return parts[parts.length - 1] ?? workspacePath;
+}
+
 export function LocationBar({
   activePage,
+  workspacePath,
+  onSelectWorkspace,
   detailLabel,
   searchQuery,
   onSearchChange,
   searchInputRef,
 }: LocationBarProps) {
   const showSearch = activePage === 'history' || activePage === 'traces';
+  const workspaceLabel = getWorkspaceLabel(workspacePath);
 
   return (
     <header className="location-bar">
       <div className="breadcrumbs">
-        <span className="breadcrumb-root">Workspace</span>
+        <button
+          type="button"
+          className="breadcrumb-root breadcrumb-button"
+          onClick={onSelectWorkspace}
+          title={workspacePath ?? 'Choose workspace folder'}
+          aria-label={
+            workspacePath
+              ? `Workspace folder: ${workspacePath}`
+              : 'Choose workspace folder'
+          }
+        >
+          {workspaceLabel}
+        </button>
         <span className="breadcrumb-sep">/</span>
         <span className="breadcrumb-current">{PAGE_LABELS[activePage]}</span>
         {detailLabel && (
