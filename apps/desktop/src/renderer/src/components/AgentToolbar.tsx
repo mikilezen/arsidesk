@@ -41,8 +41,7 @@ export function AgentToolbar() {
             >
               <span className="toolbar-dropdown-item-left">
                 <IconDesktop size={13} />
-                <span className="status-dot" aria-hidden="true" />
-                <span>ArsiDesk</span>
+                <span>Local</span>
               </span>
               <IconCheck size={12} />
             </button>
@@ -71,8 +70,7 @@ export function AgentToolbar() {
           title="Execution environment"
         >
           <IconDesktop size={13} />
-          <span className="status-dot" aria-hidden="true" />
-          <span>ArsiDesk</span>
+          <span>Local</span>
           <IconChevronDown size={11} />
         </button>
       </div>
