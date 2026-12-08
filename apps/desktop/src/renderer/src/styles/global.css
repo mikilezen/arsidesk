@@ -630,7 +630,7 @@ button {
   position: absolute;
   right: 0;
   bottom: 28px;
-  min-width: 330px;
+  min-width: 250px;
   padding: 4px;
   background: var(--bg-elevated);
   border: 1px solid var(--border-hairline);
@@ -832,7 +832,7 @@ button {
 .btn-primary:disabled {
   opacity: 0.5;
   cursor: not-allowed;
-}
+}.in-0 {width: 65px;border-radius: 6px;}
 
 .composer-submit-group {
   display: flex;
@@ -1302,7 +1302,9 @@ button {
 
 .mini-desk-textarea {
   flex: 1;
-  height: 100%;
+  min-height: 22px;
+  max-height: 136px;
+  overflow-y: auto;
   resize: none;
   border: none;
   outline: none;
@@ -1339,7 +1341,7 @@ button {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
   -webkit-app-region: no-drag;
 }
 
