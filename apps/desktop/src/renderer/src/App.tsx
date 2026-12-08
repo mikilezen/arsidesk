@@ -1,7 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { AgentToolbar } from './components/AgentToolbar';
 import { LocationBar } from './components/LocationBar';
-import { Sidebar } from './components/Sidebar';
+import {
+  COLLAPSED_SIDEBAR_WIDTH,
+  DEFAULT_SIDEBAR_WIDTH,
+  Sidebar,
+} from './components/Sidebar';
 import { WindowTitleBar } from './components/WindowTitleBar';
 import { useWindowShortcuts } from './hooks/useWindowShortcuts';
 import { HistoryPage } from './pages/HistoryPage';
@@ -35,6 +39,7 @@ function inferTool(text: string): AppToolName {
 }
 
 const SETTINGS_STORAGE_KEY = 'arsidesk:settings';
+const WORKSPACE_STORAGE_KEY = 'arsidesk:workspace';
 
 const DEFAULT_SETTINGS: AppSettings = {
   theme: 'dark',
@@ -53,15 +58,39 @@ function loadSettings(): AppSettings {
   }
 }
 
+function loadWorkspacePath(): string | null {
+  try {
+    return localStorage.getItem(WORKSPACE_STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+interface NavEntry {
+  page: PageId;
+  traceId: string | null;
+}
+
 export function App() {
-  const [activePage, setActivePage] = useState<PageId>('new-task');
+  const [navHistory, setNavHistory] = useState<NavEntry[]>([
+    { page: 'new-task', traceId: null },
+  ]);
+  const [navIndex, setNavIndex] = useState(0);
+  const [sidebarWidth, setSidebarWidth] = useState(DEFAULT_SIDEBAR_WIDTH);
   const [prompt, setPrompt] = useState('');
   const [contexts, setContexts] = useState<string[]>([]);
   const [historyItems, setHistoryItems] = useState<HistoryItem[]>([]);
   const [traces, setTraces] = useState<TraceItem[]>([]);
-  const [selectedTraceId, setSelectedTraceId] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [settings, setSettings] = useState<AppSettings>(loadSettings);
+  const [workspacePath, setWorkspacePath] = useState<string | null>(loadWorkspacePath);
+
+  const currentNav = navHistory[navIndex] ?? { page: 'new-task', traceId: null };
+  const activePage = currentNav.page;
+  const selectedTraceId = currentNav.traceId;
+  const isSidebarCollapsed = sidebarWidth < 90;
+  const canGoBack = navIndex > 0;
+  const canGoForward = navIndex < navHistory.length - 1;
 
   const searchInputRef = useRef<HTMLInputElement>(null);
 
@@ -88,9 +117,37 @@ export function App() {
     return () => window.removeEventListener('storage', handleStorage);
   }, []);
 
+  const navigateTo = (page: PageId, traceId: string | null = null) => {
+    const nextTraceId = page === 'traces' ? traceId : null;
+    if (currentNav.page === page && currentNav.traceId === nextTraceId) {
+      return;
+    }
+    setNavHistory((prev) => [
+      ...prev.slice(0, navIndex + 1),
+      { page, traceId: nextTraceId },
+    ]);
+    setNavIndex((prev) => prev + 1);
+  };
+
+  const handleGoBack = () => {
+    if (!canGoBack) return;
+    setNavIndex((prev) => prev - 1);
+  };
+
+  const handleGoForward = () => {
+    if (!canGoForward) return;
+    setNavIndex((prev) => prev + 1);
+  };
+
+  const handleToggleSidebar = () => {
+    setSidebarWidth((prev) =>
+      prev <= COLLAPSED_SIDEBAR_WIDTH ? DEFAULT_SIDEBAR_WIDTH : COLLAPSED_SIDEBAR_WIDTH
+    );
+  };
+
   const handleFocusSearch = () => {
     if (activePage !== 'history' && activePage !== 'traces') {
-      setActivePage('history');
+      navigateTo('history');
     }
     setTimeout(() => searchInputRef.current?.focus(), 0);
   };
@@ -98,17 +155,15 @@ export function App() {
   useWindowShortcuts({
     activePage,
     onFocusSearch: handleFocusSearch,
-    onNewTask: () => {
-      setSelectedTraceId(null);
-      setActivePage('new-task');
-    },
+    onNewTask: () => navigateTo('new-task'),
   });
 
   const handleNavigate = (page: PageId) => {
-    setActivePage(page);
-    if (page !== 'traces') {
-      setSelectedTraceId(null);
-    }
+    navigateTo(page);
+  };
+
+  const handleSelectTrace = (traceId: string | null) => {
+    navigateTo('traces', traceId);
   };
 
   const handleAddContext = (label: string) => {
@@ -189,6 +244,17 @@ export function App() {
     setSettings((prev) => ({ ...prev, ...patch }));
   };
 
+  const handleSelectWorkspace = async () => {
+    const selected = await window.arsideskWindow?.selectWorkspaceFolder();
+    if (!selected) return;
+    setWorkspacePath(selected);
+    try {
+      localStorage.setItem(WORKSPACE_STORAGE_KEY, selected);
+    } catch {
+      // Ignore storage errors
+    }
+  };
+
   const selectedTrace =
     activePage === 'traces' && selectedTraceId
       ? traces.find((t) => t.id === selectedTraceId)
@@ -203,18 +269,30 @@ export function App() {
 
   return (
     <div className="window-frame">
-      <WindowTitleBar title={selectedTrace ? 'Trace details' : TAB_TITLES[activePage]} />
+      <WindowTitleBar
+        title={selectedTrace ? 'Trace details' : TAB_TITLES[activePage]}
+        sidebarCollapsed={isSidebarCollapsed}
+        onToggleSidebar={handleToggleSidebar}
+        canGoBack={canGoBack}
+        canGoForward={canGoForward}
+        onGoBack={handleGoBack}
+        onGoForward={handleGoForward}
+      />
       <div className="app-shell">
         <Sidebar
           activePage={activePage}
           onNavigate={handleNavigate}
           onFocusSearch={handleFocusSearch}
+          sidebarWidth={sidebarWidth}
+          onSidebarWidthChange={setSidebarWidth}
         />
 
         <div className="workspace-column">
           <main className="main-panel">
             <LocationBar
               activePage={activePage}
+              workspacePath={workspacePath}
+              onSelectWorkspace={handleSelectWorkspace}
               detailLabel={selectedTrace?.title}
               searchQuery={searchQuery}
               onSearchChange={setSearchQuery}
@@ -241,7 +319,7 @@ export function App() {
               <TracePage
                 traces={traces}
                 selectedTraceId={selectedTraceId}
-                onSelectTrace={setSelectedTraceId}
+                onSelectTrace={handleSelectTrace}
                 searchQuery={searchQuery}
               />
             )}
