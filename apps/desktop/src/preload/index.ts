@@ -11,6 +11,7 @@ export interface WindowControlsApi {
   sendFromMini: (text: string) => void;
   onMiniTaskSubmitted: (callback: (text: string) => void) => () => void;
   selectWorkspaceFolder: () => Promise<string | null>;
+  resizeMiniDesk: (height: number) => void;
 }
 
 const windowControlsApi: WindowControlsApi = {
@@ -40,6 +41,7 @@ const windowControlsApi: WindowControlsApi = {
     };
   },
   selectWorkspaceFolder: () => ipcRenderer.invoke('window:select-workspace-folder'),
+  resizeMiniDesk: (height: number) => ipcRenderer.send('window:resize-mini-desk', height),
 };
 
 contextBridge.exposeInMainWorld('arsideskWindow', windowControlsApi);
