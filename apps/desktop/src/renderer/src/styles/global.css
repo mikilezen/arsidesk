@@ -814,7 +814,7 @@ button {
   height: 30px;
   width: 30px;
   border-radius: 9999px;
-  background: var(--accent-primary);
+  background: #00A6FF;
   color: #ffffff;
   font-size: 12px;
   line-height: 18px;
@@ -1375,7 +1375,7 @@ button {
   height: 28px;
   padding: 0;
   border-radius: 9999px;
-  background: var(--accent-primary);
+  background: #8000FF;
   color: #ffffff;
   font-size: 12px;
   line-height: 18px;
