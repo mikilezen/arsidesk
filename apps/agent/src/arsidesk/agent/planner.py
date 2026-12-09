@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+import logging
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Sequence
 
 from arsidesk.agent.schemas import ProposedAction
 from arsidesk.llm.router import LLMRouter
+
+logger = logging.getLogger(__name__)
 
 _PROMPTS_DIR = Path(__file__).resolve().parent / "prompts"
 _SKILLS_DIR = _PROMPTS_DIR / "skills"
@@ -37,9 +40,15 @@ def load_skill_prompt(app_name: Optional[str] = None, instruction: str = "") -> 
 class TaskPlanner:
     """Uses the selected LLMProvider to propose the next structured desktop action."""
 
-    def __init__(self, router: LLMRouter, provider_name: Optional[str] = None) -> None:
+    def __init__(
+        self,
+        router: LLMRouter,
+        provider_name: Optional[str] = None,
+        fallback_providers: Optional[Sequence[str]] = None,
+    ) -> None:
         self.router = router
         self.provider_name = provider_name
+        self.fallback_providers = list(fallback_providers or [])
         self.system_prompt = load_system_prompt()
 
     def propose_next_action(
@@ -51,17 +60,35 @@ class TaskPlanner:
         trace_events: List[Dict[str, Any]],
         app_name: Optional[str] = None,
     ) -> ProposedAction:
-        provider = self.router.get(self.provider_name)
         skill_prompt = load_skill_prompt(app_name=app_name, instruction=instruction)
         combined_prompt = (
             f"{self.system_prompt}\n\n{skill_prompt}".strip()
             if skill_prompt
             else self.system_prompt
         )
-        return provider.propose_action(
-            instruction=instruction,
-            observation=observation,
-            plan=plan,
-            trace_events=trace_events,
-            system_prompt=combined_prompt,
-        )
+        primary = (self.provider_name or self.router.default_provider).casefold()
+        candidates = [primary] + [
+            name.casefold() for name in self.fallback_providers if name.casefold() != primary
+        ]
+        last_exc: Optional[Exception] = None
+        for idx, name in enumerate(candidates):
+            provider = self.router.get(name)
+            try:
+                return provider.propose_action(
+                    instruction=instruction,
+                    observation=observation,
+                    plan=plan,
+                    trace_events=trace_events,
+                    system_prompt=combined_prompt,
+                )
+            except Exception as exc:
+                last_exc = exc
+                if idx + 1 < len(candidates):
+                    logger.warning(
+                        "LLM provider %r failed (%s); falling back to %r.",
+                        name,
+                        exc,
+                        candidates[idx + 1],
+                    )
+        assert last_exc is not None
+        raise last_exc

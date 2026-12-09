@@ -6,6 +6,8 @@ Implements the observe -> plan -> classify -> policy -> (approval / execute / st
 
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor, TimeoutError as FuturesTimeoutError
+import logging
 from typing import Any, Callable, Dict, Optional
 
 from arsidesk.agent.planner import TaskPlanner
@@ -34,6 +36,7 @@ except ImportError:  # pragma: no cover - fallback when langgraph is not install
 
 
 ApprovalCallback = Callable[[ProposedAction, PolicyDecision], bool]
+logger = logging.getLogger(__name__)
 
 
 class ArsiDeskGraph:
@@ -46,30 +49,69 @@ class ArsiDeskGraph:
         executor: ActionExecutor,
         policy_engine: Optional[PolicyEngine] = None,
         approval_callback: Optional[ApprovalCallback] = None,
+        observe_timeout: Optional[float] = 15.0,
     ) -> None:
         self.planner = planner
         self.executor = executor
         self.policy_engine = policy_engine or PolicyEngine()
         self.approval_callback = approval_callback
+        self.observe_timeout = observe_timeout
+
+    def _observe_with_timeout(self, *, app: Optional[str], light: bool) -> Dict[str, Any]:
+        if self.observe_timeout is None or self.observe_timeout <= 0:
+            return self.executor.observe(app=app, light=light)
+        pool = ThreadPoolExecutor(max_workers=1)
+        future = pool.submit(self.executor.observe, app=app, light=light)
+        try:
+            return future.result(timeout=self.observe_timeout)
+        finally:
+            pool.shutdown(wait=False, cancel_futures=True)
 
     def observe_node(self, state: AgentState) -> Dict[str, Any]:
+        step = state.get("iteration", 0) + 1
         app = None
         if state.get("proposed_action"):
             app = state["proposed_action"].get("app")
-        obs = self.executor.observe(app=app, light=False)
+        logger.info("[step %d] observe (app=%s, light=False)", step, app or "active")
+        try:
+            obs = self._observe_with_timeout(app=app, light=False)
+        except (FuturesTimeoutError, Exception) as exc:
+            logger.warning(
+                "[step %d] full observe failed/timed out (%s); falling back to light=True",
+                step,
+                exc,
+            )
+            try:
+                obs = self._observe_with_timeout(app=app, light=True)
+            except (FuturesTimeoutError, Exception) as light_exc:
+                logger.warning(
+                    "[step %d] light observe also failed (%s); continuing with empty observation",
+                    step,
+                    light_exc,
+                )
+                obs = {"structuredContent": {"current_state": {"ui": {"error": "observe_timeout", "detail": str(light_exc)}}}}
         payload = obs.get("structuredContent", obs) if isinstance(obs, dict) else {}
         return {
             "observation": payload.get("current_state", payload),
             "observation_id": payload.get("observation_id"),
-            "iteration": state.get("iteration", 0) + 1,
+            "iteration": step,
         }
 
     def plan_node(self, state: AgentState) -> Dict[str, Any]:
+        step = state.get("iteration", 1)
+        logger.info("[step %d] plan (proposing next action)", step)
         action = self.planner.propose_next_action(
             instruction=state["instruction"],
             observation=state.get("observation", {}),
             plan=state.get("plan", []),
             trace_events=state.get("trace_events", []),
+        )
+        logger.info(
+            "[step %d] plan -> %s.%s (done=%s)",
+            step,
+            action.app,
+            action.operation,
+            action.done,
         )
         return {
             "proposed_action": action.model_dump(),
@@ -77,11 +119,19 @@ class ArsiDeskGraph:
         }
 
     def classify_node(self, state: AgentState) -> Dict[str, Any]:
+        step = state.get("iteration", 1)
         action = ProposedAction.model_validate(state["proposed_action"])
         risk = classify_action(action)
+        logger.info(
+            "[step %d] classify -> category=%s risk=%.2f",
+            step,
+            risk.category.value,
+            risk.risk_score,
+        )
         return {"risk": risk.model_dump()}
 
     def policy_node(self, state: AgentState) -> Dict[str, Any]:
+        step = state.get("iteration", 1)
         action = ProposedAction.model_validate(state["proposed_action"])
         risk = RiskAssessment.model_validate(state["risk"])
         rejections = RejectionStore(state.get("rejected_signatures", []))
@@ -93,12 +143,15 @@ class ArsiDeskGraph:
                 authorized_scope=list(state["authorized_scope"]),
             ))
         decision = engine.evaluate(action, risk, rejections=rejections)
+        logger.info("[step %d] policy -> %s (%s)", step, decision.decision, decision.reason)
         return {"policy_decision": decision.model_dump()}
 
     def approval_node(self, state: AgentState) -> Dict[str, Any]:
+        step = state.get("iteration", 1)
         action = ProposedAction.model_validate(state["proposed_action"])
         decision = PolicyDecision.model_validate(state["policy_decision"])
         approved = self.approval_callback(action, decision) if self.approval_callback else False
+        logger.info("[step %d] approval -> approved=%s", step, approved)
         rejected = list(state.get("rejected_signatures", []))
         if not approved:
             store = RejectionStore(rejected)
@@ -126,8 +179,10 @@ class ArsiDeskGraph:
         }
 
     def execute_node(self, state: AgentState) -> Dict[str, Any]:
+        step = state.get("iteration", 1)
         action = ProposedAction.model_validate(state["proposed_action"])
         decision = PolicyDecision.model_validate(state["policy_decision"])
+        logger.info("[step %d] execute -> %s.%s", step, action.app, action.operation)
         result = self.executor.execute(
             action,
             decision,
@@ -136,15 +191,20 @@ class ArsiDeskGraph:
         return {"execution_result": result}
 
     def verify_node(self, state: AgentState) -> Dict[str, Any]:
+        step = state.get("iteration", 1)
         action = ProposedAction.model_validate(state["proposed_action"])
         verification = verify_execution(action, state.get("execution_result") or {})
+        logger.info("[step %d] verify -> verified=%s (%s)", step, verification.verified, verification.details)
         return {"verification": verification.model_dump()}
 
     def stop_node(self, state: AgentState) -> Dict[str, Any]:
+        step = state.get("iteration", 1)
         decision = state.get("policy_decision") or {}
+        reason = decision.get("reason", "Action stopped by policy.")
+        logger.info("[step %d] stop -> %s", step, reason)
         return {
             "status": "stopped",
-            "error": decision.get("reason", "Action stopped by policy."),
+            "error": reason,
             "verification": VerificationResult(
                 verified=False,
                 details=decision.get("reason", "Action denied or rejected."),
