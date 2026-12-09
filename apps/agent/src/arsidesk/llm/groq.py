@@ -27,6 +27,7 @@ class GroqProvider(LLMProvider):
         max_completion_tokens: int = 2048,
         top_p: float = 0.95,
         reasoning_effort: str = "default",
+        timeout: Optional[float] = None,
     ) -> None:
         self.model = model or os.getenv("ARSIDESK_GROQ_MODEL", "qwen/qwen3.8-27b")
         self._client = client
@@ -34,13 +35,14 @@ class GroqProvider(LLMProvider):
         self.max_completion_tokens = max_completion_tokens
         self.top_p = top_p
         self.reasoning_effort = reasoning_effort
+        self.timeout = timeout if timeout is not None else float(os.getenv("ARSIDESK_LLM_TIMEOUT", "30"))
 
     @property
     def client(self) -> Any:
         if self._client is None:
             from groq import Groq
 
-            self._client = Groq()
+            self._client = Groq(timeout=self.timeout)
         return self._client
 
     def propose_action(

@@ -24,17 +24,19 @@ class OpenAIProvider(LLMProvider):
         model: Optional[str] = None,
         client: Optional[Any] = None,
         temperature: float = 0.2,
+        timeout: Optional[float] = None,
     ) -> None:
         self.model = model or os.getenv("ARSIDESK_OPENAI_MODEL", "gpt-4.1-mini")
         self._client = client
         self.temperature = temperature
+        self.timeout = timeout if timeout is not None else float(os.getenv("ARSIDESK_LLM_TIMEOUT", "30"))
 
     @property
     def client(self) -> Any:
         if self._client is None:
             from openai import OpenAI
 
-            self._client = OpenAI()
+            self._client = OpenAI(timeout=self.timeout)
         return self._client
 
     def propose_action(

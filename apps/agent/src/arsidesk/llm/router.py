@@ -21,7 +21,7 @@ class LLMRouter:
     ) -> None:
         self._providers: Dict[str, LLMProvider] = dict(providers or {})
         self.default_provider = (
-            default_provider or os.getenv("ARSIDESK_LLM_PROVIDER", "gemini")
+            default_provider or os.getenv("ARSIDESK_LLM_PROVIDER", "groq")
         ).casefold()
 
     @classmethod
