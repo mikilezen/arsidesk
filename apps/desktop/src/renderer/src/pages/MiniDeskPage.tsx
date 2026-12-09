@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { IconArrowUp, IconNewTask } from '../components/Icons';
+import { IconArrowUp, IconMic, IconNewTask } from '../components/Icons';
+import { useDictation } from '../hooks/useDictation';
 
 const MINI_MIN_HEIGHT = 112;
 const MINI_MAX_HEIGHT = 240;
@@ -14,6 +15,10 @@ export function MiniDeskPage() {
   const contextsRef = useRef<HTMLDivElement>(null);
   const footerRef = useRef<HTMLDivElement>(null);
   const lastHeightRef = useRef<number>(MINI_MIN_HEIGHT);
+  const { isListening, isSupported, toggleListening } = useDictation({
+    onTranscript: (spoken) =>
+      setText((prev) => (prev ? `${prev.trimEnd()} ${spoken}` : spoken)),
+  });
 
   useLayoutEffect(() => {
     const textarea = textareaRef.current;
@@ -86,7 +91,7 @@ export function MiniDeskPage() {
           <textarea
             ref={textareaRef}
             className="mini-desk-textarea"
-            placeholder="Type to talk"
+            placeholder="Ask ArsiDesk..."
             rows={1}
             value={text}
             onChange={(e) => setText(e.target.value)}
@@ -130,15 +135,29 @@ export function MiniDeskPage() {
             <IconNewTask size={13} />
           </button>
 
-          <button
-            type="button"
-            className="mini-desk-send-btn"
-            disabled={!text.trim()}
-            onClick={handleSend}
-          >
-            {/* <span>send</span> */}
-            <IconArrowUp size={12} />
-          </button>
+          <div className="mini-desk-actions">
+            <button
+              type="button"
+              className={`dictate-btn mini-desk-dictate-btn ${isListening ? 'listening' : ''}`}
+              onClick={toggleListening}
+              disabled={!isSupported}
+              title={isListening ? 'Stop dictation' : 'Dictate'}
+              aria-label={isListening ? 'Stop dictation' : 'Dictate'}
+              aria-pressed={isListening}
+            >
+              <IconMic size={12} />
+            </button>
+
+            <button
+              type="button"
+              className="mini-desk-send-btn"
+              disabled={!text.trim()}
+              onClick={handleSend}
+            >
+              {/* <span>send</span> */}
+              <IconArrowUp size={12} />
+            </button>
+          </div>
         </div>
       </div>
     </div>
