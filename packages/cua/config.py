@@ -43,18 +43,18 @@ class RunnerConfig:
     app_search_timeout: float = 10.0  # maximum wait for a Start search result
     app_result_settle_seconds: float = 0.6  # let the visible search result settle before activation
     app_activation_timeout: float = 1.5  # short first wait after a single click before retrying
-    resolve_timeout: float = 8.0      # polling budget for one UI target
-    search_budget_s: float = 6.0      # budget for one tree scan
+    resolve_timeout: float = 4.0      # polling budget for one UI target
+    search_budget_s: float = 3.0      # budget for one tree scan
     poll_interval: float = 0.25
     time_scale: float = 1.0           # multiplies deliberate sleeps; 0 = no waiting (tests)
-    post_action_wait: float = 0.3
+    post_action_wait: float = 0.2
     observe: str = "full"             # full | light | none
-    snapshot_max_nodes: int = 450
-    snapshot_max_depth: int = 9
-    snapshot_budget_s: float = 4.0
-    state_probe_limit: int = 80       # how many elements get selected/toggle state in a snapshot
-    search_max_nodes: int = 4000
-    search_max_depth: int = 14
+    snapshot_max_nodes: int = 250
+    snapshot_max_depth: int = 8
+    snapshot_budget_s: float = 2.5
+    state_probe_limit: int = 60       # how many elements get selected/toggle state in a snapshot
+    search_max_nodes: int = 1500
+    search_max_depth: int = 12
     scroll_scan_steps: int = 6
     scroll_scan_amount: int = -5
     annotate: bool = False            # save NNNN_annotated.png when capture_screenshots is True

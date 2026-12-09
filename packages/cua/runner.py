@@ -784,53 +784,15 @@ class Runner:
         )
 
     def _open_via_start_menu(self, adapter: Any, *, deadline: Optional[float] = None) -> None:
+        """Open an app via Windows Start search using minimal keyboard input (no brittle UIA search loops)."""
         term = adapter.search_term or adapter.display_name or adapter.name
         remaining = lambda: max(0.0, deadline - time.monotonic()) if deadline is not None else self.config.wait_timeout
         if self.foreground_title().strip().casefold() not in ("start", "search", "windows search"):
-            self.click(
-                {"any_of": self.labels("start"), "automation_id": "StartButton", "role": "button", "scope": "taskbar"},
-                label="Open the Start menu",
-            )
-        box_query = {"any_of": self.labels("start_search"), "role": "edit", "scope": "foreground"}
-        if self.wait_for_target(box_query, timeout=min(2.0, remaining())) is not None:
-            self.click(box_query, label="Focus the Start search box")
+            self.press_key("win", label="Open Windows Start menu")
+            self.wait_seconds(min(0.4, remaining()), label="Wait for Start menu")
         self.type_text(term, tool="tool_app_search", label=f"Search for {term}")
-        result = {"any_of": list(adapter.result_names or (term,)), "exclude_role": ["edit"], "scope": "foreground"}
-        if self.wait_for_target(result, timeout=min(self.config.app_search_timeout, remaining())) is None:
-            # The search box is still focused, so Enter asks Windows to open its best result.
-            self.press_key("enter", label=f"Keyboard fallback: open the {adapter.display_name} search result")
-            return
-
-        self.wait_seconds(
-            min(self.config.app_result_settle_seconds, remaining()),
-            label=f"Wait for the {adapter.display_name} search result to settle",
-        )
-        try:
-            self.click(result, label=f"Click the {adapter.display_name} search result")
-        except TargetNotFound:
-            # The result may have appeared and then shifted while the menu animated.
-            self.wait_seconds(0.3, label="Wait for the app search result to settle again")
-            if self.foreground_title().strip().casefold() in ("start", "search", "windows search"):
-                self.press_key("enter", label=f"Keyboard fallback: open {adapter.display_name}")
-                return
-            raise
-
-        try:
-            adapter.window = adapter.wait_for_window(self, min(self.config.app_activation_timeout, remaining()))
-            return
-        except WindowNotFound:
-            # Some Start results first select the row. Double-click only while that exact
-            # result remains visible; otherwise let open_app's bounded window wait continue.
-            if self.wait_for_target(result, timeout=0.5) is not None:
-                self.wait_seconds(0.3, label=f"Wait before double-clicking {adapter.display_name}")
-                try:
-                    self.click(result, count=2, label=f"Double-click the {adapter.display_name} search result")
-                    return
-                except TargetNotFound:
-                    if self.foreground_title().strip().casefold() in ("start", "search", "windows search"):
-                        self.press_key("enter", label=f"Keyboard fallback: open {adapter.display_name}")
-                        return
-                    raise
+        self.wait_seconds(min(self.config.app_result_settle_seconds, remaining()), label=f"Wait for {term} search result")
+        self.press_key("enter", label=f"Launch {adapter.display_name} from Start search")
 
     # -------------------------------------------------------------------- running
     def connect(self) -> None:
