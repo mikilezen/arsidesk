@@ -1,10 +1,18 @@
-import { useMemo, useRef } from 'react';
-import type { AppSettings, AppToolName } from '../types';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import type { AppSettings, AppToolName, ApprovalMode } from '../types';
 import {
   AppToolBadge,
+  ArsiDeskLogolight,
   IconArrowUp,
+  IconCheck,
+  IconChevronDown,
+  IconGemini,
+  IconMic,
   IconNewTask,
+  IconOpenAI,
+  ArsiDeskborder
 } from '../components/Icons';
+import { useDictation } from '../hooks/useDictation';
 
 const AUTOMATION_PROMPTS = [
   'What are we automating today?',
@@ -28,6 +36,91 @@ interface NewTaskPageProps {
   onRemoveContext: (label: string) => void;
   onSubmitTask: () => void;
   settings: AppSettings;
+  onUpdateSettings: (patch: Partial<AppSettings>) => void;
+}
+
+const APPROVAL_OPTIONS: {
+  id: ApprovalMode;
+  label: string;
+  description: string;
+  danger?: boolean;
+}[] = [
+  {
+    id: 'ask',
+    label: 'Ask for approval',
+    description: 'Always ask to edit external files and use the internet',
+  },
+  {
+    id: 'approve-for-me',
+    label: 'Approve for me',
+    description: 'Only ask for actions detected as potentially unsafe',
+  },
+  {
+    id: 'full-access',
+    label: 'Full access',
+    description: 'Unrestricted access to the internet and any file on your computer',
+    danger: true,
+  },
+];
+
+const MODEL_OPTIONS: { id: string; provider: 'OpenAI' | 'Gemini' }[] = [
+  { id: 'GPT-6.2 Astra', provider: 'OpenAI' },
+  { id: 'Gemini 4 Neon', provider: 'Gemini' },
+  { id: 'GPT-6.2 Sol', provider: 'OpenAI' },
+  { id: 'Gemini 4 Carbon', provider: 'Gemini' },
+  { id: 'Gemini 4 Hydrogen', provider: 'Gemini' },
+  { id: 'GPT-6 Luna', provider: 'OpenAI' },
+];
+
+function ApprovalModeIcon({ mode }: { mode: ApprovalMode }) {
+  if (mode === 'ask') {
+    return (
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path
+          d="M5.5 8V3.75C5.5 3.2 5.95 2.75 6.5 2.75C7.05 2.75 7.5 3.2 7.5 3.75V7.5M7.5 7.5V2.75C7.5 2.2 7.95 1.75 8.5 1.75C9.05 1.75 9.5 2.2 9.5 2.75V7.5M9.5 7.5V3.5C9.5 2.95 9.95 2.5 10.5 2.5C11.05 2.5 11.5 2.95 11.5 3.5V9.5C11.5 12 9.75 13.75 7.5 13.75C5.5 13.75 4.25 12.5 3.5 10.75L2.75 9C2.5 8.45 2.75 7.85 3.3 7.6C3.8 7.38 4.4 7.6 4.65 8.1L5.5 9.75"
+          stroke="currentColor"
+          strokeWidth="1.25"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
+  if (mode === 'approve-for-me') {
+    return (
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path
+          d="M8 2L13 4V7.75C13 10.95 10.85 13.25 8 14C5.15 13.25 3 10.95 3 7.75V4L8 2Z"
+          stroke="currentColor"
+          strokeWidth="1.25"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M6 6.5L7.5 8L6 9.5M8.25 9.5H10"
+          stroke="currentColor"
+          strokeWidth="1.25"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
+  return (
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path
+        d="M8 2L13 4V7.75C13 10.95 10.85 13.25 8 14C5.15 13.25 3 10.95 3 7.75V4L8 2Z"
+        stroke="currentColor"
+        strokeWidth="1.25"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M8 5.25V8.25M8 10.5H8.01"
+        stroke="currentColor"
+        strokeWidth="1.35"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
 }
 
 const SUPPORTED_APPS: AppToolName[] = [
@@ -49,8 +142,43 @@ export function NewTaskPage({
   onRemoveContext,
   onSubmitTask,
   settings,
+  onUpdateSettings,
 }: NewTaskPageProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const footerRef = useRef<HTMLDivElement>(null);
+  const [openMenu, setOpenMenu] = useState<'permission' | 'model' | null>(null);
+  const approvalMode: ApprovalMode = settings.approvalMode ?? 'ask';
+  const activeApproval =
+    APPROVAL_OPTIONS.find((opt) => opt.id === approvalMode) ?? APPROVAL_OPTIONS[0];
+  const activeModel =
+    MODEL_OPTIONS.find((opt) => opt.id === settings.model) ??
+    MODEL_OPTIONS.find((opt) => opt.provider === settings.provider) ??
+    MODEL_OPTIONS[0];
+
+  useEffect(() => {
+    if (!openMenu) return;
+    const handleMouseDown = (e: MouseEvent) => {
+      if (footerRef.current && !footerRef.current.contains(e.target as Node)) {
+        setOpenMenu(null);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpenMenu(null);
+      }
+    };
+    window.addEventListener('mousedown', handleMouseDown);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('mousedown', handleMouseDown);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [openMenu]);
+  const { isListening, isSupported, toggleListening } = useDictation({
+    language: settings.language,
+    onTranscript: (spoken) =>
+      onPromptChange(prompt ? `${prompt.trimEnd()} ${spoken}` : spoken),
+  });
   const greetingLine = useMemo(() => {
     const greeting = getTimeGreeting();
     const line =
@@ -80,13 +208,15 @@ export function NewTaskPage({
     <div className="panel-body">
       <div className="panel-scroll">
         <div className="content-column">
-          <h1 className="page-title">New task</h1>
-          <p className="page-subtitle">{greetingLine}</p>
-
+          <div className="newnew">
+          <ArsiDeskborder size={122.429} size2={93.957}/>
+          {/* <h1 className="page-title">New task</h1> */}
+          {/* <p className="page-subtitle">{greetingLine}</p> */}
+          </div>
           <div className="composer-card">
             <textarea
               className="composer-textarea"
-              placeholder="Type to talk"
+              placeholder="Ask ArsiDesk to do a task..."
               value={prompt}
               onChange={(e) => onPromptChange(e.target.value)}
               onKeyDown={handleKeyDown}
@@ -110,7 +240,14 @@ export function NewTaskPage({
               </div>
             )}
 
-            <div className="composer-footer">
+            <div ref={footerRef} className="composer-footer">
+              {openMenu && (
+                <div
+                  className="popover-backdrop"
+                  aria-hidden="true"
+                  onClick={() => setOpenMenu(null)}
+                />
+              )}
               <input
                 ref={fileInputRef}
                 type="file"
@@ -119,7 +256,7 @@ export function NewTaskPage({
                 onChange={handleFileChange}
               />
 
-              <div className="composer-submit-group">
+              <div className="composer-left-actions">
                 <button
                   type="button"
                   className="composer-plus-btn"
@@ -128,6 +265,139 @@ export function NewTaskPage({
                   aria-label="Add context"
                 >
                   <IconNewTask size={14} />
+                </button>
+
+                {/* <div className="composer-picker-wrap">
+                  <button
+                    type="button"
+                    className={`composer-picker-btn ${activeApproval.danger ? 'danger' : ''}`}
+                    onClick={() =>
+                      setOpenMenu((prev) => (prev === 'permission' ? null : 'permission'))
+                    }
+                    aria-expanded={openMenu === 'permission'}
+                    aria-haspopup="menu"
+                    title="ArsiDesk action approval"
+                  >
+                    <ApprovalModeIcon mode={approvalMode} />
+                    <span>{activeApproval.label}</span>
+                    <IconChevronDown size={11} />
+                  </button>
+
+                  {openMenu === 'permission' && (
+                    <div
+                      className="composer-popover-menu permission-popover"
+                      role="menu"
+                      aria-label="How should ArsiDesk actions be approved?"
+                    >
+                      <div className="composer-popover-header">
+                        <span>How should ArsiDesk actions be approved?</span>
+                      </div>
+                      {APPROVAL_OPTIONS.map((option) => {
+                        const isSelected = option.id === approvalMode;
+                        return (
+                          <button
+                            key={option.id}
+                            type="button"
+                            role="menuitemradio"
+                            aria-checked={isSelected}
+                            className={`composer-popover-item ${isSelected ? 'selected' : ''} ${
+                              option.danger ? 'danger' : ''
+                            }`}
+                            onClick={() => {
+                              onUpdateSettings({ approvalMode: option.id });
+                              setOpenMenu(null);
+                            }}
+                          >
+                            <span className="composer-popover-icon">
+                              <ApprovalModeIcon mode={option.id} />
+                            </span>
+                            <span className="composer-popover-text">
+                              <span className="composer-popover-title">{option.label}</span>
+                              <span className="composer-popover-desc">{option.description}</span>
+                            </span>
+                            <span className="composer-popover-check">
+                              {isSelected && <IconCheck size={12} />}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div> */}
+              </div>
+
+              <div className="composer-submit-group">
+                <div className="composer-picker-wrap">
+                  <button
+                    type="button"
+                    className="composer-picker-btn"
+                    onClick={() =>
+                      setOpenMenu((prev) => (prev === 'model' ? null : 'model'))
+                    }
+                    aria-expanded={openMenu === 'model'}
+                    aria-haspopup="menu"
+                    title="Select model"
+                  >
+                    {activeModel.provider === 'OpenAI' ? (
+                      <IconOpenAI size={13} />
+                    ) : (
+                      <IconGemini size={13} />
+                    )}
+                    <span>{activeModel.id}</span>
+                    <IconChevronDown size={11} />
+                  </button>
+
+                  {openMenu === 'model' && (
+                    <div
+                      className="composer-popover-menu model-popover"
+                      role="menu"
+                      aria-label="Select model"
+                    >
+                      {MODEL_OPTIONS.map((modelOption) => {
+                        const isSelected = activeModel.id === modelOption.id;
+                        return (
+                          <button
+                            key={modelOption.id}
+                            type="button"
+                            role="menuitemradio"
+                            aria-checked={isSelected}
+                            className={`composer-popover-item compact ${isSelected ? 'selected' : ''}`}
+                            onClick={() => {
+                              onUpdateSettings({
+                                provider: modelOption.provider,
+                                model: modelOption.id,
+                              });
+                              setOpenMenu(null);
+                            }}
+                          >
+                            <span className="model-option-left">
+                              {modelOption.provider === 'OpenAI' ? (
+                                <IconOpenAI size={13} />
+                              ) : (
+                                <IconGemini size={13} />
+                              )}
+                              <span className="composer-popover-title">{modelOption.id}</span>
+                            </span>
+                            <span className="composer-popover-check">
+                              {isSelected && <IconCheck size={12} />}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+
+                <button
+                  type="button"
+                  className={`dictate-btn ${isListening ? 'listening' : ''}`}
+                  onClick={toggleListening}
+                  disabled={!isSupported}
+                  title={isListening ? 'Stop dictation' : 'Dictate'}
+                  aria-label={isListening ? 'Stop dictation' : 'Dictate'}
+                  aria-pressed={isListening}
+                >
+                  <IconMic size={13} />
                 </button>
                 <button
                   type="button"
