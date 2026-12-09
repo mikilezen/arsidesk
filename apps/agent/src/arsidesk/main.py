@@ -22,10 +22,7 @@ from arsidesk.agent.schemas import AgentState, PolicyDecision, ProposedAction
 from arsidesk.executor.executor import ActionExecutor
 from arsidesk.executor.tool_router import ToolRouter
 from arsidesk.llm.router import LLMRouter
-from arsidesk.memory.personal import PersonalMemory
 from arsidesk.policy.engine import PolicyConfig, PolicyEngine
-from arsidesk.storage.db import LocalStore
-from arsidesk.trace.replay import replay_trace
 
 
 def prompt_user_approval(action: ProposedAction, decision: PolicyDecision) -> bool:
@@ -57,7 +54,17 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--provider",
         default=None,
-        help="LLM provider name (e.g. groq, gemini, openai). Defaults to ARSIDESK_LLM_PROVIDER or groq.",
+        help="LLM provider name (groq, gemini, openai, cloudflare, openrouter, or '?' to pick interactively).",
+    )
+    parser.add_argument(
+        "--model",
+        default=None,
+        help="Model name for the selected provider (or '?' to pick interactively).",
+    )
+    parser.add_argument(
+        "--pick-model",
+        action="store_true",
+        help="Interactively pick the model in the terminal before running.",
     )
     parser.add_argument(
         "--fallback-provider",
@@ -102,8 +109,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--max-iterations",
         type=int,
-        default=10,
-        help="Maximum observe-plan-execute iterations (default: 10).",
+        default=20,
+        help="Maximum observe-plan-execute iterations (default: 20).",
     )
     parser.add_argument(
         "--allow-replace-delete",
@@ -114,16 +121,6 @@ def build_parser() -> argparse.ArgumentParser:
         "--vision-fallback",
         action="store_true",
         help="Allow screenshot fallback when UIA observation is empty or truncated.",
-    )
-    parser.add_argument(
-        "--db-path",
-        default="dataset/arsidesk.db",
-        help="SQLite database path for local traces and personal memory (default: dataset/arsidesk.db).",
-    )
-    parser.add_argument(
-        "--replay",
-        default=None,
-        help="Replay a previously completed, verified trace by task_id (checked against current policy).",
     )
     parser.add_argument(
         "--json",
@@ -159,7 +156,69 @@ _PROVIDER_ENV_KEYS = {
     "groq": "GROQ_API_KEY",
     "gemini": "GEMINI_API_KEY",
     "openai": "OPENAI_API_KEY",
+    "cloudflare": "CLOUDFLARE_API_TOKEN",
+    "openrouter": "OPENROUTER_API_KEY",
 }
+
+
+_PROVIDER_MODEL_ENV_KEYS = {
+    "groq": "ARSIDESK_GROQ_MODEL",
+    "gemini": "ARSIDESK_GEMINI_MODEL",
+    "openai": "ARSIDESK_OPENAI_MODEL",
+    "cloudflare": "ARSIDESK_CLOUDFLARE_MODEL",
+    "openrouter": "ARSIDESK_OPENROUTER_MODEL",
+}
+
+_PROVIDER_MODEL_CHOICES = {
+    "groq": ["qwen/qwen3.8-27b", "llama-3.3-70b-versatile", "llama-3.1-8b-instant"],
+    "gemini": ["gemini-3.5-flash-lite", "gemini-3.5-flash"],
+    "openai": ["gpt-4.1-mini", "gpt-4.1"],
+    "cloudflare": [
+        "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "@cf/qwen/qwen3-30b-a3b-fp8",
+        "@cf/deepseek-ai/deepseek-r1-distill-qwen-32b",
+    ],
+    "openrouter": [
+        "meta/muse-ember-1.1:free",
+        "meta/muse-ember",
+        "meta/muse-spark-open",
+    ],
+}
+
+
+def _pick_provider_interactive(default_provider: str = "groq") -> str:
+    providers = list(_PROVIDER_MODEL_CHOICES.keys())
+    print("\nSelect LLM provider:")
+    for idx, name in enumerate(providers, start=1):
+        marker = " (default)" if name == default_provider else ""
+        print(f"  {idx}. {name}{marker}")
+    try:
+        raw = input(f"Provider [{default_provider}]: ").strip().casefold()
+    except (EOFError, KeyboardInterrupt):
+        return default_provider
+    if not raw:
+        return default_provider
+    if raw.isdigit() and 1 <= int(raw) <= len(providers):
+        return providers[int(raw) - 1]
+    return raw
+
+
+def _pick_model_interactive(provider: str) -> Optional[str]:
+    choices = _PROVIDER_MODEL_CHOICES.get(provider, [])
+    if choices:
+        print(f"\nSelect model for {provider}:")
+        for idx, name in enumerate(choices, start=1):
+            print(f"  {idx}. {name}")
+        print("  Or type a custom model name (Enter for default):")
+    try:
+        raw = input("Model: ").strip()
+    except (EOFError, KeyboardInterrupt):
+        return None
+    if not raw:
+        return None
+    if raw.isdigit() and 1 <= int(raw) <= len(choices):
+        return choices[int(raw) - 1]
+    return raw
 
 
 def _default_fallback_providers(primary: str) -> List[str]:
@@ -182,36 +241,6 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     if not args.quiet:
         logging.basicConfig(level=logging.INFO, format="%(message)s", stream=sys.stderr, force=True)
 
-    store = LocalStore(args.db_path)
-    executor = ActionExecutor(ToolRouter())
-    policy_engine = PolicyEngine(
-        PolicyConfig(
-            allow_replace_delete=args.allow_replace_delete,
-            authorized_scope=list(args.scope),
-        )
-    )
-
-    if args.replay:
-        saved = store.get_trace(args.replay)
-        if saved is None:
-            print(f"Error: trace {args.replay!r} not found in {args.db_path}.", file=sys.stderr)
-            return 1
-        try:
-            result = replay_trace(
-                saved,
-                executor=executor,
-                policy_engine=policy_engine,
-                approval_callback=prompt_user_approval,
-            )
-        except ValueError as exc:
-            print(f"Error: {exc}", file=sys.stderr)
-            return 1
-        if args.json_output:
-            print(json.dumps(result, indent=2, default=str))
-        else:
-            print(f"Replay {result['task_id']} finished with status: {result['status']}")
-        return 0 if result.get("status") == "completed" else 1
-
     instruction = args.instruction
     if not instruction:
         try:
@@ -223,7 +252,21 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         return 2
 
     os.environ["ARSIDESK_LLM_TIMEOUT"] = str(args.llm_timeout)
-    router = _build_llm_router(args.provider)
+    env_default = os.getenv("ARSIDESK_LLM_PROVIDER", "groq").casefold()
+    if args.provider == "?" or (args.provider is None and sys.stdin.isatty()):
+        active_provider = _pick_provider_interactive(env_default)
+    else:
+        active_provider = (args.provider or env_default).casefold()
+
+    chosen_model = args.model
+    if args.pick_model or chosen_model == "?" or (
+        chosen_model is None and (args.provider == "?" or (args.provider is None and sys.stdin.isatty()))
+    ):
+        chosen_model = _pick_model_interactive(active_provider)
+    if chosen_model and active_provider in _PROVIDER_MODEL_ENV_KEYS:
+        os.environ[_PROVIDER_MODEL_ENV_KEYS[active_provider]] = chosen_model
+
+    router = _build_llm_router(active_provider)
     try:
         router.get()
     except KeyError as exc:
@@ -236,7 +279,13 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
     fallbacks = list(args.fallback_provider) or _default_fallback_providers(router.default_provider)
     planner = TaskPlanner(router, fallback_providers=fallbacks)
-    memory = PersonalMemory(store).as_dict()
+    executor = ActionExecutor(ToolRouter())
+    policy_engine = PolicyEngine(
+        PolicyConfig(
+            allow_replace_delete=args.allow_replace_delete,
+            authorized_scope=list(args.scope),
+        )
+    )
     graph = ArsiDeskGraph(
         planner=planner,
         executor=executor,
@@ -252,17 +301,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         "instruction": instruction,
         "plan": list(args.plan),
         "authorized_scope": list(args.scope),
-        "memory": memory,
         "max_iterations": args.max_iterations,
     }
 
     result = graph.invoke(initial_state)
-    store.save_trace(
-        task_id=initial_state["task_id"],
-        instruction=instruction,
-        status=result.get("status", "unknown"),
-        events=list(result.get("trace_events", [])),
-    )
 
     if args.json_output:
         print(json.dumps(result, indent=2, default=str))
