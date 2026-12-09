@@ -1,4 +1,5 @@
 import type { AppSettings, SupportedLanguage, ThemeMode } from '../types';
+import { IconGemini, IconOpenAI } from '../components/Icons';
 
 interface SettingsPageProps {
   settings: AppSettings;
@@ -79,9 +80,16 @@ export function SettingsPage({ settings, onUpdateSettings }: SettingsPageProps) 
                     key={provider}
                     type="button"
                     className={`segment-btn ${settings.provider === provider ? 'active' : ''}`}
-                    onClick={() => onUpdateSettings({ provider })}
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
+                    onClick={() =>
+                      onUpdateSettings({
+                        provider,
+                        model: provider === 'OpenAI' ? 'GPT-6.2 Astra' : 'Gemini 4 Carbon',
+                      })
+                    }
                   >
-                    {provider}
+                    {provider === 'OpenAI' ? <IconOpenAI size={13} /> : <IconGemini size={13} />}
+                    <span>{provider}</span>
                   </button>
                 ))}
               </div>
