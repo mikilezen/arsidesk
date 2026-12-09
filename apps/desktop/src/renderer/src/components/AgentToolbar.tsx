@@ -32,6 +32,13 @@ export function AgentToolbar() {
     <footer className="agent-toolbar" style={{ justifyContent: 'flex-end' }}>
       <div className="toolbar-dropdown-wrap" ref={containerRef}>
         {open && (
+          <div
+            className="popover-backdrop"
+            aria-hidden="true"
+            onClick={() => setOpen(false)}
+          />
+        )}
+        {open && (
           <div className="toolbar-dropdown-menu" role="menu" aria-label="Execution target">
             <button
               type="button"
