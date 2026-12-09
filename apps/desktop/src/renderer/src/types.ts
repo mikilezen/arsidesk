@@ -55,7 +55,7 @@ export type ApprovalMode = 'ask' | 'approve-for-me' | 'full-access';
 export interface AppSettings {
   theme: ThemeMode;
   language: SupportedLanguage;
-  provider: 'OpenAI' | 'Gemini';
+  provider: 'OpenAI' | 'Gemini' | 'Groq';
   model?: string;
   allowReplaceDelete: boolean;
   approvalMode?: ApprovalMode;
