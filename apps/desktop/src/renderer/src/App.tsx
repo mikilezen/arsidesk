@@ -45,7 +45,9 @@ const DEFAULT_SETTINGS: AppSettings = {
   theme: 'dark',
   language: 'English',
   provider: 'OpenAI',
+  model: 'GPT-6.2 Astra',
   allowReplaceDelete: false,
+  approvalMode: 'ask',
 };
 
 function loadSettings(): AppSettings {
@@ -308,6 +310,7 @@ export function App() {
                 onRemoveContext={handleRemoveContext}
                 onSubmitTask={handleSubmitTask}
                 settings={settings}
+                onUpdateSettings={handleUpdateSettings}
               />
             )}
 
