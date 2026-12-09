@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import sys
+import uuid
 from pathlib import Path
 from typing import Any, Dict, Optional
 
@@ -67,10 +68,11 @@ class ToolRouter:
         step.update(action.parameters or {})
 
         params: Dict[str, Any] = {
-            "app": action.app,
             "task": {
+                "task_id": f"task-{uuid.uuid4().hex[:8]}",
                 "app": action.app,
                 "goal": action.reason or action.operation,
+                "values": {},
                 "actions": [step],
             },
             "include_screenshot": False,
