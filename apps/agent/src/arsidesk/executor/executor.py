@@ -14,8 +14,17 @@ class ActionExecutor:
     def __init__(self, router: Optional[ToolRouter] = None) -> None:
         self.router = router or ToolRouter()
 
-    def observe(self, *, app: Optional[str] = None, light: bool = False) -> Dict[str, Any]:
-        return self.router.observe(app=app, light=light)
+    def describe(self) -> Dict[str, Any]:
+        return self.router.describe()
+
+    def observe(
+        self,
+        *,
+        app: Optional[str] = None,
+        light: bool = False,
+        include_screenshot: bool = False,
+    ) -> Dict[str, Any]:
+        return self.router.observe(app=app, light=light, include_screenshot=include_screenshot)
 
     def execute(
         self,

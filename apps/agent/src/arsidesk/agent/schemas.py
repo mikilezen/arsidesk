@@ -41,6 +41,7 @@ class ProposedAction(BaseModel):
     operation: str = "checkpoint"
     target: Optional[Any] = None
     parameters: Dict[str, Any] = Field(default_factory=dict)
+    thought: str = ""
     reason: str = ""
     expected_outcome: str = ""
     source_path: Optional[str] = None
@@ -83,6 +84,8 @@ class AgentState(TypedDict, total=False):
     instruction: str
     authorized_scope: List[str]
     plan: List[str]
+    available_actions: List[Dict[str, Any]]
+    memory: Dict[str, Any]
     current_step: int
     observation: Dict[str, Any]
     observation_id: Optional[str]

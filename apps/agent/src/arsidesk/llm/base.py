@@ -10,6 +10,7 @@ from typing import Any, Dict, List
 from arsidesk.agent.schemas import ProposedAction
 
 _FENCE_RE = re.compile(r"```(?:json)?\s*(\{.*?\})\s*```", re.DOTALL)
+_THINK_RE = re.compile(r"<think>.*?</think>", re.DOTALL | re.IGNORECASE)
 
 PROPOSED_ACTION_JSON_SCHEMA: Dict[str, Any] = {
     "type": "object",
@@ -18,6 +19,7 @@ PROPOSED_ACTION_JSON_SCHEMA: Dict[str, Any] = {
         "operation": {"type": "string"},
         "target": {},
         "parameters": {"type": "object"},
+        "thought": {"type": "string"},
         "reason": {"type": "string"},
         "expected_outcome": {"type": "string"},
         "source_path": {"type": ["string", "null"]},
@@ -49,15 +51,19 @@ def build_planner_user_message(
 
 def parse_proposed_action(raw_text: str) -> ProposedAction:
     """Parse JSON (or fenced JSON) from a model response into ProposedAction."""
-    text = (raw_text or "").strip()
+    text = _THINK_RE.sub("", raw_text or "").strip()
     match = _FENCE_RE.search(text)
     if match:
-        text = match.group(1).strip()
-    elif not text.startswith("{"):
-        start = text.find("{")
-        end = text.rfind("}")
-        if start != -1 and end != -1 and end > start:
-            text = text[start : end + 1]
+        return ProposedAction.model_validate(json.loads(match.group(1).strip()))
+    decoder = json.JSONDecoder()
+    for idx, ch in enumerate(text):
+        if ch == "{":
+            try:
+                data, _ = decoder.raw_decode(text[idx:])
+                if isinstance(data, dict):
+                    return ProposedAction.model_validate(data)
+            except json.JSONDecodeError:
+                continue
     data = json.loads(text)
     return ProposedAction.model_validate(data)
 

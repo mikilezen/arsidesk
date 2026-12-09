@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import json
 import logging
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence
 
 from arsidesk.agent.schemas import ProposedAction
 from arsidesk.llm.router import LLMRouter
+from arsidesk.llm.usage import UsageTracker
 
 logger = logging.getLogger(__name__)
 
@@ -45,10 +47,12 @@ class TaskPlanner:
         router: LLMRouter,
         provider_name: Optional[str] = None,
         fallback_providers: Optional[Sequence[str]] = None,
+        usage_tracker: Optional[UsageTracker] = None,
     ) -> None:
         self.router = router
         self.provider_name = provider_name
         self.fallback_providers = list(fallback_providers or [])
+        self.usage_tracker = usage_tracker or UsageTracker()
         self.system_prompt = load_system_prompt()
 
     def propose_next_action(
@@ -59,13 +63,24 @@ class TaskPlanner:
         plan: List[str],
         trace_events: List[Dict[str, Any]],
         app_name: Optional[str] = None,
+        available_actions: Optional[List[Dict[str, Any]]] = None,
+        memory: Optional[Dict[str, Any]] = None,
     ) -> ProposedAction:
         skill_prompt = load_skill_prompt(app_name=app_name, instruction=instruction)
-        combined_prompt = (
-            f"{self.system_prompt}\n\n{skill_prompt}".strip()
-            if skill_prompt
-            else self.system_prompt
-        )
+        sections = [self.system_prompt]
+        if skill_prompt:
+            sections.append(skill_prompt)
+        if available_actions:
+            sections.append(
+                "## Available CUA Actions (from computer.describe)\n"
+                + json.dumps(available_actions, ensure_ascii=True)
+            )
+        if memory:
+            sections.append(
+                "## Personal Memory\n"
+                + json.dumps(memory, ensure_ascii=True, default=str)
+            )
+        combined_prompt = "\n\n".join(s for s in sections if s).strip()
         primary = (self.provider_name or self.router.default_provider).casefold()
         candidates = [primary] + [
             name.casefold() for name in self.fallback_providers if name.casefold() != primary
@@ -74,14 +89,17 @@ class TaskPlanner:
         for idx, name in enumerate(candidates):
             provider = self.router.get(name)
             try:
-                return provider.propose_action(
+                action = provider.propose_action(
                     instruction=instruction,
                     observation=observation,
                     plan=plan,
                     trace_events=trace_events,
                     system_prompt=combined_prompt,
                 )
+                self.usage_tracker.record_success(name)
+                return action
             except Exception as exc:
+                self.usage_tracker.record_failure(name)
                 last_exc = exc
                 if idx + 1 < len(candidates):
                     logger.warning(
