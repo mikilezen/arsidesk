@@ -22,7 +22,10 @@ from arsidesk.agent.schemas import AgentState, PolicyDecision, ProposedAction
 from arsidesk.executor.executor import ActionExecutor
 from arsidesk.executor.tool_router import ToolRouter
 from arsidesk.llm.router import LLMRouter
+from arsidesk.memory.personal import PersonalMemory
 from arsidesk.policy.engine import PolicyConfig, PolicyEngine
+from arsidesk.storage.db import LocalStore
+from arsidesk.trace.replay import replay_trace
 
 
 def prompt_user_approval(action: ProposedAction, decision: PolicyDecision) -> bool:
@@ -108,6 +111,21 @@ def build_parser() -> argparse.ArgumentParser:
         help="Enable replace/delete actions (still subject to individual approval).",
     )
     parser.add_argument(
+        "--vision-fallback",
+        action="store_true",
+        help="Allow screenshot fallback when UIA observation is empty or truncated.",
+    )
+    parser.add_argument(
+        "--db-path",
+        default="dataset/arsidesk.db",
+        help="SQLite database path for local traces and personal memory (default: dataset/arsidesk.db).",
+    )
+    parser.add_argument(
+        "--replay",
+        default=None,
+        help="Replay a previously completed, verified trace by task_id (checked against current policy).",
+    )
+    parser.add_argument(
         "--json",
         action="store_true",
         dest="json_output",
@@ -164,6 +182,36 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     if not args.quiet:
         logging.basicConfig(level=logging.INFO, format="%(message)s", stream=sys.stderr, force=True)
 
+    store = LocalStore(args.db_path)
+    executor = ActionExecutor(ToolRouter())
+    policy_engine = PolicyEngine(
+        PolicyConfig(
+            allow_replace_delete=args.allow_replace_delete,
+            authorized_scope=list(args.scope),
+        )
+    )
+
+    if args.replay:
+        saved = store.get_trace(args.replay)
+        if saved is None:
+            print(f"Error: trace {args.replay!r} not found in {args.db_path}.", file=sys.stderr)
+            return 1
+        try:
+            result = replay_trace(
+                saved,
+                executor=executor,
+                policy_engine=policy_engine,
+                approval_callback=prompt_user_approval,
+            )
+        except ValueError as exc:
+            print(f"Error: {exc}", file=sys.stderr)
+            return 1
+        if args.json_output:
+            print(json.dumps(result, indent=2, default=str))
+        else:
+            print(f"Replay {result['task_id']} finished with status: {result['status']}")
+        return 0 if result.get("status") == "completed" else 1
+
     instruction = args.instruction
     if not instruction:
         try:
@@ -188,19 +236,15 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
     fallbacks = list(args.fallback_provider) or _default_fallback_providers(router.default_provider)
     planner = TaskPlanner(router, fallback_providers=fallbacks)
-    executor = ActionExecutor(ToolRouter())
-    policy_engine = PolicyEngine(
-        PolicyConfig(
-            allow_replace_delete=args.allow_replace_delete,
-            authorized_scope=list(args.scope),
-        )
-    )
+    memory = PersonalMemory(store).as_dict()
     graph = ArsiDeskGraph(
         planner=planner,
         executor=executor,
         policy_engine=policy_engine,
         approval_callback=prompt_user_approval,
         observe_timeout=args.observe_timeout,
+        enable_vision_fallback=args.vision_fallback,
+        enable_tool_discovery=True,
     )
 
     initial_state: AgentState = {
@@ -208,10 +252,17 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         "instruction": instruction,
         "plan": list(args.plan),
         "authorized_scope": list(args.scope),
+        "memory": memory,
         "max_iterations": args.max_iterations,
     }
 
     result = graph.invoke(initial_state)
+    store.save_trace(
+        task_id=initial_state["task_id"],
+        instruction=instruction,
+        status=result.get("status", "unknown"),
+        events=list(result.get("trace_events", [])),
+    )
 
     if args.json_output:
         print(json.dumps(result, indent=2, default=str))
