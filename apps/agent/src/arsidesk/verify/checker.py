@@ -60,7 +60,7 @@ def verify_execution(
         content = execution_result.get("structuredContent", {})
         return VerificationResult(
             verified=False,
-            details=str(content.get("error") or content.get("message") or "Tool error"),
+            details=str(content.get("message") or content.get("error") or "Tool error"),
             needs_replan=True,
         )
     payload = execution_result.get("structuredContent", execution_result)

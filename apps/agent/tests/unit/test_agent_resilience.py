@@ -11,6 +11,8 @@ from arsidesk.agent.schemas import ProposedAction
 from arsidesk.executor.executor import ActionExecutor
 from arsidesk.executor.tool_router import ToolRouter
 from arsidesk.llm.base import LLMProvider, parse_proposed_action
+from arsidesk.llm.cloudflare import CloudflareProvider
+from arsidesk.llm.openrouter import OpenRouterProvider
 from arsidesk.llm.router import LLMRouter
 from arsidesk.verify.checker import verify_execution
 
@@ -124,4 +126,153 @@ def test_observe_falls_back_to_desktop_on_app_window_not_found() -> None:
     obs = graph.observe_node({"proposed_action": {"app": "word"}, "iteration": 0})
     assert obs["observation"]["ui"]["open_windows"] == [{"title": "Desktop"}]
     assert obs["observation_id"] == "desk_1"
+
+
+def test_vision_fallback_and_tool_discovery() -> None:
+    class _VisionBridge:
+        def __init__(self) -> None:
+            self.screenshots: List[bool] = []
+
+        def call(self, name: str, arguments: Dict[str, Any] | None = None) -> Dict[str, Any]:
+            args = dict(arguments or {})
+            if name == "computer.describe":
+                return {"isError": False, "structuredContent": {"actions": [{"name": "type", "required": ["value"]}]}}
+            if name == "computer.observe":
+                self.screenshots.append(bool(args.get("include_screenshot")))
+                return {
+                    "isError": False,
+                    "structuredContent": {
+                        "observation_id": "obs_v",
+                        "current_state": {"ui": {"elements": [], "truncated": True}},
+                    },
+                }
+            return {"isError": False, "structuredContent": {"observation_id": "obs_after", "stage": {"status": "completed"}}}
+
+    class _PromptCaptureLLM(LLMProvider):
+        name = "test"
+
+        def __init__(self) -> None:
+            self.last_prompt = ""
+
+        def propose_action(self, **kwargs: Any) -> ProposedAction:
+            self.last_prompt = kwargs.get("system_prompt", "")
+            return ProposedAction(app="word", operation="checkpoint", done=True)
+
+    llm = _PromptCaptureLLM()
+    planner = TaskPlanner(LLMRouter({"test": llm}, default_provider="test"))
+    bridge = _VisionBridge()
+    graph = ArsiDeskGraph(
+        planner=planner,
+        executor=ActionExecutor(ToolRouter(bridge=bridge)),
+        enable_vision_fallback=True,
+        enable_tool_discovery=True,
+    )
+    res = graph.invoke({"task_id": "t-vis", "instruction": "Check Word"})
+    assert res["status"] == "completed"
+    assert bridge.screenshots == [False, True]
+    assert "Available CUA Actions" in llm.last_prompt
+
+
+def test_done_true_on_action_still_executes_before_completing() -> None:
+    class _DoneOnTypeLLM(LLMProvider):
+        name = "done_type"
+
+        def propose_action(self, **kwargs: Any) -> ProposedAction:
+            return ProposedAction(
+                app="word",
+                operation="type",
+                parameters={"value": "Hello ArsiDesk"},
+                done=True,
+            )
+
+    class _ExecBridge:
+        def __init__(self) -> None:
+            self.performed = False
+
+        def call(self, name: str, arguments: Dict[str, Any] | None = None) -> Dict[str, Any]:
+            if name == "computer.observe":
+                return {"isError": False, "structuredContent": {"observation_id": "o1", "current_state": {"ui": {}}}}
+            self.performed = True
+            return {"isError": False, "structuredContent": {"observation_id": "o2", "stage": {"status": "completed"}}}
+
+    bridge = _ExecBridge()
+    graph = ArsiDeskGraph(
+        planner=TaskPlanner(LLMRouter({"done_type": _DoneOnTypeLLM()}, default_provider="done_type")),
+        executor=ActionExecutor(ToolRouter(bridge=bridge)),
+    )
+    res = graph.invoke({"task_id": "t-done-exec", "instruction": "Type Hello ArsiDesk"})
+    assert bridge.performed is True
+    assert res["status"] == "completed"
+
+
+def test_cloudflare_provider_and_router() -> None:
+    class _FakeResponse:
+        def raise_for_status(self) -> None:
+            return None
+
+        def json(self) -> Dict[str, Any]:
+            return {
+                "choices": [
+                    {
+                        "message": {
+                            "content": '{"app":"word","operation":"type","parameters":{"value":"Hi"},"reason":"test","done":false}'
+                        }
+                    }
+                ]
+            }
+
+    class _FakeHTTPClient:
+        def __init__(self) -> None:
+            self.last_url = ""
+            self.last_json: Dict[str, Any] = {}
+
+        def post(self, url: str, headers: Dict[str, str], json: Dict[str, Any]) -> _FakeResponse:
+            self.last_url = url
+            self.last_json = json
+            return _FakeResponse()
+
+    http_client = _FakeHTTPClient()
+    cf = CloudflareProvider(account_id="acc123", api_token="tok456", client=http_client)
+    action = cf.propose_action(instruction="Type Hi", observation={}, plan=[], trace_events=[])
+    assert action.app == "word" and action.parameters["value"] == "Hi"
+    assert "acc123" in http_client.last_url
+    assert LLMRouter.with_defaults().get("cloudflare").name == "cloudflare"
+
+
+def test_openrouter_provider_and_router() -> None:
+    class _FakeResponse:
+        def raise_for_status(self) -> None:
+            return None
+
+        def json(self) -> Dict[str, Any]:
+            return {
+                "choices": [
+                    {
+                        "message": {
+                            "content": '{"app":"word","operation":"type","parameters":{"value":"Hi"},"reason":"test","done":false}'
+                        }
+                    }
+                ]
+            }
+
+    class _FakeHTTPClient:
+        def __init__(self) -> None:
+            self.last_url = ""
+            self.last_json: Dict[str, Any] = {}
+
+        def post(self, url: str, headers: Dict[str, str], json: Dict[str, Any]) -> _FakeResponse:
+            self.last_url = url
+            self.last_json = json
+            return _FakeResponse()
+
+    http_client = _FakeHTTPClient()
+    or_provider = OpenRouterProvider(api_key="or-key", client=http_client)
+    action = or_provider.propose_action(instruction="Type Hi", observation={}, plan=[], trace_events=[])
+    assert action.app == "word" and action.parameters["value"] == "Hi"
+    assert http_client.last_url == "https://openrouter.ai/api/v1/chat/completions"
+    assert http_client.last_json["model"] == "meta/muse-ember-1.1:free"
+    assert LLMRouter.with_defaults().get("openrouter").name == "openrouter"
+
+
+
 

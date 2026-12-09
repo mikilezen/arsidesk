@@ -84,6 +84,9 @@ class ToolRouter:
             "include_screenshot": False,
             "finish": True,
         }
-        if expected_observation_id:
+        if (
+            expected_observation_id
+            and action.operation.casefold() not in {"open_app", "launch_process", "wait", "checkpoint"}
+        ):
             params["expected_observation_id"] = expected_observation_id
         return self.bridge.call("computer.perform", params)

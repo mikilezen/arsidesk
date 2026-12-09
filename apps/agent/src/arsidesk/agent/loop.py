@@ -138,6 +138,22 @@ class ArsiDeskGraph:
             "observation_id": payload.get("observation_id"),
             "iteration": step,
         }
+        ui_summary = current_state.get("ui", {}) if isinstance(current_state, dict) else {}
+        if isinstance(ui_summary, dict):
+            win = ui_summary.get("window") or {}
+            foc = ui_summary.get("focused") or {}
+            open_wins = ui_summary.get("open_windows") or []
+            elems = ui_summary.get("elements") or []
+            logger.info(
+                "[step %d] observed: window=%r state=%s focused=%r elements=%d open_windows=%d%s",
+                step,
+                win.get("name"),
+                win.get("state"),
+                foc.get("name"),
+                len(elems) if isinstance(elems, list) else 0,
+                len(open_wins) if isinstance(open_wins, list) else 0,
+                f" error={ui_summary.get('error')}" if ui_summary.get("error") else "",
+            )
         if (
             self.enable_tool_discovery
             and not state.get("available_actions")
@@ -170,15 +186,20 @@ class ArsiDeskGraph:
             plan=state.get("plan", []),
             trace_events=state.get("trace_events", []),
             available_actions=state.get("available_actions"),
-            memory=state.get("memory"),
         )
         logger.info(
-            "[step %d] plan -> %s.%s (done=%s)",
+            "[step %d] plan -> %s.%s (done=%s) target=%r params=%r",
             step,
             action.app,
             action.operation,
             action.done,
+            action.target,
+            action.parameters,
         )
+        if action.thought:
+            logger.info("[step %d] thought: %s", step, action.thought)
+        if action.reason:
+            logger.info("[step %d] reason: %s", step, action.reason)
         return {
             "proposed_action": action.model_dump(),
             "status": "completed" if action.done else "planned",
@@ -266,7 +287,10 @@ class ArsiDeskGraph:
             pre_observation=state.get("observation"),
         )
         logger.info("[step %d] verify -> verified=%s (%s)", step, verification.verified, verification.details)
-        return {"verification": verification.model_dump()}
+        update: Dict[str, Any] = {"verification": verification.model_dump()}
+        if state.get("status") == "completed" and not verification.verified:
+            update["status"] = "planned"
+        return update
 
     def stop_node(self, state: AgentState) -> Dict[str, Any]:
         step = state.get("iteration", 1)
@@ -298,7 +322,7 @@ class ArsiDeskGraph:
     @staticmethod
     def route_after_plan(state: AgentState) -> str:
         action = state.get("proposed_action") or {}
-        if action.get("done"):
+        if action.get("done") and str(action.get("operation", "checkpoint")).casefold() == "checkpoint":
             return "done"
         return "classify"
 

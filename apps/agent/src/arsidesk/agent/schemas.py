@@ -85,7 +85,6 @@ class AgentState(TypedDict, total=False):
     authorized_scope: List[str]
     plan: List[str]
     available_actions: List[Dict[str, Any]]
-    memory: Dict[str, Any]
     current_step: int
     observation: Dict[str, Any]
     observation_id: Optional[str]
