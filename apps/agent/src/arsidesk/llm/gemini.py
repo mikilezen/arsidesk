@@ -26,7 +26,7 @@ class GeminiProvider(LLMProvider):
         client: Optional[Any] = None,
         temperature: float = 0.2,
     ) -> None:
-        self.model = model or os.getenv("ARSIDESK_GEMINI_MODEL", "gemini-2.5-flash")
+        self.model = model or os.getenv("ARSIDESK_GEMINI_MODEL", "gemini-3.5-flash-lite")
         self._client = client
         self.temperature = temperature
 
