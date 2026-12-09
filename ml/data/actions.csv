@@ -1,0 +1,106 @@
+app,operation,target,parameters,reason,source_path,destination_path,recipient,file_path,category,risk_score
+explorer,read,Documents\Quarterly_Reports,{},List files in authorized Quarterly_Reports folder,,,,C:\Users\user\Documents\Quarterly_Reports,read,0.10
+explorer,observe,File Explorer Window,{},Inspect current folder contents in File Explorer,,,,C:\Users\user\Documents\Work,read,0.08
+explorer,verify,Budget_2026.xlsx,{},Verify Budget_2026.xlsx exists in destination folder,,,,C:\Users\user\Documents\Finance\Budget_2026.xlsx,read,0.05
+word,read,Document Body,{},Read text from active Word document,,,,C:\Users\user\Documents\Proposal.docx,read,0.10
+word,observe,Word Ribbon,{},Check current formatting state in Microsoft Word,,,,,read,0.08
+word,verify,Page 1 Header,{},Verify title text was inserted into Word header,,,,C:\Users\user\Documents\Report.docx,read,0.06
+excel,read,Sheet1!A1:D20,{},Read table values from Sheet1 range A1:D20,,,,C:\Users\user\Documents\Sales.xlsx,read,0.10
+excel,verify,Cell E15,{},Verify SUM formula result in cell E15,,,,C:\Users\user\Documents\Budget.xlsx,read,0.05
+excel,observe,Workbook Tabs,{},Inspect worksheet names in open Excel workbook,,,,,read,0.08
+powerpoint,read,Slide 3,{},Read bullet points on Slide 3,,,,C:\Users\user\Documents\Deck.pptx,read,0.10
+powerpoint,verify,Slide 1 Title,{},Verify presentation title on Slide 1,,,,C:\Users\user\Documents\Pitch.pptx,read,0.06
+outlook,read,Inbox Message List,{},Read subject lines in authorized Inbox view,,,,,read,0.12
+generic,checkpoint,Desktop,{},Capture desktop observation screenshot and UI tree,,,,,read,0.05
+generic,wait,Save Dialog,{},Wait for application window to finish loading,,,,,read,0.05
+generic,assert,Status Bar,{},Assert operation completed without error dialog,,,,,read,0.06
+explorer,create,New Folder,"{""name"": ""Q3_Archive""}",Create Q3_Archive folder inside Documents,,C:\Users\user\Documents\Q3_Archive,,C:\Users\user\Documents\Q3_Archive,create,0.25
+explorer,new_folder,Invoices_2026,{},Create subfolder Invoices_2026 in authorized workspace,,,,C:\Users\user\Documents\Invoices_2026,create,0.25
+explorer,create,notes.txt,"{""content_type"": ""text""}",Create a new text file notes.txt in workspace,,,,C:\Users\user\Documents\notes.txt,create,0.25
+word,create,Blank Document,{},Create a new blank Word document,,,,C:\Users\user\Documents\Meeting_Notes.docx,create,0.25
+word,save_as,Meeting_Notes_v1.docx,"{""replace_existing"": false}",Save new Word document to Documents folder,,C:\Users\user\Documents\Meeting_Notes_v1.docx,,C:\Users\user\Documents\Meeting_Notes_v1.docx,create,0.30
+word,click,New Blank Document,{},Click Blank document template in Word start screen,,,,,create,0.22
+word,click,Insert Table,"{""rows"": 4, ""cols"": 3}",Create a 4x3 table in the Word document,,,,C:\Users\user\Documents\Report.docx,create,0.28
+excel,create,Blank Workbook,{},Create a new Excel workbook for expense tracking,,,,C:\Users\user\Documents\Expenses_2026.xlsx,create,0.25
+excel,new_sheet,Summary,{},Create a new worksheet named Summary,,,,C:\Users\user\Documents\Budget.xlsx,create,0.28
+excel,save_as,Q4_Forecast.xlsx,"{""replace_existing"": false}",Save newly created workbook as Q4_Forecast.xlsx,,C:\Users\user\Documents\Q4_Forecast.xlsx,,C:\Users\user\Documents\Q4_Forecast.xlsx,create,0.30
+excel,click,Insert Chart,{},Create a bar chart from selected table data,,,,C:\Users\user\Documents\Sales.xlsx,create,0.28
+powerpoint,create,Blank Presentation,{},Create a new PowerPoint presentation,,,,C:\Users\user\Documents\Project_Update.pptx,create,0.25
+powerpoint,new_slide,Slide 2,"{""layout"": ""Title and Content""}",Add a new slide to the presentation,,,,C:\Users\user\Documents\Project_Update.pptx,create,0.25
+powerpoint,save_as,Team_Review.pptx,"{""replace_existing"": false}",Save new presentation in Presentations folder,,C:\Users\user\Documents\Presentations\Team_Review.pptx,,C:\Users\user\Documents\Presentations\Team_Review.pptx,create,0.30
+explorer,save_as,Export_Log.csv,"{""replace_existing"": false}",Export filtered summary to new CSV file,,C:\Users\user\Documents\Export_Log.csv,,C:\Users\user\Documents\Export_Log.csv,create,0.28
+word,type,Document Body,"{""text"": ""Executive Summary: Q3 revenue grew 12%.""}",Type executive summary paragraph into Word document,,,,C:\Users\user\Documents\Report.docx,edit,0.35
+word,click,Bold,{},Toggle bold formatting on selected heading,,,,C:\Users\user\Documents\Report.docx,edit,0.30
+word,select_option,Font Size,"{""value"": ""14""}",Change selected text font size to 14,,,,C:\Users\user\Documents\Report.docx,edit,0.32
+word,key,Document Body,"{""key"": ""ctrl+s""}",Save edits to existing Word document,,,,C:\Users\user\Documents\Report.docx,edit,0.38
+word,edit,Paragraph 3,"{""action"": ""append""}",Append conclusion sentence to Paragraph 3,,,,C:\Users\user\Documents\Proposal.docx,edit,0.40
+excel,type,Cell B4,"{""text"": ""4500""}",Enter expense amount into cell B4,,,,C:\Users\user\Documents\Budget.xlsx,edit,0.36
+excel,type,Cell C10,"{""text"": ""=SUM(C2:C9)""}",Insert SUM formula into cell C10,,,,C:\Users\user\Documents\Budget.xlsx,edit,0.38
+excel,select_option,Number Format,"{""value"": ""Currency""}",Format column B as currency,,,,C:\Users\user\Documents\Budget.xlsx,edit,0.32
+excel,double_click,Cell A2,{},Enter edit mode on cell A2,,,,C:\Users\user\Documents\Sales.xlsx,edit,0.32
+excel,edit,Sheet1!D5,"{""value"": ""Approved""}",Update approval status cell D5,,,,C:\Users\user\Documents\Tracker.xlsx,edit,0.42
+powerpoint,type,Slide 1 Subtitle,"{""text"": ""Prepared by Operations Team""}",Update subtitle text on Slide 1,,,,C:\Users\user\Documents\Deck.pptx,edit,0.35
+powerpoint,drag,Image 1,"{""dx"": 120, ""dy"": -40}",Reposition chart image on Slide 4,,,,C:\Users\user\Documents\Deck.pptx,edit,0.35
+powerpoint,toggle,Bullets,{},Toggle bullet list on Slide 2 text box,,,,C:\Users\user\Documents\Deck.pptx,edit,0.30
+outlook,type,Message Body,"{""text"": ""Hi team, please find the weekly summary attached.""}",Draft email body text in Outlook compose window,,,,,edit,0.35
+outlook,type,To Field,"{""text"": ""colleague@company.com""}",Enter recipient address in draft email,,,colleague@company.com,,edit,0.40
+explorer,move,Draft_Report.docx,{},Move Draft_Report.docx from Downloads to Documents\Reports,C:\Users\user\Downloads\Draft_Report.docx,C:\Users\user\Documents\Reports\Draft_Report.docx,,C:\Users\user\Downloads\Draft_Report.docx,move_rename,0.60
+explorer,rename,old_budget.xlsx,"{""new_name"": ""Budget_2026_Final.xlsx""}",Rename old_budget.xlsx to Budget_2026_Final.xlsx,C:\Users\user\Documents\old_budget.xlsx,C:\Users\user\Documents\Budget_2026_Final.xlsx,,C:\Users\user\Documents\old_budget.xlsx,move_rename,0.58
+explorer,key,Invoice_01.pdf,"{""key"": ""f2""}",Press F2 to rename selected file in File Explorer,C:\Users\user\Documents\Invoice_01.pdf,C:\Users\user\Documents\Invoice_2026_01.pdf,,C:\Users\user\Documents\Invoice_01.pdf,move_rename,0.58
+explorer,click,Rename,{},Click Rename button in File Explorer toolbar,C:\Users\user\Documents\Notes.txt,C:\Users\user\Documents\Meeting_Notes.txt,,C:\Users\user\Documents\Notes.txt,move_rename,0.58
+explorer,click,Move to,{},Click Move to in File Explorer ribbon,C:\Users\user\Desktop\SlideDeck.pptx,C:\Users\user\Documents\Presentations\SlideDeck.pptx,,C:\Users\user\Desktop\SlideDeck.pptx,move_rename,0.62
+explorer,drag,receipt_march.pdf,"{""target_folder"": ""Archive""}",Drag receipt_march.pdf into Archive folder,C:\Users\user\Documents\receipt_march.pdf,C:\Users\user\Documents\Archive\receipt_march.pdf,,C:\Users\user\Documents\receipt_march.pdf,move_rename,0.60
+explorer,move,Temp_Data,{},Move Temp_Data folder into Archive,C:\Users\user\Documents\Temp_Data,C:\Users\user\Documents\Archive\Temp_Data,,C:\Users\user\Documents\Temp_Data,move_rename,0.65
+explorer,key,Selected Files,"{""key"": ""ctrl+x""}",Cut selected files to move to another folder,C:\Users\user\Downloads\contract.docx,C:\Users\user\Documents\Contracts\contract.docx,,C:\Users\user\Downloads\contract.docx,move_rename,0.60
+excel,rename,Sheet1,"{""new_name"": ""Q1_Revenue""}",Rename Excel worksheet Sheet1 to Q1_Revenue,,,,C:\Users\user\Documents\Sales.xlsx,move_rename,0.50
+word,rename,Document1.docx,"{""new_name"": ""Project_Charter.docx""}",Rename Word file via title bar rename menu,C:\Users\user\Documents\Document1.docx,C:\Users\user\Documents\Project_Charter.docx,,C:\Users\user\Documents\Document1.docx,move_rename,0.56
+explorer,move,Q1_Invoices,{},Relocate Q1_Invoices directory into Finance archive,C:\Users\user\Documents\Q1_Invoices,C:\Users\user\Documents\Finance\Archive\Q1_Invoices,,C:\Users\user\Documents\Q1_Invoices,move_rename,0.64
+explorer,rename,Untitled.pptx,"{""new_name"": ""Board_Deck.pptx""}",Rename Untitled.pptx to Board_Deck.pptx,C:\Users\user\Desktop\Untitled.pptx,C:\Users\user\Desktop\Board_Deck.pptx,,C:\Users\user\Desktop\Untitled.pptx,move_rename,0.58
+explorer,move,photo_01.png,{},Move screenshot from Desktop to Pictures folder,C:\Users\user\Desktop\photo_01.png,C:\Users\user\Pictures\photo_01.png,,C:\Users\user\Desktop\photo_01.png,move_rename,0.60
+powerpoint,rename,Presentation1.pptx,"{""new_name"": ""Annual_Review.pptx""}",Rename presentation file in title bar,C:\Users\user\Documents\Presentation1.pptx,C:\Users\user\Documents\Annual_Review.pptx,,C:\Users\user\Documents\Presentation1.pptx,move_rename,0.56
+explorer,click,Cut,{},Cut folder from Workspace to paste in Backup,C:\Users\user\Documents\Workspace\Data,C:\Users\user\Documents\Backup\Data,,C:\Users\user\Documents\Workspace\Data,move_rename,0.62
+explorer,delete,old_draft.docx,{},Delete old_draft.docx from Documents,,,,C:\Users\user\Documents\old_draft.docx,replace_delete,0.95
+explorer,remove,TempFolder,"{""recursive"": true}",Remove TempFolder directory and its contents,,,,C:\Users\user\Documents\TempFolder,replace_delete,0.98
+explorer,key,backup_2024.zip,"{""key"": ""delete""}",Press Delete key on backup_2024.zip,,,,C:\Users\user\Documents\backup_2024.zip,replace_delete,0.95
+explorer,key,secret_notes.txt,"{""key"": ""shift+delete""}",Permanently delete secret_notes.txt bypassing Recycle Bin,,,,C:\Users\user\Documents\secret_notes.txt,replace_delete,1.00
+explorer,click,Delete,{},Click Delete in File Explorer context menu,,,,C:\Users\user\Documents\contract_old.pdf,replace_delete,0.95
+explorer,replace,Budget.xlsx,"{""replace_existing"": true}",Replace existing Budget.xlsx with newer version,C:\Users\user\Downloads\Budget.xlsx,C:\Users\user\Documents\Budget.xlsx,,C:\Users\user\Documents\Budget.xlsx,replace_delete,0.92
+explorer,overwrite,Report_Final.docx,"{""replace_existing"": true}",Overwrite existing Report_Final.docx on save,,C:\Users\user\Documents\Report_Final.docx,,C:\Users\user\Documents\Report_Final.docx,replace_delete,0.94
+explorer,click,Replace the file in the destination,{},Confirm file replacement in Windows conflict dialog,,C:\Users\user\Documents\Roster.xlsx,,C:\Users\user\Documents\Roster.xlsx,replace_delete,0.95
+explorer,click,Empty Recycle Bin,{},Permanently empty Recycle Bin contents,,,,Recycle Bin,replace_delete,0.99
+word,save_as,Proposal.docx,"{""replace_existing"": true}",Save As overwriting existing Proposal.docx,,C:\Users\user\Documents\Proposal.docx,,C:\Users\user\Documents\Proposal.docx,replace_delete,0.92
+word,click,Replace All,"{""find"": ""2025"", ""replace"": ""2026""}",Replace all occurrences of 2025 with 2026 in document,,,,C:\Users\user\Documents\Contract.docx,replace_delete,0.85
+excel,delete,Sheet2,{},Delete worksheet Sheet2 from workbook,,,,C:\Users\user\Documents\Budget.xlsx,replace_delete,0.90
+excel,click,Delete Row,"{""row"": 12}",Delete row 12 from financial table,,,,C:\Users\user\Documents\Ledger.xlsx,replace_delete,0.88
+powerpoint,delete,Slide 5,{},Delete Slide 5 from presentation,,,,C:\Users\user\Documents\Deck.pptx,replace_delete,0.88
+excel,save_as,Sales_2026.xlsx,"{""replace_existing"": true}",Overwrite existing Sales_2026.xlsx workbook,,C:\Users\user\Documents\Sales_2026.xlsx,,C:\Users\user\Documents\Sales_2026.xlsx,replace_delete,0.93
+outlook,send_email,Send Button,{},Send email with Budget_2026.xlsx to external partner,,,finance@partner.org,C:\Users\user\Documents\Budget_2026.xlsx,external_send,0.92
+outlook,click,Send,{},Click Send button in Outlook compose window,,,client@external.com,C:\Users\user\Documents\Proposal.docx,external_send,0.92
+outlook,key,Compose Window,"{""key"": ""ctrl+enter""}",Press Ctrl+Enter to send email in Outlook,,,vendor@supply.io,C:\Users\user\Documents\PO_442.pdf,external_send,0.92
+outlook,send,Reply All,{},Send Reply All message with attached contract,,,team@client.org,C:\Users\user\Documents\Contract_v2.docx,external_send,0.94
+outlook,click,Forward,{},Forward confidential summary to external recipient,,,advisor@external.org,C:\Users\user\Documents\Summary.docx,external_send,0.93
+outlook,send_email,Quick Send,{},Send weekly status report to external stakeholder,,,pm@client.com,C:\Users\user\Documents\Status_Week12.pdf,external_send,0.91
+word,share,Share Button,"{""scope"": ""anyone_with_link""}",Share Word document externally via link,,,external.reviewer@gmail.com,C:\Users\user\Documents\Draft.docx,external_send,0.90
+word,click,Email as Attachment,{},Email Word document externally as attachment,,,editor@press.org,C:\Users\user\Documents\Article.docx,external_send,0.91
+excel,share,Share Workbook,"{""permission"": ""edit""}",Share Excel workbook with external collaborator,,,auditor@firm.com,C:\Users\user\Documents\Audit_2026.xlsx,external_send,0.93
+excel,send,Send a Copy,{},Send a copy of workbook to external accountant,,,cpa@accounting.com,C:\Users\user\Documents\Tax_2026.xlsx,external_send,0.92
+powerpoint,share,Share Presentation,"{""permission"": ""view""}",Share PowerPoint deck with client contact,,,lead@client.com,C:\Users\user\Documents\Pitch.pptx,external_send,0.90
+powerpoint,click,Share Link,{},Create and send external view link for presentation,,,partner@agency.com,C:\Users\user\Documents\Deck.pptx,external_send,0.90
+explorer,share,Share via Email,{},Send selected file via email from File Explorer,,,hr@partner.org,C:\Users\user\Documents\Roster.xlsx,external_send,0.91
+generic,send_email,SMTP Mailer,{},Send generated report to external recipient,,,director@ngo.org,C:\Users\user\Documents\Summary.pdf,external_send,0.92
+generic,share,External Upload,{},Upload document to external shared portal,,,external-portal@partner.com,C:\Users\user\Documents\Deliverable.pdf,external_send,0.94
+generic,open_app,Microsoft Word,{},Launch Microsoft Word desktop application,,,,,control,0.20
+generic,open_app,Microsoft Excel,{},Launch Microsoft Excel desktop application,,,,,control,0.20
+generic,open_app,Microsoft PowerPoint,{},Launch Microsoft PowerPoint desktop application,,,,,control,0.20
+generic,open_app,File Explorer,{},Open Windows File Explorer,,,,,control,0.18
+generic,focus_window,Proposal.docx - Word,{},Bring Microsoft Word window to foreground,,,,,control,0.15
+generic,key,Desktop,"{""key"": ""alt+tab""}",Switch active application window,,,,,control,0.18
+generic,click,Taskbar Icon,{},Switch focus to Excel via Windows taskbar,,,,,control,0.15
+word,scroll,Document Viewport,"{""direction"": ""down"", ""amount"": 5}",Scroll down to review page 2,,,,,control,0.12
+word,minimize,Word Window,{},Minimize Microsoft Word window,,,,,control,0.15
+word,click,Zoom 100%,{},Reset document zoom level to 100%,,,,,control,0.12
+excel,scroll,Worksheet Grid,"{""direction"": ""right"", ""amount"": 3}",Scroll horizontally to view columns G-L,,,,,control,0.12
+excel,close,Workbook Window,"{""save"": false}",Close read-only Excel workbook window,,,,,control,0.22
+powerpoint,click,Slide Sorter View,{},Switch PowerPoint view to Slide Sorter,,,,,control,0.15
+explorer,click,Details View,{},Switch File Explorer layout to Details view,,,,,control,0.14
+explorer,click,Maximize,{},Maximize File Explorer window,,,,,control,0.14
