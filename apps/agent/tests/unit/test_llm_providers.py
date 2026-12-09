@@ -1,0 +1,108 @@
+"""Unit tests for Groq, OpenAI, and Gemini LLM providers and structured I/O."""
+
+from __future__ import annotations
+
+import json
+from types import SimpleNamespace
+from typing import Any, Dict
+
+from arsidesk.llm import GeminiProvider, GroqProvider, LLMRouter, OpenAIProvider
+
+
+def _sample_action_json() -> str:
+    return json.dumps({
+        "app": "word",
+        "operation": "type",
+        "target": None,
+        "parameters": {"value": "Hello"},
+        "reason": "Type greeting",
+        "expected_outcome": "Greeting visible",
+        "done": False,
+    })
+
+
+def test_groq_provider_streaming_and_params() -> None:
+    captured: Dict[str, Any] = {}
+    payload = _sample_action_json()
+    chunks = [
+        SimpleNamespace(choices=[SimpleNamespace(delta=SimpleNamespace(content=payload[:20]))]),
+        SimpleNamespace(choices=[SimpleNamespace(delta=SimpleNamespace(content=payload[20:]))]),
+    ]
+
+    class _FakeCompletions:
+        def create(self, **kwargs: Any):
+            captured.update(kwargs)
+            return iter(chunks)
+
+    fake_client = SimpleNamespace(chat=SimpleNamespace(completions=_FakeCompletions()))
+    provider = GroqProvider(client=fake_client)
+    action = provider.propose_action(
+        instruction="Type Hello in Word",
+        observation={"ui": {"window": {"title": "Word"}}},
+        plan=["Type Hello"],
+        trace_events=[],
+        system_prompt="System",
+    )
+
+    assert captured["model"] == "qwen/qwen3.8-27b"
+    assert captured["temperature"] == 0.6
+    assert captured["max_completion_tokens"] == 2048
+    assert captured["top_p"] == 0.95
+    assert captured["reasoning_effort"] == "default"
+    assert captured["stream"] is True
+    assert captured["stop"] is None
+    assert action.app == "word"
+    assert action.operation == "type"
+    assert action.parameters == {"value": "Hello"}
+
+
+def test_openai_provider_structured_output() -> None:
+    captured: Dict[str, Any] = {}
+
+    class _FakeCompletions:
+        def create(self, **kwargs: Any):
+            captured.update(kwargs)
+            return SimpleNamespace(
+                choices=[SimpleNamespace(message=SimpleNamespace(content=_sample_action_json()))]
+            )
+
+    fake_client = SimpleNamespace(chat=SimpleNamespace(completions=_FakeCompletions()))
+    provider = OpenAIProvider(client=fake_client)
+    action = provider.propose_action(
+        instruction="Type Hello",
+        observation={},
+        plan=[],
+        trace_events=[],
+        system_prompt="System",
+    )
+    assert captured["response_format"] == {"type": "json_object"}
+    assert action.operation == "type"
+
+
+def test_gemini_provider_structured_output() -> None:
+    captured: Dict[str, Any] = {}
+
+    class _FakeModels:
+        def generate_content(self, **kwargs: Any):
+            captured.update(kwargs)
+            return SimpleNamespace(text=_sample_action_json())
+
+    fake_client = SimpleNamespace(models=_FakeModels())
+    provider = GeminiProvider(client=fake_client)
+    action = provider.propose_action(
+        instruction="Type Hello",
+        observation={},
+        plan=[],
+        trace_events=[],
+        system_prompt="System",
+    )
+    assert "contents" in captured
+    assert action.app == "word"
+
+
+def test_router_registers_all_three_providers() -> None:
+    router = LLMRouter.with_defaults(default_provider="groq")
+    assert isinstance(router.get("groq"), GroqProvider)
+    assert isinstance(router.get("openai"), OpenAIProvider)
+    assert isinstance(router.get("gemini"), GeminiProvider)
+    assert isinstance(router.get(), GroqProvider)

@@ -6,10 +6,9 @@ import {
   IconArrowUp,
   IconCheck,
   IconChevronDown,
-  IconGemini,
   IconMic,
   IconNewTask,
-  IconOpenAI,
+  ProviderIcon,
   ArsiDeskborder
 } from '../components/Icons';
 import { useDictation } from '../hooks/useDictation';
@@ -63,9 +62,10 @@ const APPROVAL_OPTIONS: {
   },
 ];
 
-const MODEL_OPTIONS: { id: string; provider: 'OpenAI' | 'Gemini' }[] = [
+const MODEL_OPTIONS: { id: string; provider: AppSettings['provider'] }[] = [
   { id: 'GPT-6.2 Astra', provider: 'OpenAI' },
   { id: 'Gemini 4 Neon', provider: 'Gemini' },
+  { id: 'Qwen 3.8', provider: 'Groq' },
   { id: 'GPT-6.2 Sol', provider: 'OpenAI' },
   { id: 'Gemini 4 Carbon', provider: 'Gemini' },
   { id: 'Gemini 4 Hydrogen', provider: 'Gemini' },
@@ -338,11 +338,7 @@ export function NewTaskPage({
                     aria-haspopup="menu"
                     title="Select model"
                   >
-                    {activeModel.provider === 'OpenAI' ? (
-                      <IconOpenAI size={13} />
-                    ) : (
-                      <IconGemini size={13} />
-                    )}
+                    <ProviderIcon provider={activeModel.provider} size={13} />
                     <span>{activeModel.id}</span>
                     <IconChevronDown size={11} />
                   </button>
@@ -371,11 +367,7 @@ export function NewTaskPage({
                             }}
                           >
                             <span className="model-option-left">
-                              {modelOption.provider === 'OpenAI' ? (
-                                <IconOpenAI size={13} />
-                              ) : (
-                                <IconGemini size={13} />
-                              )}
+                              <ProviderIcon provider={modelOption.provider} size={13} />
                               <span className="composer-popover-title">{modelOption.id}</span>
                             </span>
                             <span className="composer-popover-check">

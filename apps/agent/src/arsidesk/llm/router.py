@@ -1,4 +1,4 @@
-"""Model provider router selecting OpenAI or Gemini."""
+"""Model provider router selecting OpenAI, Gemini, or Groq."""
 
 from __future__ import annotations
 
@@ -6,6 +6,9 @@ import os
 from typing import Dict, Optional
 
 from arsidesk.llm.base import LLMProvider
+from arsidesk.llm.gemini import GeminiProvider
+from arsidesk.llm.groq import GroqProvider
+from arsidesk.llm.openai import OpenAIProvider
 
 
 class LLMRouter:
@@ -20,6 +23,18 @@ class LLMRouter:
         self.default_provider = (
             default_provider or os.getenv("ARSIDESK_LLM_PROVIDER", "gemini")
         ).casefold()
+
+    @classmethod
+    def with_defaults(cls, default_provider: Optional[str] = None) -> "LLMRouter":
+        """Create a router pre-registered with OpenAI, Gemini, and Groq providers."""
+        return cls(
+            providers={
+                "openai": OpenAIProvider(),
+                "gemini": GeminiProvider(),
+                "groq": GroqProvider(),
+            },
+            default_provider=default_provider,
+        )
 
     def register(self, name: str, provider: LLMProvider) -> None:
         self._providers[name.casefold()] = provider

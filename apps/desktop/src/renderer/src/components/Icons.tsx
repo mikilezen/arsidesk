@@ -290,6 +290,29 @@ export function IconGemini({ size = 14, className }: IconProps) {
   );
 }
 
+export function IconGroq({ size = 14, className }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 48 48" fill="none" className={className} aria-hidden="true">
+      <rect width="48" height="48" rx="6" fill="#F54200" />
+      <path d="M27.2 6.5L13.5 26.8H23.2L20.8 41.5L34.5 21.2H24.8L27.2 6.5Z" fill="#FFFFFF" />
+    </svg>
+  );
+}
+
+export function ProviderIcon({
+  provider,
+  size = 14,
+  className,
+}: {
+  provider: 'OpenAI' | 'Gemini' | 'Groq';
+  size?: number;
+  className?: string;
+}) {
+  if (provider === 'OpenAI') return <IconOpenAI size={size} className={className} />;
+  if (provider === 'Groq') return <IconGroq size={size} className={className} />;
+  return <IconGemini size={size} className={className} />;
+}
+
 export function AppToolBadge({ app }: { app: AppToolName }) {
   const gradId = useId();
 

@@ -1,5 +1,5 @@
 import type { AppSettings, SupportedLanguage, ThemeMode } from '../types';
-import { IconGemini, IconOpenAI } from '../components/Icons';
+import { ProviderIcon } from '../components/Icons';
 
 interface SettingsPageProps {
   settings: AppSettings;
@@ -7,6 +7,12 @@ interface SettingsPageProps {
 }
 
 const LANGUAGES: SupportedLanguage[] = ['English', 'Amharic', 'Afaan Oromoo', 'Tigrinya'];
+
+const DEFAULT_MODEL_BY_PROVIDER: Record<AppSettings['provider'], string> = {
+  OpenAI: 'GPT-6.2 Astra',
+  Gemini: 'Gemini 4 Carbon',
+  Groq: 'Qwen 3.8',
+};
 
 export function SettingsPage({ settings, onUpdateSettings }: SettingsPageProps) {
   return (
@@ -75,7 +81,7 @@ export function SettingsPage({ settings, onUpdateSettings }: SettingsPageProps) 
                 </div>
               </div>
               <div className="segmented-control" role="group" aria-label="Model provider">
-                {(['OpenAI', 'Gemini'] as const).map((provider) => (
+                {(['OpenAI', 'Gemini', 'Groq'] as const).map((provider) => (
                   <button
                     key={provider}
                     type="button"
@@ -84,11 +90,11 @@ export function SettingsPage({ settings, onUpdateSettings }: SettingsPageProps) 
                     onClick={() =>
                       onUpdateSettings({
                         provider,
-                        model: provider === 'OpenAI' ? 'GPT-6.2 Astra' : 'Gemini 4 Carbon',
+                        model: DEFAULT_MODEL_BY_PROVIDER[provider],
                       })
                     }
                   >
-                    {provider === 'OpenAI' ? <IconOpenAI size={13} /> : <IconGemini size={13} />}
+                    <ProviderIcon provider={provider} size={13} />
                     <span>{provider}</span>
                   </button>
                 ))}
