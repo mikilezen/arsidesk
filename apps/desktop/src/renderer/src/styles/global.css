@@ -638,7 +638,7 @@ button {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  z-index: 20;
+  z-index: 40;
 }
 
 .toolbar-dropdown-item {
@@ -697,7 +697,7 @@ button {
   min-width: 0;
   overflow-y: auto;
   padding: 32px 24px 40px;
-}
+}.newnew {display: flex;align-items: center;justify-content: center;flex-direction: column;gap: 12px;margin-bottom: 24px;}
 
 .content-column {
   max-width: 680px;
@@ -715,8 +715,8 @@ button {
 }
 
 .page-subtitle {
-  margin: 0 0 24px;
-  font-size: 14px;
+  margin: 20px 20px 24px;
+  font-size: 20px;
   line-height: 22px;
   color: var(--text-secondary);
 }
@@ -727,7 +727,7 @@ button {
     linear-gradient(var(--bg-elevated), var(--bg-elevated)) padding-box,
     linear-gradient(180deg, var(--composer-border-top) 0%, var(--border-hairline) 65%) border-box;
   border: 1px solid transparent;
-  border-radius: 12px;
+  border-radius: 15px;
   min-height: 40px;
   padding: 14px 16px;
   display: flex;
@@ -761,8 +761,164 @@ button {
 .composer-footer {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
+  gap: 12px;
   padding-top: 10px;
+}
+
+.composer-left-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.composer-picker-wrap {
+  position: relative;
+}
+
+.composer-picker-btn {
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.composer-picker-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.composer-picker-btn.danger {
+  color: #b62804;
+}
+
+.popover-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.composer-popover-menu {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  z-index: 40;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  border-radius: 10px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.permission-popover {
+  left: 0;
+  width: 500px;
+}
+
+.model-popover {
+  right: 0;
+  min-width: 210px;
+}
+
+.model-option-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.composer-popover-header {
+  padding: 6px 10px 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.composer-popover-item {
+  width: 100%;
+  padding: 8px 20px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+
+.composer-popover-item.compact {
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+}
+
+.composer-popover-item:hover {
+  background: var(--bg-hover);
+}
+
+.composer-popover-item.danger {
+  color: #d3350e;
+}
+
+.composer-popover-item.danger .composer-popover-desc {
+  color: #d63108;
+  opacity: 0.9;
+}
+
+.composer-popover-icon {
+  margin-top: 2px;
+  flex-shrink: 0;
+  display: inline-flex;
+  color: inherit;
+}
+
+.composer-popover-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.composer-popover-title {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: inherit;
+}
+
+.composer-popover-desc {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-muted);
+}
+
+.composer-popover-check {
+  width: 14px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  margin-top: 2px;
+}
+
+.composer-popover-item.compact .composer-popover-check {
+  margin-top: 0;
 }
 
 .composer-left-tools {
@@ -833,6 +989,37 @@ button {
   opacity: 0.5;
   cursor: not-allowed;
 }.in-0 {width: 65px;border-radius: 6px;}
+
+.dictate-btn {
+  height: 30px;
+  width: 30px;
+  border-radius: 9999px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-panel);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-app-region: no-drag;
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.dictate-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.dictate-btn.listening {
+  background: #ef4444;
+  border-color: #ef4444;
+  color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.25);
+}
+
+.dictate-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
 
 .composer-submit-group {
   display: flex;
@@ -1368,6 +1555,17 @@ button {
 .mini-desk-plus-btn:hover {
   background: var(--bg-hover);
   color: var(--text-primary);
+}
+
+.mini-desk-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mini-desk-dictate-btn {
+  width: 28px;
+  height: 28px;
 }
 
 .mini-desk-send-btn {
