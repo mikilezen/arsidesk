@@ -309,11 +309,27 @@ class UIA:
         try:
             control = self.auto.GetFocusedControl()
             if control:
-                focused = {"name": self.text(control, "Name"), "control_type": self.text(control, "ControlTypeName")}
+                focused = {
+                    "name": self.text(control, "Name"),
+                    "automation_id": self.text(control, "AutomationId"),
+                    "control_type": self.text(control, "ControlTypeName"),
+                    "box": self.box(control),
+                }
         except Exception:
             pass
+        try:
+            hwnd = int(getattr(window, "NativeWindowHandle", 0) or 0)
+        except Exception:
+            hwnd = 0
         return {
-            "window": {"name": self.text(window, "Name"), "class": self.text(window, "ClassName")},
+            "window": {
+                "name": self.text(window, "Name"),
+                "class": self.text(window, "ClassName"),
+                "state": winapi.window_state(hwnd),
+                "box": self.box(window),
+            },
+            "screen_size": winapi.screen_size(),
+            "open_windows": winapi.open_windows_summary(),
             "foreground": foreground,
             "focused": focused,
             "elements": elements,

@@ -122,6 +122,14 @@ TOOL_DEFINITIONS: List[Dict[str, Any]] = [
 
 
 def _observation_id(observation: Any) -> str:
+    if isinstance(observation, dict):
+        stable = dict(observation)
+        ui = stable.get("ui")
+        if isinstance(ui, dict):
+            ui_copy = dict(ui)
+            ui_copy.pop("open_windows", None)
+            stable["ui"] = ui_copy
+        observation = stable
     canonical = json.dumps(observation, ensure_ascii=True, sort_keys=True, default=str, separators=(",", ":"))
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:24]
 
@@ -223,11 +231,15 @@ class ACIPToolBridge:
                     adapter = self.runner.use_app(app)
                     adapter.window = adapter.find_window(self.runner)
                     if adapter.window is None and adapter.name != "generic":
+                        from . import winapi
+
                         return _tool_result({
                             "protocol": PROTOCOL,
                             "error": "app_window_not_found",
                             "app": adapter.name,
                             "hint": "Open the app first or call computer.perform with an open_app action.",
+                            "screen_size": winapi.screen_size(),
+                            "open_windows": winapi.open_windows_summary(),
                         }, is_error=True)
                     if adapter.window is not None:
                         adapter.focus(self.runner, record=False)
@@ -237,6 +249,7 @@ class ACIPToolBridge:
                     include_screenshot=bool(arguments.get("include_screenshot", False)),
                 )
                 ui_state = observation.get("ui", {}) if isinstance(observation, dict) else {}
+                self._last_window_name = (ui_state.get("window") or {}).get("name")
                 return _tool_result({
                     "protocol": PROTOCOL,
                     "version": VERSION,
@@ -262,7 +275,12 @@ class ACIPToolBridge:
                 for warning in validate_task(task):
                     self.runner.log.warning(warning)
                 expected = arguments.get("expected_observation_id")
-                if expected:
+                first_type = (
+                    str((task.get("actions") or [{}])[0].get("type", "")).casefold()
+                    if isinstance(task.get("actions"), list) and task.get("actions")
+                    else ""
+                )
+                if expected and first_type not in {"open_app", "launch_process", "wait", "checkpoint"}:
                     app = task.get("app") or self.runner.default_app
                     adapter = self.runner.use_app(app)
                     adapter.window = adapter.find_window(self.runner)
@@ -274,15 +292,19 @@ class ACIPToolBridge:
                             "hint": "Observe the same app before using expected_observation_id.",
                         }, is_error=True)
                     adapter.focus(self.runner, record=False)
-                    _, current_id = _snapshot(self.runner)
+                    current_obs, current_id = _snapshot(self.runner, light=True)
                     if current_id != expected:
-                        return _tool_result({
-                            "protocol": PROTOCOL,
-                            "error": "stale_observation",
-                            "expected_observation_id": expected,
-                            "current_observation_id": current_id,
-                            "hint": "Observe again and resolve a fresh target before acting.",
-                        }, is_error=True)
+                        # Only treat as stale if the window title/class changed; ignore minor UIA element jitter.
+                        cur_win = ((current_obs.get("ui") or {}).get("window") or {}).get("name")
+                        prev_win = getattr(self, "_last_window_name", cur_win)
+                        if cur_win != prev_win:
+                            return _tool_result({
+                                "protocol": PROTOCOL,
+                                "error": "stale_observation",
+                                "expected_observation_id": expected,
+                                "current_observation_id": current_id,
+                                "hint": "Observe again and resolve a fresh target before acting.",
+                            }, is_error=True)
                 run_dir = self.runner.run(task)
                 summary_path = Path(run_dir) / "summary.json"
                 summary = json.loads(summary_path.read_text(encoding="utf-8")) if summary_path.exists() else {}

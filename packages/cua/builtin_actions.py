@@ -76,9 +76,11 @@ def _scroll(r: Any, a: Dict[str, Any]) -> None:
 
 
 # ------------------------------------------------------------------ keyboard
-@register_action("type", required=("value",), optional=("tool", "is_editable", "replace_existing"),
-                 description="Replace existing editable text by default, then type the new value; set replace_existing=false to append.")
+@register_action("type", required=("value",), optional=("target", "tool", "is_editable", "replace_existing"),
+                 description="Focus target if provided, then type the value (replace_existing=false to append).")
 def _type(r: Any, a: Dict[str, Any]) -> None:
+    if a.get("target") is not None:
+        r.click(a["target"], label=a.get("label") or "Focus target before typing")
     r.type_text(str(a["value"]), str(a.get("tool", "tool_text_generation")),
                 is_editable=bool(a.get("is_editable", True)),
                 replace_existing=bool(a.get("replace_existing", True)),
@@ -122,6 +124,28 @@ def _focus_window(r: Any, a: Dict[str, Any]) -> None:
     if adapter.find_window(r) is None:
         raise TargetNotFound(f"No open window for {adapter.display_name}.")
     adapter.focus(r, record=True)
+
+
+@register_action(
+    "set_window_state",
+    required=("state",),
+    optional=("app",),
+    aliases=("window_state",),
+    description="Set an open window's state to 'maximized', 'minimized', or 'normal' (restore).",
+)
+def _set_window_state(r: Any, a: Dict[str, Any]) -> None:
+    from . import winapi
+
+    state_map = {"maximized": 3, "maximize": 3, "minimized": 6, "minimize": 6, "normal": 9, "restore": 9}
+    raw_state = str(a.get("state", "")).strip().casefold()
+    if raw_state not in state_map:
+        raise TaskValidationError(f"Unsupported window state {a.get('state')!r}; use 'maximized', 'minimized', or 'normal'.")
+    adapter = r.app(a["app"]) if a.get("app") else r.adapter
+    window = adapter.find_window(r)
+    if window is None:
+        raise TargetNotFound(f"No open window for {adapter.display_name}.")
+    hwnd = int(getattr(window, "NativeWindowHandle", 0) or 0)
+    winapi.show_window(hwnd, state_map[raw_state])
 
 
 @register_action("open_app", optional=("app", "strategies"),

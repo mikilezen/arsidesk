@@ -50,18 +50,33 @@ class ArsiDeskGraph:
         policy_engine: Optional[PolicyEngine] = None,
         approval_callback: Optional[ApprovalCallback] = None,
         observe_timeout: Optional[float] = 15.0,
+        enable_vision_fallback: bool = False,
+        enable_tool_discovery: bool = False,
     ) -> None:
         self.planner = planner
         self.executor = executor
         self.policy_engine = policy_engine or PolicyEngine()
         self.approval_callback = approval_callback
         self.observe_timeout = observe_timeout
+        self.enable_vision_fallback = enable_vision_fallback
+        self.enable_tool_discovery = enable_tool_discovery
 
-    def _observe_with_timeout(self, *, app: Optional[str], light: bool) -> Dict[str, Any]:
+    def _observe_with_timeout(
+        self,
+        *,
+        app: Optional[str],
+        light: bool,
+        include_screenshot: bool = False,
+    ) -> Dict[str, Any]:
         if self.observe_timeout is None or self.observe_timeout <= 0:
-            return self.executor.observe(app=app, light=light)
+            return self.executor.observe(app=app, light=light, include_screenshot=include_screenshot)
         pool = ThreadPoolExecutor(max_workers=1)
-        future = pool.submit(self.executor.observe, app=app, light=light)
+        future = pool.submit(
+            self.executor.observe,
+            app=app,
+            light=light,
+            include_screenshot=include_screenshot,
+        )
         try:
             return future.result(timeout=self.observe_timeout)
         finally:
@@ -91,11 +106,76 @@ class ArsiDeskGraph:
                 )
                 obs = {"structuredContent": {"current_state": {"ui": {"error": "observe_timeout", "detail": str(light_exc)}}}}
         payload = obs.get("structuredContent", obs) if isinstance(obs, dict) else {}
-        return {
-            "observation": payload.get("current_state", payload),
+        if isinstance(obs, dict) and obs.get("isError") and app is not None:
+            logger.info("[step %d] observe(app=%s) returned error; falling back to desktop observe(app=None)", step, app)
+            try:
+                fallback_obs = self._observe_with_timeout(app=None, light=True)
+                fallback_payload = fallback_obs.get("structuredContent", fallback_obs) if isinstance(fallback_obs, dict) else {}
+                if isinstance(fallback_payload, dict) and "current_state" in fallback_payload:
+                    payload = fallback_payload
+            except (FuturesTimeoutError, Exception):
+                pass
+        current_state = payload.get("current_state", payload)
+        ui_block = current_state.get("ui", {}) if isinstance(current_state, dict) else {}
+        if (
+            self.enable_vision_fallback
+            and isinstance(ui_block, dict)
+            and not ui_block.get("elements")
+            and (ui_block.get("truncated") or ui_block.get("error"))
+        ):
+            logger.info("[step %d] UIA tree empty/truncated; requesting screenshot fallback", step)
+            try:
+                vis_obs = self._observe_with_timeout(app=app, light=True, include_screenshot=True)
+                vis_payload = vis_obs.get("structuredContent", vis_obs) if isinstance(vis_obs, dict) else {}
+                if isinstance(vis_payload, dict) and "current_state" in vis_payload:
+                    payload = vis_payload
+                    current_state = payload.get("current_state", payload)
+            except (FuturesTimeoutError, Exception):
+                pass
+
+        result: Dict[str, Any] = {
+            "observation": current_state,
             "observation_id": payload.get("observation_id"),
             "iteration": step,
         }
+        ui_summary = current_state.get("ui", {}) if isinstance(current_state, dict) else {}
+        if isinstance(ui_summary, dict):
+            win = ui_summary.get("window") or {}
+            foc = ui_summary.get("focused") or {}
+            open_wins = ui_summary.get("open_windows") or []
+            elems = ui_summary.get("elements") or []
+            logger.info(
+                "[step %d] observed: window=%r state=%s focused=%r elements=%d open_windows=%d%s",
+                step,
+                win.get("name"),
+                win.get("state"),
+                foc.get("name"),
+                len(elems) if isinstance(elems, list) else 0,
+                len(open_wins) if isinstance(open_wins, list) else 0,
+                f" error={ui_summary.get('error')}" if ui_summary.get("error") else "",
+            )
+        if (
+            self.enable_tool_discovery
+            and not state.get("available_actions")
+            and hasattr(self.executor, "describe")
+        ):
+            try:
+                desc = self.executor.describe()
+                desc_payload = desc.get("structuredContent", desc) if isinstance(desc, dict) else {}
+                actions = desc_payload.get("actions") if isinstance(desc_payload, dict) else None
+                if isinstance(actions, list):
+                    result["available_actions"] = [
+                        {
+                            "name": a.get("name"),
+                            "required": a.get("required", []),
+                            "optional": a.get("optional", []),
+                        }
+                        for a in actions
+                        if isinstance(a, dict) and a.get("name")
+                    ]
+            except Exception:
+                pass
+        return result
 
     def plan_node(self, state: AgentState) -> Dict[str, Any]:
         step = state.get("iteration", 1)
@@ -105,14 +185,21 @@ class ArsiDeskGraph:
             observation=state.get("observation", {}),
             plan=state.get("plan", []),
             trace_events=state.get("trace_events", []),
+            available_actions=state.get("available_actions"),
         )
         logger.info(
-            "[step %d] plan -> %s.%s (done=%s)",
+            "[step %d] plan -> %s.%s (done=%s) target=%r params=%r",
             step,
             action.app,
             action.operation,
             action.done,
+            action.target,
+            action.parameters,
         )
+        if action.thought:
+            logger.info("[step %d] thought: %s", step, action.thought)
+        if action.reason:
+            logger.info("[step %d] reason: %s", step, action.reason)
         return {
             "proposed_action": action.model_dump(),
             "status": "completed" if action.done else "planned",
@@ -193,9 +280,17 @@ class ArsiDeskGraph:
     def verify_node(self, state: AgentState) -> Dict[str, Any]:
         step = state.get("iteration", 1)
         action = ProposedAction.model_validate(state["proposed_action"])
-        verification = verify_execution(action, state.get("execution_result") or {})
+        verification = verify_execution(
+            action,
+            state.get("execution_result") or {},
+            pre_observation_id=state.get("observation_id"),
+            pre_observation=state.get("observation"),
+        )
         logger.info("[step %d] verify -> verified=%s (%s)", step, verification.verified, verification.details)
-        return {"verification": verification.model_dump()}
+        update: Dict[str, Any] = {"verification": verification.model_dump()}
+        if state.get("status") == "completed" and not verification.verified:
+            update["status"] = "planned"
+        return update
 
     def stop_node(self, state: AgentState) -> Dict[str, Any]:
         step = state.get("iteration", 1)
@@ -227,7 +322,7 @@ class ArsiDeskGraph:
     @staticmethod
     def route_after_plan(state: AgentState) -> str:
         action = state.get("proposed_action") or {}
-        if action.get("done"):
+        if action.get("done") and str(action.get("operation", "checkpoint")).casefold() == "checkpoint":
             return "done"
         return "classify"
 

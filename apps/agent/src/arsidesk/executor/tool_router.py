@@ -47,9 +47,15 @@ class ToolRouter:
     def describe(self) -> Dict[str, Any]:
         return self.bridge.call("computer.describe", {})
 
-    def observe(self, *, app: Optional[str] = None, light: bool = False) -> Dict[str, Any]:
-        """Scrape UI tree and document content without capturing screenshots."""
-        args: Dict[str, Any] = {"light": light, "include_screenshot": False}
+    def observe(
+        self,
+        *,
+        app: Optional[str] = None,
+        light: bool = False,
+        include_screenshot: bool = False,
+    ) -> Dict[str, Any]:
+        """Scrape UI tree and document content without capturing screenshots by default."""
+        args: Dict[str, Any] = {"light": light, "include_screenshot": include_screenshot}
         if app:
             args["app"] = app
         return self.bridge.call("computer.observe", args)
@@ -78,6 +84,9 @@ class ToolRouter:
             "include_screenshot": False,
             "finish": True,
         }
-        if expected_observation_id:
+        if (
+            expected_observation_id
+            and action.operation.casefold() not in {"open_app", "launch_process", "wait", "checkpoint"}
+        ):
             params["expected_observation_id"] = expected_observation_id
         return self.bridge.call("computer.perform", params)

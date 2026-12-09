@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import logging
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence
@@ -59,13 +60,22 @@ class TaskPlanner:
         plan: List[str],
         trace_events: List[Dict[str, Any]],
         app_name: Optional[str] = None,
+        available_actions: Optional[List[Dict[str, Any]]] = None,
     ) -> ProposedAction:
         skill_prompt = load_skill_prompt(app_name=app_name, instruction=instruction)
-        combined_prompt = (
-            f"{self.system_prompt}\n\n{skill_prompt}".strip()
-            if skill_prompt
-            else self.system_prompt
-        )
+        sections = [self.system_prompt]
+        if skill_prompt:
+            sections.append(skill_prompt)
+        if available_actions:
+            compact_actions = [
+                f"{a['name']}({', '.join(a.get('required', []))})"
+                for a in available_actions
+                if a.get("name")
+            ]
+            sections.append(
+                "## Available CUA Actions\n" + ", ".join(compact_actions)
+            )
+        combined_prompt = "\n\n".join(s for s in sections if s).strip()
         primary = (self.provider_name or self.router.default_provider).casefold()
         candidates = [primary] + [
             name.casefold() for name in self.fallback_providers if name.casefold() != primary

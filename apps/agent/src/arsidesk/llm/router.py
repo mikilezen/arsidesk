@@ -6,9 +6,11 @@ import os
 from typing import Dict, Optional
 
 from arsidesk.llm.base import LLMProvider
+from arsidesk.llm.cloudflare import CloudflareProvider
 from arsidesk.llm.gemini import GeminiProvider
 from arsidesk.llm.groq import GroqProvider
 from arsidesk.llm.openai import OpenAIProvider
+from arsidesk.llm.openrouter import OpenRouterProvider
 
 
 class LLMRouter:
@@ -32,6 +34,8 @@ class LLMRouter:
                 "openai": OpenAIProvider(),
                 "gemini": GeminiProvider(),
                 "groq": GroqProvider(),
+                "cloudflare": CloudflareProvider(),
+                "openrouter": OpenRouterProvider(),
             },
             default_provider=default_provider,
         )

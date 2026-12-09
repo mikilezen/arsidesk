@@ -198,7 +198,14 @@ class Runner:
         try:
             window = self.active_window()
         except Exception as exc:
-            return {"error": "no_active_window", "detail": str(exc)[:160]}
+            from . import winapi
+
+            return {
+                "error": "no_active_window",
+                "detail": str(exc)[:160],
+                "screen_size": winapi.screen_size(),
+                "open_windows": winapi.open_windows_summary(),
+            }
         try:
             cfg = self.config
             return self.uia.snapshot(
