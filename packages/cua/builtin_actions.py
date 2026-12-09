@@ -124,6 +124,28 @@ def _focus_window(r: Any, a: Dict[str, Any]) -> None:
     adapter.focus(r, record=True)
 
 
+@register_action(
+    "set_window_state",
+    required=("state",),
+    optional=("app",),
+    aliases=("window_state",),
+    description="Set an open window's state to 'maximized', 'minimized', or 'normal' (restore).",
+)
+def _set_window_state(r: Any, a: Dict[str, Any]) -> None:
+    from . import winapi
+
+    state_map = {"maximized": 3, "maximize": 3, "minimized": 6, "minimize": 6, "normal": 9, "restore": 9}
+    raw_state = str(a.get("state", "")).strip().casefold()
+    if raw_state not in state_map:
+        raise TaskValidationError(f"Unsupported window state {a.get('state')!r}; use 'maximized', 'minimized', or 'normal'.")
+    adapter = r.app(a["app"]) if a.get("app") else r.adapter
+    window = adapter.find_window(r)
+    if window is None:
+        raise TargetNotFound(f"No open window for {adapter.display_name}.")
+    hwnd = int(getattr(window, "NativeWindowHandle", 0) or 0)
+    winapi.show_window(hwnd, state_map[raw_state])
+
+
 @register_action("open_app", optional=("app", "strategies"),
                  description="Open an app like a person: Start menu, type its name, click the result.")
 def _open_app(r: Any, a: Dict[str, Any]) -> None:

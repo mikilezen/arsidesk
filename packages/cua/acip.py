@@ -223,11 +223,15 @@ class ACIPToolBridge:
                     adapter = self.runner.use_app(app)
                     adapter.window = adapter.find_window(self.runner)
                     if adapter.window is None and adapter.name != "generic":
+                        from . import winapi
+
                         return _tool_result({
                             "protocol": PROTOCOL,
                             "error": "app_window_not_found",
                             "app": adapter.name,
                             "hint": "Open the app first or call computer.perform with an open_app action.",
+                            "screen_size": winapi.screen_size(),
+                            "open_windows": winapi.open_windows_summary(),
                         }, is_error=True)
                     if adapter.window is not None:
                         adapter.focus(self.runner, record=False)

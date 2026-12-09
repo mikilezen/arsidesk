@@ -200,6 +200,38 @@ def show_window(hwnd: int, command: int = 9) -> None:
         ctypes.windll.user32.ShowWindow(ctypes.c_void_p(hwnd), command)
 
 
+def window_state(hwnd: int) -> str:
+    """Return 'minimized', 'maximized', 'normal', or 'unknown' for a Win32 window handle."""
+    if not IS_WINDOWS or not hwnd:
+        return "unknown"
+    try:
+        user32 = ctypes.windll.user32
+        if user32.IsIconic(ctypes.c_void_p(hwnd)):
+            return "minimized"
+        if user32.IsZoomed(ctypes.c_void_p(hwnd)):
+            return "maximized"
+        return "normal"
+    except Exception:
+        return "unknown"
+
+
+def open_windows_summary(limit: int = 25) -> list[Dict[str, str]]:
+    """Return a concise list of visible titled top-level windows with their min/max/normal state."""
+    windows: list[Dict[str, str]] = []
+    for hwnd, class_name, title, _pid in top_level_windows():
+        clean_title = title.strip()
+        if not clean_title:
+            continue
+        windows.append({
+            "title": clean_title,
+            "class": class_name,
+            "state": window_state(hwnd),
+        })
+        if len(windows) >= limit:
+            break
+    return windows
+
+
 def top_level_windows() -> list[tuple[int, str, str, int]]:
     """Return visible top-level windows using Win32 enumeration, without walking the full UIA desktop tree."""
     if not IS_WINDOWS:
