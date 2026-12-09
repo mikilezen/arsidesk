@@ -1,0 +1,12 @@
+{
+  "goal": "Word is open in the Backstage 'New' view. I need to click the 'Blank document' template to create a new document where I can type text.",
+  "task_id": "task-d85b809b",
+  "status": "complete",
+  "steps": 1,
+  "finished_utc": "2026-12-09T10:21:11.024634+00:00",
+  "app": "word",
+  "pure_human_like": true,
+  "failed_steps": 0,
+  "fallback_steps": 0,
+  "non_human_steps": 0
+}

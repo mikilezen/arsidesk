@@ -1,0 +1,12 @@
+{
+  "goal": "PowerPoint is open in the Backstage view. To type text, a new presentation must be created first. The 'Blank Presentation' template is visible and selected, so clicking it will create a new slide.",
+  "task_id": "task-a21938b4",
+  "status": "complete",
+  "steps": 1,
+  "finished_utc": "2026-12-09T10:07:11.958229+00:00",
+  "app": "powerpoint",
+  "pure_human_like": true,
+  "failed_steps": 0,
+  "fallback_steps": 0,
+  "non_human_steps": 0
+}

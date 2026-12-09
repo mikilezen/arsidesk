@@ -1,0 +1,193 @@
+{
+  "goal": "The previous attempt to open Word failed because the app window was not found. Retrying the open_app action to launch Microsoft Word as the first step of the plan.",
+  "task_id": "task-83de932a",
+  "run_id": "20261209T100023_694047Z",
+  "started_utc": "2026-12-09T10:00:23.694047+00:00",
+  "values": {},
+  "initial_screenshot": "0000.png",
+  "initial_observation": {
+    "ui": {
+      "window": {
+        "name": ".env - arsidesk - Visual Studio Code",
+        "class": "Chrome_WidgetWin_1"
+      },
+      "foreground": {
+        "name": ".env - arsidesk - Visual Studio Code",
+        "class": "Chrome_WidgetWin_1"
+      },
+      "focused": {
+        "name": "Terminal 3, PowerShell Extension Run the command: Toggle Screen Reader Accessibility Mode for an optimized screen reader experience Use Alt+F1 for terminal accessibility help",
+        "control_type": "EditControl"
+      },
+      "elements": [
+        {
+          "name": ".env - arsidesk - Visual Studio Code",
+          "automation_id": "",
+          "control_type": "PaneControl",
+          "box": [
+            0,
+            0,
+            1920,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Minimize",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            1715,
+            0,
+            1783,
+            51
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Maximize",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            1782,
+            0,
+            1851,
+            51
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Restore",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            1782,
+            0,
+            1851,
+            51
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Close",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            1851,
+            0,
+            1920,
+            51
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Chrome Legacy Window",
+          "automation_id": "26",
+          "control_type": "PaneControl",
+          "box": [
+            0,
+            0,
+            1920,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": ".env - arsidesk - Visual Studio Code",
+          "automation_id": "RootWebArea",
+          "control_type": "DocumentControl",
+          "box": [
+            0,
+            0,
+            1920,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": true
+        }
+      ],
+      "editable_elements": [
+        {
+          "name": ".env - arsidesk - Visual Studio Code",
+          "automation_id": "RootWebArea",
+          "control_type": "DocumentControl",
+          "box": [
+            0,
+            0,
+            1920,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": true
+        }
+      ],
+      "truncated": false
+    },
+    "document": {
+      "app": "word",
+      "window_box": null
+    }
+  },
+  "framework_version": "2.0.0",
+  "app": "word",
+  "input_backend": "visible mouse + per-character keyboard (PyAutoGUI/Win32)",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.6",
+    "dpi_scale": 1.5,
+    "screen_size": [
+      1920,
+      1200
+    ],
+    "windows_build": 26300
+  },
+  "policy": {
+    "pointer_only": false,
+    "allow_com_write": false,
+    "allow_nonhuman_fallbacks": false,
+    "allow_overwrite": false,
+    "auto_dismiss_dialogs": false
+  },
+  "config": {
+    "dataset_root": "dataset",
+    "typing_interval": 0.035,
+    "wait_timeout": 15.0,
+    "app_search_timeout": 10.0,
+    "app_result_settle_seconds": 0.6,
+    "app_activation_timeout": 1.5,
+    "resolve_timeout": 8.0,
+    "search_budget_s": 6.0,
+    "poll_interval": 0.25,
+    "time_scale": 1.0,
+    "post_action_wait": 0.3,
+    "observe": "full",
+    "snapshot_max_nodes": 450,
+    "snapshot_max_depth": 9,
+    "snapshot_budget_s": 4.0,
+    "state_probe_limit": 80,
+    "search_max_nodes": 4000,
+    "search_max_depth": 14,
+    "scroll_scan_steps": 6,
+    "scroll_scan_amount": -5,
+    "annotate": false,
+    "draw_cursor": false,
+    "capture_screenshots": false,
+    "image_format": "png",
+    "continue_on_error": false,
+    "log_level": "INFO",
+    "names": {},
+    "policy": {
+      "pointer_only": false,
+      "allow_com_write": false,
+      "allow_nonhuman_fallbacks": false,
+      "allow_overwrite": false,
+      "auto_dismiss_dialogs": false
+    }
+  }
+}

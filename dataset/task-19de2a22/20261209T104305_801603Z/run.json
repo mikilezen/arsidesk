@@ -1,0 +1,778 @@
+{
+  "goal": "Word is open and displaying the Backstage view. I need to select 'Blank document' to open a new, editable document before I can type.",
+  "task_id": "task-19de2a22",
+  "run_id": "20261209T104305_801603Z",
+  "started_utc": "2026-12-09T10:43:05.801603+00:00",
+  "values": {},
+  "initial_screenshot": "0000.png",
+  "initial_observation": {
+    "ui": {
+      "window": {
+        "name": "Word",
+        "class": "OpusApp"
+      },
+      "foreground": {
+        "name": "Word",
+        "class": "OpusApp"
+      },
+      "focused": {
+        "name": "Blank document",
+        "control_type": "ListItemControl"
+      },
+      "elements": [
+        {
+          "name": "Word",
+          "automation_id": "",
+          "control_type": "TitleBarControl",
+          "box": [
+            63,
+            0,
+            992,
+            72
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Miki Zen",
+          "automation_id": "MeControlWidget",
+          "control_type": "MenuItemControl",
+          "box": [
+            1485,
+            0,
+            1560,
+            72
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Miki Zen",
+          "automation_id": "PersonaPicture",
+          "control_type": "ImageControl",
+          "box": [
+            1506,
+            18,
+            1542,
+            54
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Help",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            1632,
+            0,
+            1704,
+            72
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Minimize",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            1704,
+            0,
+            1776,
+            72
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Restore Down",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            1776,
+            0,
+            1848,
+            72
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Close",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            1848,
+            0,
+            1920,
+            72
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "OutSpaceNavBar",
+          "control_type": "PaneControl",
+          "box": [
+            0,
+            72,
+            210,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "File",
+          "automation_id": "NavBarMenu",
+          "control_type": "ListControl",
+          "box": [
+            0,
+            72,
+            210,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Home",
+          "automation_id": "msotcidPlaceHome",
+          "control_type": "ListItemControl",
+          "box": [
+            0,
+            72,
+            210,
+            264
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": true
+        },
+        {
+          "name": "New",
+          "automation_id": "msotcidPlaceOfficeStart",
+          "control_type": "ListItemControl",
+          "box": [
+            0,
+            264,
+            210,
+            456
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Open",
+          "automation_id": "msotcidPlaceOpen",
+          "control_type": "ListItemControl",
+          "box": [
+            0,
+            456,
+            210,
+            648
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Account",
+          "automation_id": "msotcidPlaceApplication",
+          "control_type": "ListItemControl",
+          "box": [
+            0,
+            982,
+            210,
+            1043
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Options",
+          "automation_id": "ApplicationOptionsDialog",
+          "control_type": "ListItemControl",
+          "box": [
+            0,
+            1043,
+            210,
+            1104
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Backstage view",
+          "automation_id": "BackstageView",
+          "control_type": "PaneControl",
+          "box": [
+            210,
+            72,
+            1920,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "HeaderContentScrollViewerToSyncWithMainContent",
+          "control_type": "PaneControl",
+          "box": [
+            210,
+            72,
+            1920,
+            73
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Home",
+          "automation_id": "PlaceTabHomeContent",
+          "control_type": "GroupControl",
+          "box": [
+            210,
+            73,
+            1920,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "New",
+          "automation_id": "HomePageSlabCreateNew",
+          "control_type": "GroupControl",
+          "box": [
+            210,
+            73,
+            1894,
+            459
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Hide or show region",
+          "automation_id": "HomePageSlabCreateNew",
+          "control_type": "ButtonControl",
+          "box": [
+            246,
+            94,
+            282,
+            130
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "toggle": "on"
+        },
+        {
+          "name": "Templates",
+          "automation_id": "",
+          "control_type": "ListControl",
+          "box": [
+            282,
+            151,
+            1822,
+            380
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Blank document",
+          "automation_id": "",
+          "control_type": "ListItemControl",
+          "box": [
+            282,
+            151,
+            552,
+            380
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": true
+        },
+        {
+          "name": "Welcome to Word",
+          "automation_id": "",
+          "control_type": "ListItemControl",
+          "box": [
+            600,
+            151,
+            870,
+            380
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Single spaced (blank)",
+          "automation_id": "",
+          "control_type": "ListItemControl",
+          "box": [
+            918,
+            151,
+            1188,
+            380
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Snapshot calendar",
+          "automation_id": "",
+          "control_type": "ListItemControl",
+          "box": [
+            1235,
+            151,
+            1505,
+            380
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Insert your first table of contents tutorial",
+          "automation_id": "",
+          "control_type": "ListItemControl",
+          "box": [
+            1552,
+            151,
+            1822,
+            380
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "More templates",
+          "automation_id": "",
+          "control_type": "HyperlinkControl",
+          "box": [
+            1650,
+            416,
+            1822,
+            441
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Open",
+          "automation_id": "GroupRecentDocuments",
+          "control_type": "GroupControl",
+          "box": [
+            210,
+            471,
+            1894,
+            1510
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Recent",
+          "automation_id": "",
+          "control_type": "TabItemControl",
+          "box": [
+            282,
+            495,
+            377,
+            537
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": true
+        },
+        {
+          "name": "Favorites",
+          "automation_id": "",
+          "control_type": "TabItemControl",
+          "box": [
+            377,
+            495,
+            492,
+            537
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Recent",
+          "automation_id": "",
+          "control_type": "ListControl",
+          "box": [
+            282,
+            609,
+            1822,
+            1449
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Final_Year_AI_Project_Proposals (2)",
+          "automation_id": "",
+          "control_type": "ListItemControl",
+          "box": [
+            282,
+            609,
+            1822,
+            693
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "IT Final schedule2018",
+          "automation_id": "",
+          "control_type": "ListItemControl",
+          "box": [
+            282,
+            693,
+            1822,
+            777
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "IT3rd Year student group",
+          "automation_id": "",
+          "control_type": "ListItemControl",
+          "box": [
+            282,
+            777,
+            1822,
+            861
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "IT Internship Report Format",
+          "automation_id": "",
+          "control_type": "ListItemControl",
+          "box": [
+            282,
+            861,
+            1822,
+            945
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "format",
+          "automation_id": "",
+          "control_type": "ListItemControl",
+          "box": [
+            282,
+            945,
+            1822,
+            1029
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Admin assgnment -SNA",
+          "automation_id": "",
+          "control_type": "ListItemControl",
+          "box": [
+            282,
+            1029,
+            1822,
+            1113
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "3rd yr internship",
+          "automation_id": "",
+          "control_type": "ListItemControl",
+          "box": [
+            282,
+            1113,
+            1822,
+            1197
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "ArsiDesk_Proposal_Updated_Title",
+          "automation_id": "",
+          "control_type": "ListItemControl",
+          "box": [
+            282,
+            1197,
+            1822,
+            1281
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "ArsiDesk_Final_Year_Project_Proposal",
+          "automation_id": "",
+          "control_type": "ListItemControl",
+          "box": [
+            282,
+            1281,
+            1822,
+            1365
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "ArsiDesk_Final_Year_Project_Proposal",
+          "automation_id": "",
+          "control_type": "ListItemControl",
+          "box": [
+            282,
+            1365,
+            1822,
+            1449
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "More documents",
+          "automation_id": "",
+          "control_type": "HyperlinkControl",
+          "box": [
+            1640,
+            1467,
+            1822,
+            1492
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Line up",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            1894,
+            73,
+            1920,
+            99
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Page up",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Position",
+          "automation_id": "",
+          "control_type": "ThumbControl",
+          "box": [
+            1894,
+            99,
+            1920,
+            826
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Page down",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            1894,
+            826,
+            1920,
+            1102
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Line down",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            1894,
+            1102,
+            1920,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "System",
+          "automation_id": "MenuBar",
+          "control_type": "MenuBarControl",
+          "box": [
+            0,
+            0,
+            33,
+            33
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "System",
+          "automation_id": "",
+          "control_type": "MenuItemControl",
+          "box": [
+            0,
+            0,
+            33,
+            33
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Minimize",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Restore",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Close",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "enabled": true,
+          "is_editable": false
+        }
+      ],
+      "editable_elements": [],
+      "truncated": false
+    },
+    "document": {
+      "app": "word",
+      "window_box": [
+        -11,
+        -11,
+        1931,
+        1139
+      ]
+    }
+  },
+  "framework_version": "2.0.0",
+  "app": "word",
+  "input_backend": "visible mouse + per-character keyboard (PyAutoGUI/Win32)",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.6",
+    "dpi_scale": 1.5,
+    "screen_size": [
+      1920,
+      1200
+    ],
+    "windows_build": 26300
+  },
+  "policy": {
+    "pointer_only": false,
+    "allow_com_write": false,
+    "allow_nonhuman_fallbacks": false,
+    "allow_overwrite": false,
+    "auto_dismiss_dialogs": false
+  },
+  "config": {
+    "dataset_root": "dataset",
+    "typing_interval": 0.035,
+    "wait_timeout": 15.0,
+    "app_search_timeout": 10.0,
+    "app_result_settle_seconds": 0.6,
+    "app_activation_timeout": 1.5,
+    "resolve_timeout": 4.0,
+    "search_budget_s": 3.0,
+    "poll_interval": 0.25,
+    "time_scale": 1.0,
+    "post_action_wait": 0.2,
+    "observe": "full",
+    "snapshot_max_nodes": 250,
+    "snapshot_max_depth": 8,
+    "snapshot_budget_s": 2.5,
+    "state_probe_limit": 60,
+    "search_max_nodes": 1500,
+    "search_max_depth": 12,
+    "scroll_scan_steps": 6,
+    "scroll_scan_amount": -5,
+    "annotate": false,
+    "draw_cursor": false,
+    "capture_screenshots": false,
+    "image_format": "png",
+    "continue_on_error": false,
+    "log_level": "INFO",
+    "names": {},
+    "policy": {
+      "pointer_only": false,
+      "allow_com_write": false,
+      "allow_nonhuman_fallbacks": false,
+      "allow_overwrite": false,
+      "auto_dismiss_dialogs": false
+    }
+  }
+}
