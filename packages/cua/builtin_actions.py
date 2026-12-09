@@ -76,9 +76,11 @@ def _scroll(r: Any, a: Dict[str, Any]) -> None:
 
 
 # ------------------------------------------------------------------ keyboard
-@register_action("type", required=("value",), optional=("tool", "is_editable", "replace_existing"),
-                 description="Replace existing editable text by default, then type the new value; set replace_existing=false to append.")
+@register_action("type", required=("value",), optional=("target", "tool", "is_editable", "replace_existing"),
+                 description="Focus target if provided, then type the value (replace_existing=false to append).")
 def _type(r: Any, a: Dict[str, Any]) -> None:
+    if a.get("target") is not None:
+        r.click(a["target"], label=a.get("label") or "Focus target before typing")
     r.type_text(str(a["value"]), str(a.get("tool", "tool_text_generation")),
                 is_editable=bool(a.get("is_editable", True)),
                 replace_existing=bool(a.get("replace_existing", True)),
