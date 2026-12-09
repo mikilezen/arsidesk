@@ -50,9 +50,13 @@ export interface ExamplePrompt {
   app: AppToolName;
 }
 
+export type ApprovalMode = 'ask' | 'approve-for-me' | 'full-access';
+
 export interface AppSettings {
   theme: ThemeMode;
   language: SupportedLanguage;
   provider: 'OpenAI' | 'Gemini';
+  model?: string;
   allowReplaceDelete: boolean;
+  approvalMode?: ApprovalMode;
 }
