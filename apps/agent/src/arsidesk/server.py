@@ -199,7 +199,7 @@ _PROVIDER_ENV_KEYS = {
 
 _PROVIDER_DEFAULT_MODELS = {
     "groq": ["qwen/qwen3.8-27b", "llama-3.3-70b-versatile", "llama-3.1-8b-instant"],
-    "gemini": ["gemini-3.5-flash-lite", "gemini-3.5-flash"],
+    "gemini": ["gemini-4-hydrogen", "gemini-3.5-flash-lite", "gemini-3.5-flash"],
     "openai": ["gpt-4.1-mini", "gpt-4.1"],
     "openrouter": [
         "meta/muse-ember-1.1:free",

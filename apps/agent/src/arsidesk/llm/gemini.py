@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import time
 from typing import Any, Dict, List, Optional
 
 from arsidesk.agent.schemas import ProposedAction
@@ -25,10 +26,18 @@ class GeminiProvider(LLMProvider):
         model: Optional[str] = None,
         client: Optional[Any] = None,
         temperature: float = 0.2,
+        max_retries: Optional[int] = None,
+        retry_delay: float = 1.0,
     ) -> None:
-        self.model = model or os.getenv("ARSIDESK_GEMINI_MODEL", "gemini-3.5-flash-lite")
+        self.model = model or os.getenv("ARSIDESK_GEMINI_MODEL", "gemini-4-hydrogen")
         self._client = client
         self.temperature = temperature
+        self.max_retries = (
+            max_retries
+            if max_retries is not None
+            else int(os.getenv("ARSIDESK_GEMINI_MAX_RETRIES", "2"))
+        )
+        self.retry_delay = retry_delay
 
     @property
     def client(self) -> Any:
@@ -68,9 +77,19 @@ class GeminiProvider(LLMProvider):
         except ImportError:
             cfg = config
 
-        response = self.client.models.generate_content(
-            model=self.model,
-            contents=user_content,
-            config=cfg,
-        )
-        return parse_proposed_action(response.text or "")
+        for attempt in range(self.max_retries + 1):
+            try:
+                response = self.client.models.generate_content(
+                    model=self.model,
+                    contents=user_content,
+                    config=cfg,
+                )
+                return parse_proposed_action(response.text or "")
+            except Exception as exc:
+                status_code = getattr(exc, "code", None) or getattr(exc, "status_code", None)
+                is_transient = status_code in {429, 500, 502, 503, 504} or "503" in str(exc)
+                if not is_transient or attempt >= self.max_retries:
+                    raise
+                time.sleep(self.retry_delay * (2**attempt))
+
+        raise RuntimeError("Unreachable: Gemini retry loop exited without returning or raising.")
