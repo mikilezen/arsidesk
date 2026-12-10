@@ -36,6 +36,7 @@ except ImportError:  # pragma: no cover - fallback when langgraph is not install
 
 
 ApprovalCallback = Callable[[ProposedAction, PolicyDecision], bool]
+StepCallback = Callable[[str, Dict[str, Any]], None]
 logger = logging.getLogger(__name__)
 
 
@@ -49,6 +50,8 @@ class ArsiDeskGraph:
         executor: ActionExecutor,
         policy_engine: Optional[PolicyEngine] = None,
         approval_callback: Optional[ApprovalCallback] = None,
+        on_step: Optional[StepCallback] = None,
+        pause_check: Optional[Callable[[], None]] = None,
         observe_timeout: Optional[float] = 15.0,
         enable_vision_fallback: bool = False,
         enable_tool_discovery: bool = False,
@@ -57,9 +60,20 @@ class ArsiDeskGraph:
         self.executor = executor
         self.policy_engine = policy_engine or PolicyEngine()
         self.approval_callback = approval_callback
+        self.on_step = on_step
+        self.pause_check = pause_check
         self.observe_timeout = observe_timeout
         self.enable_vision_fallback = enable_vision_fallback
         self.enable_tool_discovery = enable_tool_discovery
+
+    def _emit_step(self, label: str, payload: Optional[Dict[str, Any]] = None) -> None:
+        if self.pause_check is not None:
+            self.pause_check()
+        if self.on_step is not None:
+            try:
+                self.on_step(label, payload or {})
+            except Exception:
+                logger.debug("on_step callback raised", exc_info=True)
 
     def _observe_with_timeout(
         self,
@@ -87,6 +101,7 @@ class ArsiDeskGraph:
         app = None
         if state.get("proposed_action"):
             app = state["proposed_action"].get("app")
+        self._emit_step(f"Observing {app or 'desktop'}...")
         logger.info("[step %d] observe (app=%s, light=False)", step, app or "active")
         try:
             obs = self._observe_with_timeout(app=app, light=False)
@@ -179,6 +194,7 @@ class ArsiDeskGraph:
 
     def plan_node(self, state: AgentState) -> Dict[str, Any]:
         step = state.get("iteration", 1)
+        self._emit_step("Planning next action...")
         logger.info("[step %d] plan (proposing next action)", step)
         action = self.planner.propose_next_action(
             instruction=state["instruction"],
@@ -186,7 +202,46 @@ class ArsiDeskGraph:
             plan=state.get("plan", []),
             trace_events=state.get("trace_events", []),
             available_actions=state.get("available_actions"),
+            short_term_memory=state.get("short_term_memory", ""),
         )
+        if action.operation.casefold() == "open_app" and not action.done:
+            def _extract_app_name(act_dict: Dict[str, Any]) -> str:
+                params = act_dict.get("parameters") or {}
+                target_val = act_dict.get("target")
+                target_str = (
+                    target_val.get("name", "")
+                    if isinstance(target_val, dict)
+                    else str(target_val or "")
+                )
+                return str(
+                    params.get("app")
+                    or params.get("app_name")
+                    or params.get("name")
+                    or target_str
+                    or act_dict.get("app")
+                    or ""
+                ).strip().casefold()
+
+            opened_apps = {
+                _extract_app_name(ev.get("action") or {})
+                for ev in state.get("trace_events", [])
+                if (ev.get("action") or {}).get("operation", "").casefold() == "open_app"
+                and (ev.get("verification") or {}).get("verified")
+            }
+            target_app = _extract_app_name(action.model_dump())
+            if target_app and target_app in opened_apps:
+                logger.info(
+                    "[step %d] %s already opened and verified in this task; completing checkpoint",
+                    step,
+                    target_app,
+                )
+                action = ProposedAction(
+                    app=action.app,
+                    operation="checkpoint",
+                    reason=f"{target_app} is already open and verified.",
+                    expected_outcome=action.expected_outcome or f"{target_app} is open.",
+                    done=True,
+                )
         logger.info(
             "[step %d] plan -> %s.%s (done=%s) target=%r params=%r",
             step,
@@ -208,6 +263,7 @@ class ArsiDeskGraph:
     def classify_node(self, state: AgentState) -> Dict[str, Any]:
         step = state.get("iteration", 1)
         action = ProposedAction.model_validate(state["proposed_action"])
+        self._emit_step(f"Classifying {action.app}.{action.operation}...")
         risk = classify_action(action)
         logger.info(
             "[step %d] classify -> category=%s risk=%.2f",
@@ -220,6 +276,7 @@ class ArsiDeskGraph:
     def policy_node(self, state: AgentState) -> Dict[str, Any]:
         step = state.get("iteration", 1)
         action = ProposedAction.model_validate(state["proposed_action"])
+        self._emit_step(f"Checking policy for {action.app}.{action.operation}...")
         risk = RiskAssessment.model_validate(state["risk"])
         rejections = RejectionStore(state.get("rejected_signatures", []))
         engine = self.policy_engine
@@ -269,6 +326,7 @@ class ArsiDeskGraph:
         step = state.get("iteration", 1)
         action = ProposedAction.model_validate(state["proposed_action"])
         decision = PolicyDecision.model_validate(state["policy_decision"])
+        self._emit_step(f"Executing {action.app}.{action.operation}...")
         logger.info("[step %d] execute -> %s.%s", step, action.app, action.operation)
         result = self.executor.execute(
             action,
@@ -280,6 +338,7 @@ class ArsiDeskGraph:
     def verify_node(self, state: AgentState) -> Dict[str, Any]:
         step = state.get("iteration", 1)
         action = ProposedAction.model_validate(state["proposed_action"])
+        self._emit_step(f"Verifying {action.app}.{action.operation}...")
         verification = verify_execution(
             action,
             state.get("execution_result") or {},
@@ -317,6 +376,7 @@ class ArsiDeskGraph:
             policy_decision=state.get("policy_decision") or {},
             verification=state.get("verification"),
         ))
+        self._emit_step("Recording trace...", {"trace_events": events})
         return {"trace_events": events}
 
     @staticmethod

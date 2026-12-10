@@ -61,11 +61,16 @@ class TaskPlanner:
         trace_events: List[Dict[str, Any]],
         app_name: Optional[str] = None,
         available_actions: Optional[List[Dict[str, Any]]] = None,
+        short_term_memory: str = "",
     ) -> ProposedAction:
         skill_prompt = load_skill_prompt(app_name=app_name, instruction=instruction)
         sections = [self.system_prompt]
         if skill_prompt:
             sections.append(skill_prompt)
+        if short_term_memory.strip():
+            sections.append(
+                "## Recent Session Memory\n" + short_term_memory.strip()
+            )
         if available_actions:
             compact_actions = [
                 f"{a['name']}({', '.join(a.get('required', []))})"

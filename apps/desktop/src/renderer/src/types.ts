@@ -52,10 +52,16 @@ export interface ExamplePrompt {
 
 export type ApprovalMode = 'ask' | 'approve-for-me' | 'full-access';
 
+export interface ProviderCatalogEntry {
+  id: string;
+  models: string[];
+  configured: boolean;
+}
+
 export interface AppSettings {
   theme: ThemeMode;
   language: SupportedLanguage;
-  provider: 'OpenAI' | 'Gemini' | 'Groq';
+  provider: string;
   model?: string;
   allowReplaceDelete: boolean;
   approvalMode?: ApprovalMode;
