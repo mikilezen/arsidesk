@@ -100,6 +100,33 @@ def test_gemini_provider_structured_output() -> None:
     assert action.app == "word"
 
 
+def test_gemini_provider_retries_transient_503() -> None:
+    calls = 0
+
+    class _TransientError(Exception):
+        status_code = 503
+
+    class _FakeModels:
+        def generate_content(self, **kwargs: Any):
+            nonlocal calls
+            calls += 1
+            if calls == 1:
+                raise _TransientError("503 UNAVAILABLE")
+            return SimpleNamespace(text=_sample_action_json())
+
+    fake_client = SimpleNamespace(models=_FakeModels())
+    provider = GeminiProvider(client=fake_client, max_retries=2, retry_delay=0.0)
+    action = provider.propose_action(
+        instruction="Type Hello",
+        observation={},
+        plan=[],
+        trace_events=[],
+        system_prompt="System",
+    )
+    assert calls == 2
+    assert action.app == "word"
+
+
 def test_router_registers_all_three_providers() -> None:
     router = LLMRouter.with_defaults(default_provider="groq")
     assert isinstance(router.get("groq"), GroqProvider)
