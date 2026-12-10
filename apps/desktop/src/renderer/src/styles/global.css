@@ -830,7 +830,11 @@ button {
 
 .model-popover {
   right: 0;
-  min-width: 210px;
+  min-width: 240px;
+  max-width: 340px;
+  height: 220px;
+  max-height: 220px;
+  overflow-y: auto;
 }
 
 .model-option-left {
@@ -1592,4 +1596,132 @@ button {
 .mini-desk-send-btn:disabled {
   opacity: 0.55;
   cursor: not-allowed;
+}
+
+@keyframes shining-text-sweep {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.shining-text {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  background: linear-gradient(110deg, #52525b 35%, #ffffff 50%, #52525b 75%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shining-text-sweep 2s linear infinite;
+}
+
+.mini-desk-progress {
+  margin-bottom: 6px;
+  padding: 2px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+  -webkit-app-region: no-drag;
+}
+
+.mini-desk-progress-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.mini-desk-model-pill {
+  font-size: 10px;
+  line-height: 14px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--bg-hover);
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.mini-desk-status-text {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mini-desk-status-text.error {
+  color: #f87171;
+}
+
+.mini-desk-approval-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mini-desk-approval-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.mini-desk-approve-btn,
+.mini-desk-reject-btn {
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  -webkit-app-region: no-drag;
+}
+
+.mini-desk-approve-btn {
+  background: #8000ff;
+  color: #ffffff;
+}
+
+.mini-desk-reject-btn {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+@keyframes screen-border-pulse {
+  0%,
+  100% {
+    border-color: rgba(128, 0, 255, 0.9);
+  }
+  50% {
+    border-color: rgba(168, 85, 247, 0.55);
+  }
+}
+
+html.screen-border-mode,
+html.screen-border-mode body,
+html.screen-border-mode #root {
+  background: transparent !important;
+}
+
+.screen-border-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: transparent;
+  border: 3px solid rgba(128, 0, 255, 0.9);
+  animation: screen-border-pulse 2s ease-in-out infinite;
+  z-index: 99999;
 }

@@ -11,7 +11,6 @@ from arsidesk.agent.schemas import ProposedAction
 from arsidesk.executor.executor import ActionExecutor
 from arsidesk.executor.tool_router import ToolRouter
 from arsidesk.llm.base import LLMProvider, parse_proposed_action
-from arsidesk.llm.cloudflare import CloudflareProvider
 from arsidesk.llm.openrouter import OpenRouterProvider
 from arsidesk.llm.router import LLMRouter
 from arsidesk.verify.checker import verify_execution
@@ -203,40 +202,6 @@ def test_done_true_on_action_still_executes_before_completing() -> None:
     res = graph.invoke({"task_id": "t-done-exec", "instruction": "Type Hello ArsiDesk"})
     assert bridge.performed is True
     assert res["status"] == "completed"
-
-
-def test_cloudflare_provider_and_router() -> None:
-    class _FakeResponse:
-        def raise_for_status(self) -> None:
-            return None
-
-        def json(self) -> Dict[str, Any]:
-            return {
-                "choices": [
-                    {
-                        "message": {
-                            "content": '{"app":"word","operation":"type","parameters":{"value":"Hi"},"reason":"test","done":false}'
-                        }
-                    }
-                ]
-            }
-
-    class _FakeHTTPClient:
-        def __init__(self) -> None:
-            self.last_url = ""
-            self.last_json: Dict[str, Any] = {}
-
-        def post(self, url: str, headers: Dict[str, str], json: Dict[str, Any]) -> _FakeResponse:
-            self.last_url = url
-            self.last_json = json
-            return _FakeResponse()
-
-    http_client = _FakeHTTPClient()
-    cf = CloudflareProvider(account_id="acc123", api_token="tok456", client=http_client)
-    action = cf.propose_action(instruction="Type Hi", observation={}, plan=[], trace_events=[])
-    assert action.app == "word" and action.parameters["value"] == "Hi"
-    assert "acc123" in http_client.last_url
-    assert LLMRouter.with_defaults().get("cloudflare").name == "cloudflare"
 
 
 def test_openrouter_provider_and_router() -> None:

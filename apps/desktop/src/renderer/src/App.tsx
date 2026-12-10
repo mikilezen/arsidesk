@@ -18,24 +18,118 @@ import type {
   AppToolName,
   HistoryItem,
   PageId,
+  ProviderCatalogEntry,
+  TaskStatus,
   TraceItem,
+  TraceStep,
 } from './types';
 
-function inferTool(text: string): AppToolName {
-  const lower = text.toLowerCase();
-  if (lower.includes('excel') || lower.includes('budget') || lower.includes('xlsx')) {
-    return 'Excel';
-  }
-  if (lower.includes('powerpoint') || lower.includes('slide') || lower.includes('deck')) {
-    return 'PowerPoint';
-  }
-  if (lower.includes('outlook') || lower.includes('email')) {
-    return 'Outlook';
-  }
-  if (lower.includes('word') || lower.includes('report') || lower.includes('doc')) {
-    return 'Word';
-  }
+interface BackendTraceEvent {
+  task_id?: string;
+  step?: number;
+  timestamp_utc?: string;
+  action?: {
+    app?: string;
+    operation?: string;
+    reason?: string;
+  };
+  policy_decision?: {
+    decision?: string;
+  };
+  verification?: {
+    verified?: boolean;
+    details?: string;
+  } | null;
+}
+
+interface BackendTaskSnapshot {
+  task_id: string;
+  status: string;
+  instruction: string;
+  created_at: string;
+  current_step?: string | null;
+  trace_events?: BackendTraceEvent[];
+  error?: string | null;
+}
+
+function mapAppName(rawApp?: string): AppToolName {
+  const lower = (rawApp || '').toLowerCase();
+  if (lower.includes('excel')) return 'Excel';
+  if (lower.includes('powerpoint')) return 'PowerPoint';
+  if (lower.includes('outlook')) return 'Outlook';
+  if (lower.includes('word')) return 'Word';
+  if (lower.includes('edge')) return 'Edge';
+  if (lower.includes('chrome')) return 'Chrome';
+  if (lower.includes('telegram')) return 'Telegram';
   return 'Files';
+}
+
+function mapTaskStatus(status: string): TaskStatus {
+  if (status === 'completed') return 'completed';
+  if (status === 'failed' || status === 'stopped' || status === 'rejected') {
+    return 'failed';
+  }
+  return 'pending';
+}
+
+function formatLocalTime(iso?: string): string {
+  if (!iso) return '--:--';
+  const parsed = new Date(iso);
+  if (Number.isNaN(parsed.getTime())) return '--:--';
+  return parsed.toLocaleTimeString([], {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  });
+}
+
+function toHistoryItem(task: BackendTaskSnapshot): HistoryItem {
+  const events = task.trace_events ?? [];
+  const firstApp = events.find((e) => e.action?.app)?.action?.app;
+  return {
+    id: task.task_id,
+    summary: task.instruction,
+    tool: mapAppName(firstApp),
+    status: mapTaskStatus(task.status),
+    timestamp: formatLocalTime(task.created_at),
+  };
+}
+
+function toTraceItem(task: BackendTaskSnapshot): TraceItem {
+  const events = task.trace_events ?? [];
+  const firstApp = events.find((e) => e.action?.app)?.action?.app;
+  const app = mapAppName(firstApp);
+  const verifiedCount = events.filter((e) => e.verification?.verified).length;
+  const steps: TraceStep[] = events.map((ev) => {
+    const stepApp = mapAppName(ev.action?.app);
+    const op = ev.action?.operation || 'step';
+    const title =
+      ev.action?.reason ||
+      ev.verification?.details ||
+      `${ev.action?.app || 'agent'}.${op}`;
+    const decision = ev.policy_decision?.decision;
+    return {
+      time: formatLocalTime(ev.timestamp_utc),
+      title,
+      toolCall: decision ? `${ev.action?.app || 'agent'}.${op} (${decision})` : `${ev.action?.app || 'agent'}.${op}`,
+      app: stepApp,
+    };
+  });
+
+  const subtitle =
+    events.length > 0
+      ? `${app} · ${verifiedCount} verified step(s)`
+      : `${app} · ${task.current_step || task.status}`;
+
+  return {
+    id: task.task_id,
+    title: task.instruction.length > 48 ? `${task.instruction.slice(0, 48)}...` : task.instruction,
+    subtitle,
+    app,
+    status: mapTaskStatus(task.status),
+    verified: task.status === 'completed' && events.length > 0 && events.every((e) => Boolean(e.verification?.verified)),
+    steps,
+  };
 }
 
 const SETTINGS_STORAGE_KEY = 'arsidesk:settings';
@@ -44,8 +138,8 @@ const WORKSPACE_STORAGE_KEY = 'arsidesk:workspace';
 const DEFAULT_SETTINGS: AppSettings = {
   theme: 'dark',
   language: 'English',
-  provider: 'OpenAI',
-  model: 'GPT-6.2 Astra',
+  provider: '',
+  model: '',
   allowReplaceDelete: false,
   approvalMode: 'ask',
 };
@@ -86,6 +180,7 @@ export function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [settings, setSettings] = useState<AppSettings>(loadSettings);
   const [workspacePath, setWorkspacePath] = useState<string | null>(loadWorkspacePath);
+  const [providerCatalog, setProviderCatalog] = useState<ProviderCatalogEntry[]>([]);
 
   const currentNav = navHistory[navIndex] ?? { page: 'new-task', traceId: null };
   const activePage = currentNav.page;
@@ -117,6 +212,59 @@ export function App() {
     };
     window.addEventListener('storage', handleStorage);
     return () => window.removeEventListener('storage', handleStorage);
+  }, []);
+
+  useEffect(() => {
+    if (!window.arsideskAgent) return;
+    let cancelled = false;
+    let timer: ReturnType<typeof setTimeout> | null = null;
+
+    const loadProviders = async (attempts = 0) => {
+      try {
+        const conn = await window.arsideskAgent?.getConnection();
+        if (!conn) {
+          if (!cancelled && attempts < 20) {
+            timer = setTimeout(() => void loadProviders(attempts + 1), 500);
+          }
+          return;
+        }
+        const resp = await fetch(`${conn.baseUrl}/providers`, {
+          headers: { Authorization: `Bearer ${conn.token}` },
+        });
+        if (!resp.ok || cancelled) return;
+        const data = (await resp.json()) as { providers?: ProviderCatalogEntry[] };
+        const catalog = data.providers ?? [];
+        if (cancelled || catalog.length === 0) return;
+        setProviderCatalog(catalog);
+        setSettings((prev) => {
+          const allModels = catalog.flatMap((p) =>
+            p.models.map((m) => ({ provider: p.id, model: m }))
+          );
+          const hasCurrent = allModels.some(
+            (entry) =>
+              entry.provider.toLowerCase() === prev.provider.toLowerCase() &&
+              entry.model === prev.model
+          );
+          if (hasCurrent) return prev;
+          const preferred = catalog.find((p) => p.configured && p.models.length > 0) ?? catalog[0];
+          return {
+            ...prev,
+            provider: preferred.id,
+            model: preferred.models[0] ?? '',
+          };
+        });
+      } catch {
+        if (!cancelled && attempts < 20) {
+          timer = setTimeout(() => void loadProviders(attempts + 1), 500);
+        }
+      }
+    };
+
+    void loadProviders();
+    return () => {
+      cancelled = true;
+      if (timer) clearTimeout(timer);
+    };
   }, []);
 
   const navigateTo = (page: PageId, traceId: string | null = null) => {
@@ -176,67 +324,105 @@ export function App() {
     setContexts((prev) => prev.filter((item) => item !== label));
   };
 
-  const recordSubmittedTask = (text: string) => {
-    const tool = inferTool(text);
-    const nowLabel = new Date().toLocaleTimeString([], {
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: false,
-    });
-    const idSuffix = Date.now().toString();
+  const syncTasksFromAgent = async () => {
+    if (!window.arsideskAgent) return;
+    try {
+      const conn = await window.arsideskAgent.getConnection();
+      if (!conn) return;
+      const resp = await fetch(`${conn.baseUrl}/tasks`, {
+        headers: { Authorization: `Bearer ${conn.token}` },
+      });
+      if (!resp.ok) return;
+      const list = (await resp.json()) as BackendTaskSnapshot[];
+      setHistoryItems(list.map(toHistoryItem));
+      setTraces(list.map(toTraceItem));
+      const hasActive = list.some(
+        (t) =>
+          t.status === 'queued' ||
+          t.status === 'running' ||
+          t.status === 'awaiting_approval'
+      );
+      window.arsideskWindow?.setScreenBorderActive(hasActive);
+    } catch {
+      // Keep current state if backend is unreachable
+    }
+  };
 
-    const newHistory: HistoryItem = {
-      id: `hist-${idSuffix}`,
-      summary: text,
-      tool,
-      status: 'pending',
-      timestamp: 'Just now',
-    };
+  useEffect(() => {
+    void syncTasksFromAgent();
+    const interval = setInterval(() => {
+      void syncTasksFromAgent();
+    }, 1000);
+    return () => clearInterval(interval);
+  }, []);
 
-    const newTrace: TraceItem = {
-      id: `trace-${idSuffix}`,
-      title: text.length > 48 ? `${text.slice(0, 48)}...` : text,
-      subtitle: `${tool} · Queued for policy check`,
-      app: tool,
-      status: 'pending',
-      verified: false,
-      steps: [
-        {
-          time: nowLabel,
-          title: `Task submitted (${settings.language})`,
-          toolCall: 'agent.plan_task',
-          app: tool,
-        },
-        {
-          time: nowLabel,
-          title: 'Awaiting risk classification and policy engine check',
-          toolCall: 'policy.evaluate',
-          app: tool,
-        },
-      ],
-    };
-
-    setHistoryItems((prev) => [newHistory, ...prev]);
-    setTraces((prev) => [newTrace, ...prev]);
+  const submitTaskToAgent = (text: string) => {
+    if (!window.arsideskAgent) return;
+    const instructionWithContext =
+      contexts.length > 0
+        ? `${text}\n\nContext: ${contexts.join(', ')}`.slice(0, 4000)
+        : text;
+    void window.arsideskAgent
+      .getConnection()
+      .then(async (conn) => {
+        if (!conn) return;
+        const resp = await fetch(`${conn.baseUrl}/tasks`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${conn.token}`,
+          },
+          body: JSON.stringify({
+            instruction: instructionWithContext,
+            provider: settings.provider ? settings.provider.toLowerCase() : undefined,
+            model: settings.model || undefined,
+            authorized_scope: workspacePath ? [workspacePath] : [],
+            allow_replace_delete: settings.allowReplaceDelete,
+          }),
+        });
+        if (!resp.ok) return;
+        const data = (await resp.json()) as { task_id?: string };
+        if (data.task_id) {
+          window.arsideskWindow?.setActiveTask({
+            taskId: data.task_id,
+            instruction: text,
+          });
+        }
+        await syncTasksFromAgent();
+      })
+      .catch(() => {
+        // Keep UI responsive if the local agent server is unavailable
+      });
   };
 
   useEffect(() => {
     const api = window.arsideskWindow;
     if (!api) return;
-    return api.onMiniTaskSubmitted((text) => {
-      recordSubmittedTask(text);
+    return api.onMiniTaskSubmitted(() => {
+      void syncTasksFromAgent();
     });
-  }, [settings.language]);
+  }, []);
 
   const handleSubmitTask = () => {
-    const trimmed = prompt.trim();
+    const trimmed = prompt.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g, '').trim().slice(0, 4000);
     if (!trimmed) return;
 
-    recordSubmittedTask(trimmed);
+    submitTaskToAgent(trimmed);
     setPrompt('');
     setContexts([]);
     window.arsideskWindow?.enterMiniDesk();
   };
+
+  if (window.location.hash === '#screen-border') {
+    document.documentElement.classList.add('screen-border-mode');
+    document.documentElement.style.background = 'transparent';
+    document.body.style.background = 'transparent';
+    const rootEl = document.getElementById('root');
+    if (rootEl) {
+      rootEl.style.background = 'transparent';
+    }
+    return <div className="screen-border-overlay" aria-hidden="true" />;
+  }
 
   if (window.location.hash === '#mini') {
     return <MiniDeskPage />;
@@ -311,6 +497,7 @@ export function App() {
                 onSubmitTask={handleSubmitTask}
                 settings={settings}
                 onUpdateSettings={handleUpdateSettings}
+                providerCatalog={providerCatalog}
               />
             )}
 
@@ -331,6 +518,7 @@ export function App() {
               <SettingsPage
                 settings={settings}
                 onUpdateSettings={handleUpdateSettings}
+                providerCatalog={providerCatalog}
               />
             )}
           </main>

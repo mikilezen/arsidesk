@@ -24,7 +24,7 @@ class GroqProvider(LLMProvider):
         model: Optional[str] = None,
         client: Optional[Any] = None,
         temperature: float = 0.6,
-        max_completion_tokens: int = 2048,
+        max_completion_tokens: Optional[int] = None,
         top_p: float = 0.95,
         reasoning_effort: str = "default",
         timeout: Optional[float] = None,
@@ -32,7 +32,11 @@ class GroqProvider(LLMProvider):
         self.model = model or os.getenv("ARSIDESK_GROQ_MODEL", "qwen/qwen3.8-27b")
         self._client = client
         self.temperature = temperature
-        self.max_completion_tokens = max_completion_tokens
+        self.max_completion_tokens = (
+            max_completion_tokens
+            if max_completion_tokens is not None
+            else int(os.getenv("ARSIDESK_GROQ_MAX_TOKENS", "512"))
+        )
         self.top_p = top_p
         self.reasoning_effort = reasoning_effort
         self.timeout = timeout if timeout is not None else float(os.getenv("ARSIDESK_LLM_TIMEOUT", "30"))

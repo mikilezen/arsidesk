@@ -6,7 +6,7 @@ build-backend = "hatchling.build"
 name = "arsidesk"
 version = "0.1.0"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = ["fastapi", "pydantic", "uvicorn"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/arsidesk"]

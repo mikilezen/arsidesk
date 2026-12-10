@@ -304,12 +304,13 @@ export function ProviderIcon({
   size = 14,
   className,
 }: {
-  provider: 'OpenAI' | 'Gemini' | 'Groq';
+  provider: string;
   size?: number;
   className?: string;
 }) {
-  if (provider === 'OpenAI') return <IconOpenAI size={size} className={className} />;
-  if (provider === 'Groq') return <IconGroq size={size} className={className} />;
+  const key = provider.toLowerCase();
+  if (key === 'openai') return <IconOpenAI size={size} className={className} />;
+  if (key === 'groq') return <IconGroq size={size} className={className} />;
   return <IconGemini size={size} className={className} />;
 }
 

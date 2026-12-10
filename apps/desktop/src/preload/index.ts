@@ -12,6 +12,12 @@ export interface WindowControlsApi {
   onMiniTaskSubmitted: (callback: (text: string) => void) => () => void;
   selectWorkspaceFolder: () => Promise<string | null>;
   resizeMiniDesk: (height: number) => void;
+  setActiveTask: (task: { taskId: string; instruction: string } | null) => void;
+  getActiveTask: () => Promise<{ taskId: string; instruction: string } | null>;
+  onActiveTaskChanged: (
+    callback: (task: { taskId: string; instruction: string } | null) => void
+  ) => () => void;
+  setScreenBorderActive: (active: boolean) => void;
 }
 
 const windowControlsApi: WindowControlsApi = {
@@ -42,6 +48,31 @@ const windowControlsApi: WindowControlsApi = {
   },
   selectWorkspaceFolder: () => ipcRenderer.invoke('window:select-workspace-folder'),
   resizeMiniDesk: (height: number) => ipcRenderer.send('window:resize-mini-desk', height),
+  setActiveTask: (task) => ipcRenderer.send('window:set-active-task', task),
+  getActiveTask: () => ipcRenderer.invoke('window:get-active-task'),
+  onActiveTaskChanged: (callback) => {
+    const listener = (
+      _event: Electron.IpcRendererEvent,
+      task: { taskId: string; instruction: string } | null
+    ) => {
+      callback(task);
+    };
+    ipcRenderer.on('window:active-task-changed', listener);
+    return () => {
+      ipcRenderer.removeListener('window:active-task-changed', listener);
+    };
+  },
+  setScreenBorderActive: (active: boolean) => ipcRenderer.send('window:set-screen-border', active),
 };
 
 contextBridge.exposeInMainWorld('arsideskWindow', windowControlsApi);
+
+export interface AgentConnectionInfo {
+  baseUrl: string;
+  token: string;
+}
+
+contextBridge.exposeInMainWorld('arsideskAgent', {
+  getConnection: (): Promise<AgentConnectionInfo | null> =>
+    ipcRenderer.invoke('agent:get-connection'),
+});

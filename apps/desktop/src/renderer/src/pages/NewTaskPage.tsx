@@ -1,5 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { AppSettings, AppToolName, ApprovalMode } from '../types';
+import type {
+  AppSettings,
+  AppToolName,
+  ApprovalMode,
+  ProviderCatalogEntry,
+} from '../types';
 import {
   AppToolBadge,
   ArsiDeskLogolight,
@@ -36,6 +41,7 @@ interface NewTaskPageProps {
   onSubmitTask: () => void;
   settings: AppSettings;
   onUpdateSettings: (patch: Partial<AppSettings>) => void;
+  providerCatalog: ProviderCatalogEntry[];
 }
 
 const APPROVAL_OPTIONS: {
@@ -60,16 +66,6 @@ const APPROVAL_OPTIONS: {
     description: 'Unrestricted access to the internet and any file on your computer',
     danger: true,
   },
-];
-
-const MODEL_OPTIONS: { id: string; provider: AppSettings['provider'] }[] = [
-  { id: 'GPT-6.2 Astra', provider: 'OpenAI' },
-  { id: 'Gemini 4 Neon', provider: 'Gemini' },
-  { id: 'Qwen 3.8', provider: 'Groq' },
-  { id: 'GPT-6.2 Sol', provider: 'OpenAI' },
-  { id: 'Gemini 4 Carbon', provider: 'Gemini' },
-  { id: 'Gemini 4 Hydrogen', provider: 'Gemini' },
-  { id: 'GPT-6 Luna', provider: 'OpenAI' },
 ];
 
 function ApprovalModeIcon({ mode }: { mode: ApprovalMode }) {
@@ -143,6 +139,7 @@ export function NewTaskPage({
   onSubmitTask,
   settings,
   onUpdateSettings,
+  providerCatalog,
 }: NewTaskPageProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const footerRef = useRef<HTMLDivElement>(null);
@@ -150,10 +147,24 @@ export function NewTaskPage({
   const approvalMode: ApprovalMode = settings.approvalMode ?? 'ask';
   const activeApproval =
     APPROVAL_OPTIONS.find((opt) => opt.id === approvalMode) ?? APPROVAL_OPTIONS[0];
+  const modelOptions = useMemo(
+    () =>
+      providerCatalog.flatMap((entry) =>
+        entry.models.map((modelId) => ({ id: modelId, provider: entry.id }))
+      ),
+    [providerCatalog]
+  );
   const activeModel =
-    MODEL_OPTIONS.find((opt) => opt.id === settings.model) ??
-    MODEL_OPTIONS.find((opt) => opt.provider === settings.provider) ??
-    MODEL_OPTIONS[0];
+    modelOptions.find(
+      (opt) =>
+        opt.id === settings.model &&
+        opt.provider.toLowerCase() === settings.provider.toLowerCase()
+    ) ??
+    modelOptions.find((opt) => opt.id === settings.model) ??
+    modelOptions[0] ?? {
+      id: settings.model || 'Select model',
+      provider: settings.provider || 'gemini',
+    };
 
   useEffect(() => {
     if (!openMenu) return;
@@ -217,6 +228,7 @@ export function NewTaskPage({
             <textarea
               className="composer-textarea"
               placeholder="Ask ArsiDesk to do a task..."
+              maxLength={4000}
               value={prompt}
               onChange={(e) => onPromptChange(e.target.value)}
               onKeyDown={handleKeyDown}
@@ -349,11 +361,13 @@ export function NewTaskPage({
                       role="menu"
                       aria-label="Select model"
                     >
-                      {MODEL_OPTIONS.map((modelOption) => {
-                        const isSelected = activeModel.id === modelOption.id;
+                      {modelOptions.map((modelOption) => {
+                        const isSelected =
+                          activeModel.id === modelOption.id &&
+                          activeModel.provider.toLowerCase() === modelOption.provider.toLowerCase();
                         return (
                           <button
-                            key={modelOption.id}
+                            key={`${modelOption.provider}:${modelOption.id}`}
                             type="button"
                             role="menuitemradio"
                             aria-checked={isSelected}

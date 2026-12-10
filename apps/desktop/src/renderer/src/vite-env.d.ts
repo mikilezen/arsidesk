@@ -12,11 +12,22 @@ interface ArsiDeskWindowApi {
   onMiniTaskSubmitted: (callback: (text: string) => void) => () => void;
   selectWorkspaceFolder: () => Promise<string | null>;
   resizeMiniDesk: (height: number) => void;
+  setActiveTask: (task: { taskId: string; instruction: string } | null) => void;
+  getActiveTask: () => Promise<{ taskId: string; instruction: string } | null>;
+  onActiveTaskChanged: (
+    callback: (task: { taskId: string; instruction: string } | null) => void
+  ) => () => void;
+  setScreenBorderActive: (active: boolean) => void;
+}
+
+interface ArsiDeskAgentApi {
+  getConnection: () => Promise<{ baseUrl: string; token: string } | null>;
 }
 
 declare global {
   interface Window {
     arsideskWindow?: ArsiDeskWindowApi;
+    arsideskAgent?: ArsiDeskAgentApi;
   }
 }
 

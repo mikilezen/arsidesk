@@ -1,20 +1,27 @@
-import type { AppSettings, SupportedLanguage, ThemeMode } from '../types';
+import type {
+  AppSettings,
+  ProviderCatalogEntry,
+  SupportedLanguage,
+  ThemeMode,
+} from '../types';
 import { ProviderIcon } from '../components/Icons';
 
 interface SettingsPageProps {
   settings: AppSettings;
   onUpdateSettings: (patch: Partial<AppSettings>) => void;
+  providerCatalog: ProviderCatalogEntry[];
 }
 
 const LANGUAGES: SupportedLanguage[] = ['English', 'Amharic', 'Afaan Oromoo', 'Tigrinya'];
 
-const DEFAULT_MODEL_BY_PROVIDER: Record<AppSettings['provider'], string> = {
-  OpenAI: 'GPT-6.2 Astra',
-  Gemini: 'Gemini 4 Carbon',
-  Groq: 'Qwen 3.8',
-};
-
-export function SettingsPage({ settings, onUpdateSettings }: SettingsPageProps) {
+export function SettingsPage({
+  settings,
+  onUpdateSettings,
+  providerCatalog,
+}: SettingsPageProps) {
+  const activeProviderEntry = providerCatalog.find(
+    (p) => p.id.toLowerCase() === settings.provider.toLowerCase()
+  );
   return (
     <div className="panel-body">
       <div className="panel-scroll">
@@ -81,25 +88,50 @@ export function SettingsPage({ settings, onUpdateSettings }: SettingsPageProps) 
                 </div>
               </div>
               <div className="segmented-control" role="group" aria-label="Model provider">
-                {(['OpenAI', 'Gemini', 'Groq'] as const).map((provider) => (
+                {providerCatalog.map((entry) => (
                   <button
-                    key={provider}
+                    key={entry.id}
                     type="button"
-                    className={`segment-btn ${settings.provider === provider ? 'active' : ''}`}
+                    className={`segment-btn ${
+                      settings.provider.toLowerCase() === entry.id.toLowerCase() ? 'active' : ''
+                    }`}
                     style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
                     onClick={() =>
                       onUpdateSettings({
-                        provider,
-                        model: DEFAULT_MODEL_BY_PROVIDER[provider],
+                        provider: entry.id,
+                        model: entry.models[0] ?? '',
                       })
                     }
                   >
-                    <ProviderIcon provider={provider} size={13} />
-                    <span>{provider}</span>
+                    <ProviderIcon provider={entry.id} size={13} />
+                    <span>{entry.id}</span>
                   </button>
                 ))}
               </div>
             </div>
+
+            {activeProviderEntry && activeProviderEntry.models.length > 0 && (
+              <div className="settings-row">
+                <div>
+                  <div className="settings-label">Model</div>
+                  <div className="settings-desc">
+                    Selected model for {activeProviderEntry.id} (used directly with no fallback).
+                  </div>
+                </div>
+                <select
+                  className="select-input"
+                  aria-label="Model"
+                  value={settings.model || activeProviderEntry.models[0]}
+                  onChange={(e) => onUpdateSettings({ model: e.target.value })}
+                >
+                  {activeProviderEntry.models.map((modelId) => (
+                    <option key={modelId} value={modelId}>
+                      {modelId}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
           </div>
 
           <h2 className="section-heading">Policy &amp; Safety</h2>
