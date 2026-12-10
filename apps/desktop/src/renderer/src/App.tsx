@@ -103,10 +103,15 @@ function toTraceItem(task: BackendTaskSnapshot): TraceItem {
   const steps: TraceStep[] = events.map((ev) => {
     const stepApp = mapAppName(ev.action?.app);
     const op = ev.action?.operation || 'step';
-    const title =
+    const baseTitle =
       ev.action?.reason ||
       ev.verification?.details ||
       `${ev.action?.app || 'agent'}.${op}`;
+    const verifyNote =
+      ev.verification && ev.verification.verified === false && ev.verification.details
+        ? ` — ${ev.verification.details}`
+        : '';
+    const title = `${baseTitle}${verifyNote}`;
     const decision = ev.policy_decision?.decision;
     return {
       time: formatLocalTime(ev.timestamp_utc),
