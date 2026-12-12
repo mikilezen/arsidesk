@@ -17,4 +17,4 @@ jobs:
       - run: npm ci
       - run: npm run publish
         env:
-          GITHUB_TOKEN: ${{ secrets.ARSIDESK_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
