@@ -117,7 +117,7 @@ Voice is an input method only. ArsiDesk is not intended to be a spoken conversat
 
 ## Storage and Connected Services
 
-The supplied system diagram shows local SQLite storage connected to the agent. It also shows Trace connected to a FastAPI backend, with Supabase PostgreSQL behind that backend. The project folder plan includes local storage, a sync client, and cloud routes for authentication, synchronization, and team memory.
+The system diagram shows local SQLite storage connected to the agent. It also shows Trace connected to a FastAPI backend. The project folder plan includes local storage, a sync client, and cloud routes for authentication, synchronization, and team memory.
 
 The diagram and the proposal's original technology table do not name exactly the same cloud and orchestration technologies. The current supplied diagram is represented in [Architecture](./architecture.md); the proposal's original technology choices are noted there rather than silently combined.
 
