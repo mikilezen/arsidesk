@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-import json
 import logging
+from collections.abc import Sequence
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Sequence
+from typing import Any
 
 from arsidesk.agent.schemas import ProposedAction
 from arsidesk.llm.router import LLMRouter
@@ -22,9 +22,9 @@ def load_system_prompt() -> str:
     return path.read_text(encoding="utf-8") if path.exists() else ""
 
 
-def load_skill_prompt(app_name: Optional[str] = None, instruction: str = "") -> str:
+def load_skill_prompt(app_name: str | None = None, instruction: str = "") -> str:
     """Load the matching Office skill markdown prompt by app name or instruction keywords."""
-    candidates: List[str] = []
+    candidates: list[str] = []
     if app_name:
         candidates.append(app_name.casefold())
     text = instruction.casefold()
@@ -44,8 +44,8 @@ class TaskPlanner:
     def __init__(
         self,
         router: LLMRouter,
-        provider_name: Optional[str] = None,
-        fallback_providers: Optional[Sequence[str]] = None,
+        provider_name: str | None = None,
+        fallback_providers: Sequence[str] | None = None,
     ) -> None:
         self.router = router
         self.provider_name = provider_name
@@ -56,11 +56,11 @@ class TaskPlanner:
         self,
         *,
         instruction: str,
-        observation: Dict[str, Any],
-        plan: List[str],
-        trace_events: List[Dict[str, Any]],
-        app_name: Optional[str] = None,
-        available_actions: Optional[List[Dict[str, Any]]] = None,
+        observation: dict[str, Any],
+        plan: list[str],
+        trace_events: list[dict[str, Any]],
+        app_name: str | None = None,
+        available_actions: list[dict[str, Any]] | None = None,
         short_term_memory: str = "",
     ) -> ProposedAction:
         skill_prompt = load_skill_prompt(app_name=app_name, instruction=instruction)
@@ -85,7 +85,7 @@ class TaskPlanner:
         candidates = [primary] + [
             name.casefold() for name in self.fallback_providers if name.casefold() != primary
         ]
-        last_exc: Optional[Exception] = None
+        last_exc: Exception | None = None
         for idx, name in enumerate(candidates):
             provider = self.router.get(name)
             try:
@@ -96,7 +96,7 @@ class TaskPlanner:
                     trace_events=trace_events,
                     system_prompt=combined_prompt,
                 )
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001
                 last_exc = exc
                 if idx + 1 < len(candidates):
                     logger.warning(
