@@ -215,9 +215,9 @@ def window_state(hwnd: int) -> str:
         return "unknown"
 
 
-def open_windows_summary(limit: int = 25) -> list[Dict[str, str]]:
+def open_windows_summary(limit: int = 25) -> list[dict[str, str]]:
     """Return a concise list of visible titled top-level windows with their min/max/normal state."""
-    windows: list[Dict[str, str]] = []
+    windows: list[dict[str, str]] = []
     for hwnd, class_name, title, _pid in top_level_windows():
         clean_title = title.strip()
         if not clean_title:
@@ -272,9 +272,9 @@ def top_level_windows() -> list[tuple[int, str, str, int]]:
     return rows
 
 
-def environment_info() -> Dict[str, Any]:
+def environment_info() -> dict[str, Any]:
     """Facts worth storing next to a dataset: they explain coordinate and name differences."""
-    info: Dict[str, Any] = {
+    info: dict[str, Any] = {
         "platform": platform.platform(),
         "python": sys.version.split()[0],
         "dpi_scale": dpi_scale(),
