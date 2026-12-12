@@ -27,6 +27,7 @@ module.exports = {
       config: {
         repository: { owner: 'mikilezen', name: 'arsidesk' },
         draft: false,
+        prerelease: true,
       },
     },
   ],
