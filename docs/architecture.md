@@ -66,7 +66,6 @@ flowchart TB
     PLAN <--> LLM["OpenAI / Gemini"]
     AG <--> LOCAL[("Local SQLite")]
     TRACE <--> API["FastAPI Backend"]
-    API <--> DB[("Supabase PostgreSQL")]
 
     classDef standard fill:#ffffff,stroke:#666666,color:#111111,stroke-width:1px;
     classDef safety fill:#ffffff,stroke:#888888,color:#111111,stroke-width:1.2px;
@@ -74,7 +73,7 @@ flowchart TB
 
     class U,UI,AG,OBS,PLAN,ACT,ROUTER,UIA,SKILLS,APPS,VERIFY,TRACE,LLM,API standard;
     class RISK,POLICY,GATE,HITL,EXEC,STOP safety;
-    class LOCAL,DB storage;
+    class LOCAL storage;
 
     style U fill:#ffffff,stroke:#333333,color:#111111
     style STOP fill:#ffffff,stroke:#777777,color:#111111
@@ -186,7 +185,7 @@ The paths below come from the supplied ArsiDesk PowerShell folder-creation scrip
 | Personal and team memory | Stores editable personal and team memory records. | [`apps/agent/src/arsidesk/memory/`](../apps/agent/src/arsidesk/memory/) |
 | Local storage and secrets | Provides local data storage and secret-handling code. | [`apps/agent/src/arsidesk/storage/`](../apps/agent/src/arsidesk/storage/) |
 | Voice input | Converts voice input to text; voice is an input method, not a spoken conversational chatbot. | `apps/agent/src/arsidesk/voice/stt.py` and `apps/desktop/src/renderer/components/VoiceInput.tsx` |
-| Cloud API and database access | Provides the FastAPI backend and the planned authentication, sync, and team-memory routes, connected to Supabase PostgreSQL as shown in the supplied diagram. | [`apps/cloud/src/arsidesk_cloud/`](../apps/cloud/src/arsidesk_cloud/), [`apps/agent/src/arsidesk/sync/`](../apps/agent/src/arsidesk/sync/) |
+| Cloud API | Provides the FastAPI backend and the planned authentication, sync, and team-memory routes. | [`apps/cloud/src/arsidesk_cloud/`](../apps/cloud/src/arsidesk_cloud/), [`apps/agent/src/arsidesk/sync/`](../apps/agent/src/arsidesk/sync/) |
 
 ## Memory, Trace, and Storage
 
@@ -195,9 +194,9 @@ The paths below come from the supplied ArsiDesk PowerShell folder-creation scrip
 - **Trace** is separate from ordinary chat history. It records the actions performed, their order, the applications or resources involved, approval decisions, verification results, and final task status.
 - **Replay** is limited to successful, verified traces. Replaying a trace does not reuse an earlier approval; the current policy checks apply again.
 - **Local storage** is shown as SQLite in the supplied system diagram.
-- **Cloud storage** is shown as a FastAPI backend connected to Supabase PostgreSQL in the supplied system diagram.
+- **Cloud backend** is shown as a FastAPI backend in the system diagram.
 
-The diagram shows the connections between the agent and local SQLite, and between Trace, FastAPI, and Supabase PostgreSQL. It does not specify database table definitions or the detailed sync protocol.
+The diagram shows the connections between the agent and local SQLite, and between Trace and FastAPI. It does not specify database table definitions or the detailed sync protocol.
 
 ## Supported Scope and Constraints
 
@@ -238,9 +237,8 @@ The proposal defines 20 predefined task scenarios covering document creation and
 | Application integration | Office skills and MCP |
 | Local database | SQLite |
 | Backend | FastAPI |
-| Cloud database | Supabase PostgreSQL |
 
-**Proposal alignment note:** The proposal's section 3.8 technology table names LangChain and AWS, while the supplied updated system diagram names LangGraph, FastAPI, and Supabase PostgreSQL. This architecture page follows the supplied diagram for the system design shown above; it does not rewrite the original proposal.
+**Proposal alignment note:** The proposal's section 3.8 technology table names LangChain and AWS, while the updated system diagram names LangGraph and FastAPI. This architecture page follows the updated design shown above; it does not rewrite the original proposal.
 
 ## Source Basis
 
