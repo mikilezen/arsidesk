@@ -6,9 +6,10 @@ Implements the observe -> plan -> classify -> policy -> (approval / execute / st
 
 from __future__ import annotations
 
-from concurrent.futures import ThreadPoolExecutor, TimeoutError as FuturesTimeoutError
 import logging
-from typing import Any, Callable, Dict, Optional
+from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
+from typing import Any
 
 from arsidesk.agent.planner import TaskPlanner
 from arsidesk.agent.schemas import (
@@ -36,7 +37,7 @@ except ImportError:  # pragma: no cover - fallback when langgraph is not install
 
 
 ApprovalCallback = Callable[[ProposedAction, PolicyDecision], bool]
-StepCallback = Callable[[str, Dict[str, Any]], None]
+StepCallback = Callable[[str, dict[str, Any]], None]
 logger = logging.getLogger(__name__)
 
 
@@ -48,11 +49,11 @@ class ArsiDeskGraph:
         *,
         planner: TaskPlanner,
         executor: ActionExecutor,
-        policy_engine: Optional[PolicyEngine] = None,
-        approval_callback: Optional[ApprovalCallback] = None,
-        on_step: Optional[StepCallback] = None,
-        pause_check: Optional[Callable[[], None]] = None,
-        observe_timeout: Optional[float] = 15.0,
+        policy_engine: PolicyEngine | None = None,
+        approval_callback: ApprovalCallback | None = None,
+        on_step: StepCallback | None = None,
+        pause_check: Callable[[], None] | None = None,
+        observe_timeout: float | None = 15.0,
         enable_vision_fallback: bool = False,
         enable_tool_discovery: bool = False,
     ) -> None:
@@ -66,7 +67,7 @@ class ArsiDeskGraph:
         self.enable_vision_fallback = enable_vision_fallback
         self.enable_tool_discovery = enable_tool_discovery
 
-    def _emit_step(self, label: str, payload: Optional[Dict[str, Any]] = None) -> None:
+    def _emit_step(self, label: str, payload: dict[str, Any] | None = None) -> None:
         if self.pause_check is not None:
             self.pause_check()
         if self.on_step is not None:
@@ -78,10 +79,10 @@ class ArsiDeskGraph:
     def _observe_with_timeout(
         self,
         *,
-        app: Optional[str],
+        app: str | None,
         light: bool,
         include_screenshot: bool = False,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         if self.observe_timeout is None or self.observe_timeout <= 0:
             return self.executor.observe(app=app, light=light, include_screenshot=include_screenshot)
         pool = ThreadPoolExecutor(max_workers=1)
@@ -96,7 +97,7 @@ class ArsiDeskGraph:
         finally:
             pool.shutdown(wait=False, cancel_futures=True)
 
-    def observe_node(self, state: AgentState) -> Dict[str, Any]:
+    def observe_node(self, state: AgentState) -> dict[str, Any]:
         step = state.get("iteration", 0) + 1
         app = None
         if state.get("proposed_action"):
@@ -105,7 +106,7 @@ class ArsiDeskGraph:
         logger.info("[step %d] observe (app=%s, light=False)", step, app or "active")
         try:
             obs = self._observe_with_timeout(app=app, light=False)
-        except (FuturesTimeoutError, Exception) as exc:
+        except Exception as exc:  # noqa: BLE001
             logger.warning(
                 "[step %d] full observe failed/timed out (%s); falling back to light=True",
                 step,
@@ -113,7 +114,7 @@ class ArsiDeskGraph:
             )
             try:
                 obs = self._observe_with_timeout(app=app, light=True)
-            except (FuturesTimeoutError, Exception) as light_exc:
+            except Exception as light_exc:  # noqa: BLE001
                 logger.warning(
                     "[step %d] light observe also failed (%s); continuing with empty observation",
                     step,
@@ -128,8 +129,8 @@ class ArsiDeskGraph:
                 fallback_payload = fallback_obs.get("structuredContent", fallback_obs) if isinstance(fallback_obs, dict) else {}
                 if isinstance(fallback_payload, dict) and "current_state" in fallback_payload:
                     payload = fallback_payload
-            except (FuturesTimeoutError, Exception):
-                pass
+            except Exception:
+                logger.debug("[step %d] fallback observe failed", step, exc_info=True)
         current_state = payload.get("current_state", payload)
         ui_block = current_state.get("ui", {}) if isinstance(current_state, dict) else {}
         if (
@@ -145,10 +146,10 @@ class ArsiDeskGraph:
                 if isinstance(vis_payload, dict) and "current_state" in vis_payload:
                     payload = vis_payload
                     current_state = payload.get("current_state", payload)
-            except (FuturesTimeoutError, Exception):
-                pass
+            except Exception:
+                logger.debug("[step %d] vision fallback failed", step, exc_info=True)
 
-        result: Dict[str, Any] = {
+        result: dict[str, Any] = {
             "observation": current_state,
             "observation_id": payload.get("observation_id"),
             "iteration": step,
@@ -189,10 +190,10 @@ class ArsiDeskGraph:
                         if isinstance(a, dict) and a.get("name")
                     ]
             except Exception:
-                pass
+                logger.debug("[step %d] tool discovery failed", step, exc_info=True)
         return result
 
-    def plan_node(self, state: AgentState) -> Dict[str, Any]:
+    def plan_node(self, state: AgentState) -> dict[str, Any]:
         step = state.get("iteration", 1)
         self._emit_step("Planning next action...")
         logger.info("[step %d] plan (proposing next action)", step)
@@ -205,7 +206,7 @@ class ArsiDeskGraph:
             short_term_memory=state.get("short_term_memory", ""),
         )
         if action.operation.casefold() == "open_app" and not action.done:
-            def _extract_app_name(act_dict: Dict[str, Any]) -> str:
+            def _extract_app_name(act_dict: dict[str, Any]) -> str:
                 params = act_dict.get("parameters") or {}
                 target_val = act_dict.get("target")
                 target_str = (
@@ -260,7 +261,7 @@ class ArsiDeskGraph:
             "status": "completed" if action.done else "planned",
         }
 
-    def classify_node(self, state: AgentState) -> Dict[str, Any]:
+    def classify_node(self, state: AgentState) -> dict[str, Any]:
         step = state.get("iteration", 1)
         action = ProposedAction.model_validate(state["proposed_action"])
         self._emit_step(f"Classifying {action.app}.{action.operation}...")
@@ -273,7 +274,7 @@ class ArsiDeskGraph:
         )
         return {"risk": risk.model_dump()}
 
-    def policy_node(self, state: AgentState) -> Dict[str, Any]:
+    def policy_node(self, state: AgentState) -> dict[str, Any]:
         step = state.get("iteration", 1)
         action = ProposedAction.model_validate(state["proposed_action"])
         self._emit_step(f"Checking policy for {action.app}.{action.operation}...")
@@ -290,7 +291,7 @@ class ArsiDeskGraph:
         logger.info("[step %d] policy -> %s (%s)", step, decision.decision, decision.reason)
         return {"policy_decision": decision.model_dump()}
 
-    def approval_node(self, state: AgentState) -> Dict[str, Any]:
+    def approval_node(self, state: AgentState) -> dict[str, Any]:
         step = state.get("iteration", 1)
         action = ProposedAction.model_validate(state["proposed_action"])
         decision = PolicyDecision.model_validate(state["policy_decision"])
@@ -322,7 +323,7 @@ class ArsiDeskGraph:
             "policy_decision": approved_decision.model_dump(),
         }
 
-    def execute_node(self, state: AgentState) -> Dict[str, Any]:
+    def execute_node(self, state: AgentState) -> dict[str, Any]:
         step = state.get("iteration", 1)
         action = ProposedAction.model_validate(state["proposed_action"])
         decision = PolicyDecision.model_validate(state["policy_decision"])
@@ -335,7 +336,7 @@ class ArsiDeskGraph:
         )
         return {"execution_result": result}
 
-    def verify_node(self, state: AgentState) -> Dict[str, Any]:
+    def verify_node(self, state: AgentState) -> dict[str, Any]:
         step = state.get("iteration", 1)
         action = ProposedAction.model_validate(state["proposed_action"])
         self._emit_step(f"Verifying {action.app}.{action.operation}...")
@@ -346,12 +347,12 @@ class ArsiDeskGraph:
             pre_observation=state.get("observation"),
         )
         logger.info("[step %d] verify -> verified=%s (%s)", step, verification.verified, verification.details)
-        update: Dict[str, Any] = {"verification": verification.model_dump()}
+        update: dict[str, Any] = {"verification": verification.model_dump()}
         if state.get("status") == "completed" and not verification.verified:
             update["status"] = "planned"
         return update
 
-    def stop_node(self, state: AgentState) -> Dict[str, Any]:
+    def stop_node(self, state: AgentState) -> dict[str, Any]:
         step = state.get("iteration", 1)
         decision = state.get("policy_decision") or {}
         reason = decision.get("reason", "Action stopped by policy.")
@@ -366,7 +367,7 @@ class ArsiDeskGraph:
             ).model_dump(),
         }
 
-    def trace_node(self, state: AgentState) -> Dict[str, Any]:
+    def trace_node(self, state: AgentState) -> dict[str, Any]:
         events = list(state.get("trace_events", []))
         events.append(build_trace_event(
             task_id=state.get("task_id", "task"),
