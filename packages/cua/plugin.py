@@ -7,14 +7,14 @@ import json
 import traceback
 import uuid
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any
 
 from .acip import APP_PROFILE_SCHEMA, PROTOCOL, TASK_SCHEMA, VERSION, ACIPToolBridge
 from .registry import COMMON_KEYS, validate_task
 
 METHODS = ("computer.describe", "computer.observe", "computer.perform")
 
-REQUEST_SCHEMA: Dict[str, Any] = {
+REQUEST_SCHEMA: dict[str, Any] = {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "title": "office_cua plugin request",
     "type": "object",
@@ -29,7 +29,7 @@ REQUEST_SCHEMA: Dict[str, Any] = {
     "additionalProperties": False,
 }
 
-RESPONSE_SCHEMA: Dict[str, Any] = {
+RESPONSE_SCHEMA: dict[str, Any] = {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "title": "office_cua plugin response",
     "oneOf": [
@@ -71,7 +71,7 @@ RESPONSE_SCHEMA: Dict[str, Any] = {
 }
 
 
-def make_request(method: str, params: Dict[str, Any], *, request_id: str | int) -> Dict[str, Any]:
+def make_request(method: str, params: dict[str, Any], *, request_id: str | int) -> dict[str, Any]:
     """Build the canonical request envelope used by tasks and host software."""
     return {
         "protocol": PROTOCOL,
@@ -87,7 +87,7 @@ def _json_value(value: Any) -> Any:
     return json.loads(json.dumps(value, ensure_ascii=True, default=str))
 
 
-def _step_state(task: Dict[str, Any], completed: int, status: str) -> Dict[str, Any]:
+def _step_state(task: dict[str, Any], completed: int, status: str) -> dict[str, Any]:
     actions = task.get("actions", [])
     total = len(actions)
     completed = max(0, min(int(completed), total))
@@ -118,7 +118,7 @@ def _step_state(task: Dict[str, Any], completed: int, status: str) -> Dict[str, 
     }
 
 
-def _state_fields(observation_result: Dict[str, Any]) -> Dict[str, Any]:
+def _state_fields(observation_result: dict[str, Any]) -> dict[str, Any]:
     payload = observation_result.get("structuredContent", {})
     observation = payload.get("observation") if isinstance(payload, dict) else None
     if not isinstance(observation, dict):
@@ -150,10 +150,10 @@ class ComputerUsePlugin:
         self.bridge = bridge
         # The desktop is a single shared input surface, so this runner supports one
         # active task session at a time. Sessions persist for the life of this plugin.
-        self._session: Dict[str, Any] | None = None
+        self._session: dict[str, Any] | None = None
 
     @staticmethod
-    def _response(request_id: Any, *, result: Any = None, error: Dict[str, Any] | None = None) -> Dict[str, Any]:
+    def _response(request_id: Any, *, result: Any = None, error: dict[str, Any] | None = None) -> dict[str, Any]:
         if error is not None:
             payload = {
                 "protocol": PROTOCOL,
@@ -172,7 +172,7 @@ class ComputerUsePlugin:
             }
         return _json_value(payload)
 
-    def handle(self, request: Any) -> Dict[str, Any]:
+    def handle(self, request: Any) -> dict[str, Any]:
         """Handle a JSON-compatible request and return one JSON-compatible response."""
         if not isinstance(request, dict):
             return self._response(None, error={"code": "invalid_request", "message": "Request must be a JSON object."})
@@ -240,7 +240,7 @@ class ComputerUsePlugin:
             expected = params.get("expected_observation_id")
             if expected is not None and not isinstance(expected, str):
                 return self._response(request_id, error={"code": "invalid_params", "message": "expected_observation_id must be a string."})
-            if "session_id" in params and "append_actions" in params:
+            if "session_id" in params and "append_actions" in params:  # noqa: SIM102
                 if any(not isinstance(action, dict) for action in params["append_actions"]):
                     return self._response(request_id, error={"code": "invalid_params", "message": "Every appended action must be an object."})
             if method == "computer.perform":
@@ -250,7 +250,7 @@ class ComputerUsePlugin:
         structured = tool_result.get("structuredContent", {})
         if tool_result.get("isError"):
             details = _json_value(structured)
-            error: Dict[str, Any] = {
+            error: dict[str, Any] = {
                 "code": str(details.get("error", "tool_error")) if isinstance(details, dict) else "tool_error",
                 "message": str(details.get("message", "The computer-use call failed.")) if isinstance(details, dict) else "The computer-use call failed.",
                 "details": details,
@@ -287,7 +287,7 @@ class ComputerUsePlugin:
             }
         return self._response(request_id, result=result)
 
-    def _freshness_error(self, request_id: Any, app: Any, expected: str) -> Dict[str, Any] | None:
+    def _freshness_error(self, request_id: Any, app: Any, expected: str) -> dict[str, Any] | None:
         observed = self.bridge.call("computer.observe", {"app": app})
         details = observed.get("structuredContent", {})
         if observed.get("isError"):
@@ -307,7 +307,7 @@ class ComputerUsePlugin:
             })
         return None
 
-    def _perform(self, request_id: Any, params: Dict[str, Any]) -> Dict[str, Any]:
+    def _perform(self, request_id: Any, params: dict[str, Any]) -> dict[str, Any]:
         starting = "task" in params
         if starting:
             if self._session is not None:
@@ -320,7 +320,7 @@ class ComputerUsePlugin:
             try:
                 for warning in validate_task(task):
                     self.bridge.runner.log.warning(warning)
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001
                 return self._response(request_id, error={
                     "code": type(exc).__name__,
                     "message": str(exc),
@@ -333,7 +333,7 @@ class ComputerUsePlugin:
                     return freshness_error
             try:
                 run_dir = self.bridge.runner.start_task(task)
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001
                 return self._response(request_id, error={
                     "code": type(exc).__name__,
                     "message": str(exc),
@@ -388,7 +388,7 @@ class ComputerUsePlugin:
                 try:
                     for warning in validate_task(candidate):
                         self.bridge.runner.log.warning(warning)
-                except Exception as exc:
+                except Exception as exc:  # noqa: BLE001
                     return self._response(request_id, error={
                         "code": type(exc).__name__,
                         "message": str(exc),
@@ -410,7 +410,7 @@ class ComputerUsePlugin:
 
         try:
             self.bridge.runner.run_actions(task["actions"][next_action:end_action])
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             run_dir = self.bridge.runner.recorder.run_dir
             try:
                 self.bridge.runner.finish_task(
@@ -455,7 +455,7 @@ class ComputerUsePlugin:
                 finished_dir = self.bridge.runner.finish_task(status, **extra)
                 summary_path = Path(finished_dir) / "summary.json"
                 summary = json.loads(summary_path.read_text(encoding="utf-8")) if summary_path.exists() else {}
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001
                 return self._response(request_id, error={
                     "code": "task_finalize_failed",
                     "message": str(exc),

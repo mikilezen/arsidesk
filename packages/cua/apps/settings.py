@@ -16,7 +16,7 @@ description to a card name ("Themes, Install, create, manage"). Add other langua
 from __future__ import annotations
 
 import re
-from typing import Any, Dict, List
+from typing import Any
 
 from ..errors import TargetNotFound, TaskValidationError
 from ..registry import register_action
@@ -24,7 +24,7 @@ from ..uia import WindowSpec
 from .base import AppAdapter, register_app
 
 #: page -> the labels it may carry on screen (first = preferred). Extend for other languages.
-PAGE_LABELS: Dict[str, List[str]] = {
+PAGE_LABELS: dict[str, list[str]] = {
     "personalization": ["Personalization"],
     "themes": ["Themes"],
     "colors": ["Colors", "Colours"],
@@ -49,7 +49,7 @@ PAGE_LABELS: Dict[str, List[str]] = {
 }
 
 #: Used only by the opt-in, non-human fallback (Policy.allow_nonhuman_fallbacks).
-SETTINGS_URIS: Dict[str, str] = {
+SETTINGS_URIS: dict[str, str] = {
     "personalization": "ms-settings:personalization",
     "themes": "ms-settings:themes",
     "colors": "ms-settings:colors",
@@ -74,7 +74,7 @@ SETTINGS_URIS: Dict[str, str] = {
 }
 
 
-def page_labels(page: str) -> List[str]:
+def page_labels(page: str) -> list[str]:
     """Every label a page may have on screen, the name as written first."""
     key = str(page).strip().casefold()
     labels = [str(page).strip()]
@@ -82,7 +82,7 @@ def page_labels(page: str) -> List[str]:
     return labels
 
 
-def split_path(path: Any) -> List[str]:
+def split_path(path: Any) -> list[str]:
     """['Personalization', 'Themes'] or 'Personalization > Themes' -> list of page names."""
     parts = re.split(r">|»", path) if isinstance(path, str) else [str(item) for item in path]
     return [part.strip() for part in parts if str(part).strip()]
@@ -99,7 +99,7 @@ class SettingsApp(AppAdapter):
     launch_uri = "ms-settings:"
 
 
-def _search_for_page(r: Any, page: str, labels: List[str]) -> bool:
+def _search_for_page(r: Any, page: str, labels: list[str]) -> bool:
     """Fallback 3: use the 'Find a setting' box exactly as a person would."""
     box = {"any_of": r.labels("settings_search"), "role": "edit"}
     if r.wait_for_target(box, timeout=3.0) is None:
@@ -116,7 +116,7 @@ def _search_for_page(r: Any, page: str, labels: List[str]) -> bool:
 
 def _open_page(r: Any, page: str, depth: int, allow_search: bool) -> None:
     labels = page_labels(page)
-    query: Dict[str, Any] = {"any_of": labels, "exclude_role": ["edit"]}
+    query: dict[str, Any] = {"any_of": labels, "exclude_role": ["edit"]}
     if depth == 0:
         query["prefer"] = {"region": "left"}  # top-level categories live in the left navigation
     if r.wait_for_target(query, timeout=r.config.resolve_timeout) is not None or r.scroll_until_visible(query):
@@ -142,7 +142,7 @@ def _open_page(r: Any, page: str, depth: int, allow_search: bool) -> None:
     app="settings",
     description="Click through Settings pages, e.g. path ['Personalization', 'Themes'].",
 )
-def settings_goto(r: Any, a: Dict[str, Any]) -> None:
+def settings_goto(r: Any, a: dict[str, Any]) -> None:
     pages = split_path(a["path"])
     if not pages:
         raise TaskValidationError("settings_goto.path is empty")

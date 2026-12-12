@@ -2,15 +2,15 @@
 
 from __future__ import annotations
 
-from typing import Any, List, Set
+from typing import Any, List, Set  # noqa: F401, UP035
 
 from ..errors import UnknownAppError
-from .base import AppAdapter, register_app, registered_apps
+from .base import AppAdapter, register_app, registered_apps  # noqa: F401
 from .generic import PRESETS, GenericApp
 from .settings import SettingsApp  # noqa: F401 (registers Settings and its actions)
 
 
-def app_names() -> Set[str]:
+def app_names() -> set[str]:
     return set(registered_apps()) | set(PRESETS)
 
 
@@ -43,5 +43,5 @@ def create_app(spec: Any) -> AppAdapter:
     raise UnknownAppError(f"Unknown app {spec!r}. Known: {', '.join(sorted(app_names()))}")
 
 
-def list_apps() -> List[str]:
+def list_apps() -> list[str]:
     return sorted(app_names())

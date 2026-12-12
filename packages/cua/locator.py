@@ -19,16 +19,17 @@ from __future__ import annotations
 
 import re
 import time
+from collections.abc import Sequence
 from dataclasses import dataclass, field
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any
 
 from .errors import TargetNotFound
-from .geometry import box_intersects, box_size, box_valid, denormalize, in_region, anchor_point
+from .geometry import anchor_point, box_intersects, box_size, box_valid, denormalize, in_region
 
 POINT_KEYS = ("relative_to", "window_point", "slide_point", "placeholder")
 
 
-def _as_list(value: Any) -> List[Any]:
+def _as_list(value: Any) -> list[Any]:
     if value is None or value == "":
         return []
     if isinstance(value, (list, tuple, set)):
@@ -47,24 +48,24 @@ def is_point_query(raw: Any) -> bool:
 
 @dataclass
 class Query:
-    names: List[str] = field(default_factory=list)
-    automation_ids: List[str] = field(default_factory=list)
-    regexes: List[Any] = field(default_factory=list)
+    names: list[str] = field(default_factory=list)
+    automation_ids: list[str] = field(default_factory=list)
+    regexes: list[Any] = field(default_factory=list)
     role: str = ""
-    exclude_roles: List[str] = field(default_factory=list)
-    class_names: List[str] = field(default_factory=list)
+    exclude_roles: list[str] = field(default_factory=list)
+    class_names: list[str] = field(default_factory=list)
     index: int = 0
     scope: str = "auto"
     prefer_region: str = ""
     exact: bool = False
     enabled: bool = True
     allow_relaxed: bool = True
-    min_size: Optional[Tuple[int, int]] = None
+    min_size: tuple[int, int] | None = None
     within: Any = None
     raw: Any = None
 
     @classmethod
-    def parse(cls, raw: Any) -> "Query":
+    def parse(cls, raw: Any) -> Query:
         if isinstance(raw, Query):
             return raw
         original = raw
@@ -126,17 +127,17 @@ class Match:
     control: Any
     score: int
     strategy: str
-    box: List[int]
+    box: list[int]
     name: str
     control_type: str
     relaxed: bool = False
     offscreen: bool = False
     root_name: str = ""
 
-    def point(self, anchor: Any = "center") -> List[int]:
+    def point(self, anchor: Any = "center") -> list[int]:
         return anchor_point(self.box, anchor)
 
-    def info(self) -> Dict[str, Any]:
+    def info(self) -> dict[str, Any]:
         return {
             "name": self.name,
             "control_type": self.control_type,
@@ -161,11 +162,11 @@ class Locator:
 
     # ----------------------------------------------------------------- scan
     @staticmethod
-    def _evaluate(q: Query, name: str, automation_id: str) -> Optional[Tuple[int, str]]:
+    def _evaluate(q: Query, name: str, automation_id: str) -> tuple[int, str] | None:
         lowered = name.strip().casefold()
-        best: Optional[Tuple[int, str]] = None
+        best: tuple[int, str] | None = None
 
-        def keep(hit: Tuple[int, str]) -> None:
+        def keep(hit: tuple[int, str]) -> None:
             nonlocal best
             if best is None or hit[0] < best[0]:
                 best = hit
@@ -192,10 +193,10 @@ class Locator:
         *,
         relaxed: bool = False,
         require_visible: bool = True,
-        deadline: Optional[float] = None,
-    ) -> List[Match]:
+        deadline: float | None = None,
+    ) -> list[Match]:
         uia, cfg = self.uia, self.cfg
-        found: List[Match] = []
+        found: list[Match] = []
         role = "" if relaxed else q.role
         cheap = bool(q.names) and not q.automation_ids and not q.regexes
         for root in roots:
@@ -224,7 +225,7 @@ class Locator:
                     try:
                         if not control.IsEnabled:
                             continue
-                    except Exception:
+                    except Exception:  # noqa: BLE001, S112
                         continue
                 box = uia.box(control)
                 if not box_valid(box):
@@ -259,19 +260,19 @@ class Locator:
         return found
 
     @staticmethod
-    def _pick(q: Query, matches: List[Match]) -> Match:
+    def _pick(q: Query, matches: list[Match]) -> Match:
         best = [m for m in matches if m.score == matches[0].score]
         if q.index < 0 or q.index >= len(best):
             raise TargetNotFound(f"Target {q.describe()} has {len(best)} equally ranked matches, not index {q.index}.")
         return best[q.index]
 
-    def _roots(self, q: Query) -> List[Any]:
+    def _roots(self, q: Query) -> list[Any]:
         if q.within is not None:
             container = self.find_once(q.within)
             return [container.control] if container is not None else []
         return self.runner.roots_for(q.scope)
 
-    def _search(self, q: Query, require_visible: bool, budget: float) -> Optional[Match]:
+    def _search(self, q: Query, require_visible: bool, budget: float) -> Match | None:
         roots = self._roots(q)
         if not roots:
             return None
@@ -282,7 +283,7 @@ class Locator:
         return self._pick(q, matches) if matches else None
 
     # ------------------------------------------------------------ public API
-    def find_once(self, raw: Any, *, require_visible: bool = True) -> Optional[Match]:
+    def find_once(self, raw: Any, *, require_visible: bool = True) -> Match | None:
         """One scan, no waiting. Returns None when nothing matches."""
         q = Query.parse(raw)
         try:
@@ -290,7 +291,7 @@ class Locator:
         except TargetNotFound:
             return None
 
-    def resolve(self, raw: Any, *, timeout: Optional[float] = None, require_visible: bool = True) -> Match:
+    def resolve(self, raw: Any, *, timeout: float | None = None, require_visible: bool = True) -> Match:
         """Poll until the target shows up or ``timeout`` seconds pass (default: config.resolve_timeout)."""
         q = Query.parse(raw)
         limit = self.cfg.resolve_timeout if timeout is None else timeout
@@ -307,18 +308,18 @@ class Locator:
             hint="Run with --dump-ui to see the real element names on this machine and update the task.",
         )
 
-    def wait_for(self, raw: Any, timeout: float = 5.0, *, require_visible: bool = True) -> Optional[Match]:
+    def wait_for(self, raw: Any, timeout: float = 5.0, *, require_visible: bool = True) -> Match | None:
         """Like ``resolve`` but returns None instead of raising."""
         try:
             return self.resolve(raw, timeout=timeout, require_visible=require_visible)
         except TargetNotFound:
             return None
 
-    def nearby_names(self, q: Query, limit: int = 8) -> List[str]:
-        seen: List[str] = []
+    def nearby_names(self, q: Query, limit: int = 8) -> list[str]:
+        seen: list[str] = []
         try:
             roots = self._roots(q)
-        except Exception:
+        except Exception:  # noqa: BLE001
             roots = []
         for root in roots[:1]:
             for control, _depth in self.uia.walk(root, max_nodes=400, max_depth=7, deadline=time.monotonic() + 2.0):
@@ -328,7 +329,7 @@ class Locator:
         close = [n for n in seen if any(term in n.casefold() for term in q.names)]
         return (close or seen)[:limit]
 
-    def point_for(self, raw: Any) -> Tuple[List[int], Optional[List[int]]]:
+    def point_for(self, raw: Any) -> tuple[list[int], list[int] | None]:
         """(point, box) for any kind of target, including the non-element ones."""
         runner = self.runner
         if isinstance(raw, (list, tuple)) and len(raw) == 2:
@@ -360,14 +361,14 @@ class Locator:
         root: Any,
         *,
         roles: Sequence[str] = ("button", "listitem"),
-        min_size: Tuple[int, int] = (55, 40),
-        clip: Optional[Sequence[int]] = None,
+        min_size: tuple[int, int] = (55, 40),
+        clip: Sequence[int] | None = None,
         max_nodes: int = 600,
         max_depth: int = 8,
-    ) -> List[Dict[str, Any]]:
+    ) -> list[dict[str, Any]]:
         """Clickable gallery-like tiles below ``root``: dicts with control, name, box, selected."""
         uia = self.uia
-        tiles: List[Dict[str, Any]] = []
+        tiles: list[dict[str, Any]] = []
         seen = set()
         for control, _depth in uia.walk(root, max_nodes=max_nodes, max_depth=max_depth, deadline=time.monotonic() + 4.0):
             control_type = uia.text(control, "ControlTypeName").casefold()
@@ -386,9 +387,9 @@ class Locator:
         return tiles
 
     @staticmethod
-    def tile_groups(tiles: Sequence[Dict[str, Any]]) -> List[List[Dict[str, Any]]]:
+    def tile_groups(tiles: Sequence[dict[str, Any]]) -> list[list[dict[str, Any]]]:
         """Group tiles of (almost) equal size; a gallery is the biggest such group."""
-        groups: Dict[Tuple[int, int], List[Dict[str, Any]]] = {}
+        groups: dict[tuple[int, int], list[dict[str, Any]]] = {}
         for tile in tiles:
             width, height = box_size(tile["box"])
             groups.setdefault((round(width / 6), round(height / 6)), []).append(tile)
@@ -397,7 +398,7 @@ class Locator:
         return usable
 
 
-def _normalized(value: Any, label: str) -> Tuple[float, float]:
+def _normalized(value: Any, label: str) -> tuple[float, float]:
     if not isinstance(value, (list, tuple)) or len(value) != 2:
         raise ValueError(f"{label} must contain normalized [x, y] values.")
     x, y = float(value[0]), float(value[1])

@@ -13,13 +13,13 @@ from arsidesk.llm.openrouter import OpenRouterProvider
 from arsidesk.llm.router import LLMRouter
 
 __all__ = [
+    "PROPOSED_ACTION_JSON_SCHEMA",
     "GeminiProvider",
     "GroqProvider",
     "LLMProvider",
     "LLMRouter",
     "OpenAIProvider",
     "OpenRouterProvider",
-    "PROPOSED_ACTION_JSON_SCHEMA",
     "build_planner_user_message",
     "parse_proposed_action",
 ]

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import os
 import time
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 from arsidesk.agent.schemas import ProposedAction
 from arsidesk.llm.base import (
@@ -23,10 +23,10 @@ class GeminiProvider(LLMProvider):
     def __init__(
         self,
         *,
-        model: Optional[str] = None,
-        client: Optional[Any] = None,
+        model: str | None = None,
+        client: Any | None = None,
         temperature: float = 0.2,
-        max_retries: Optional[int] = None,
+        max_retries: int | None = None,
         retry_delay: float = 1.0,
     ) -> None:
         self.model = model or os.getenv("ARSIDESK_GEMINI_MODEL", "gemini-4-hydrogen")
@@ -51,9 +51,9 @@ class GeminiProvider(LLMProvider):
         self,
         *,
         instruction: str,
-        observation: Dict[str, Any],
-        plan: List[str],
-        trace_events: List[Dict[str, Any]],
+        observation: dict[str, Any],
+        plan: list[str],
+        trace_events: list[dict[str, Any]],
         system_prompt: str = "",
     ) -> ProposedAction:
         user_content = build_planner_user_message(
@@ -62,7 +62,7 @@ class GeminiProvider(LLMProvider):
             plan=plan,
             trace_events=trace_events,
         )
-        config: Dict[str, Any] = {
+        config: dict[str, Any] = {
             "response_mime_type": "application/json",
             "response_json_schema": PROPOSED_ACTION_JSON_SCHEMA,
             "temperature": self.temperature,

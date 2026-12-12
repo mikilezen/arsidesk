@@ -9,8 +9,8 @@ _PACKAGES_DIR = Path(__file__).resolve().parents[3]
 if str(_PACKAGES_DIR) not in sys.path:
     sys.path.insert(0, str(_PACKAGES_DIR))
 
-from cua.acip import _snapshot  # noqa: E402
-from cua.apps import list_apps  # noqa: E402
+from cua.acip import _snapshot
+from cua.apps import list_apps
 
 
 class _FailOnScreenshotInput:

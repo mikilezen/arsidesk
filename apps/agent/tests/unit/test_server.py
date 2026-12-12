@@ -2,9 +2,8 @@
 
 from __future__ import annotations
 
-from fastapi.testclient import TestClient
-
 from arsidesk.server import create_app
+from fastapi.testclient import TestClient
 
 
 def test_health_is_public() -> None:

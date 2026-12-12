@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any, Dict, Optional
+from typing import Any
 
 from arsidesk.agent.schemas import ProposedAction, VerificationResult
 
@@ -20,8 +20,8 @@ _UI_MUTATING_OPERATIONS = frozenset({
 
 
 def _summarize_state_delta(
-    pre_obs: Optional[Dict[str, Any]],
-    post_obs: Optional[Dict[str, Any]],
+    pre_obs: dict[str, Any] | None,
+    post_obs: dict[str, Any] | None,
 ) -> str:
     """Summarize visible UI/document changes between pre and post observations."""
     if not isinstance(pre_obs, dict) or not isinstance(post_obs, dict):
@@ -44,10 +44,10 @@ def _summarize_state_delta(
 
 def verify_execution(
     action: ProposedAction,
-    execution_result: Dict[str, Any],
+    execution_result: dict[str, Any],
     *,
-    pre_observation_id: Optional[str] = None,
-    pre_observation: Optional[Dict[str, Any]] = None,
+    pre_observation_id: str | None = None,
+    pre_observation: dict[str, Any] | None = None,
 ) -> VerificationResult:
     """Verify whether the executed action succeeded based on tool output."""
     if not isinstance(execution_result, dict):

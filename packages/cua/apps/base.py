@@ -19,36 +19,37 @@ from __future__ import annotations
 
 import subprocess
 import time
-from typing import Any, Dict, Optional, Sequence, Tuple, Type
+from collections.abc import Sequence
+from typing import Any
 
 from .. import winapi
 from ..errors import WindowNotFound
 from ..geometry import box_valid
 from ..uia import WindowSpec
 
-_APPS: Dict[str, Type["AppAdapter"]] = {}
+_APPS: dict[str, type[AppAdapter]] = {}
 
 
-def register_app(cls: Type["AppAdapter"]) -> Type["AppAdapter"]:
+def register_app(cls: type[AppAdapter]) -> type[AppAdapter]:
     _APPS[cls.name.casefold()] = cls
     for alias in cls.aliases:
         _APPS[alias.casefold()] = cls
     return cls
 
 
-def registered_apps() -> Dict[str, Type["AppAdapter"]]:
+def registered_apps() -> dict[str, type[AppAdapter]]:
     return dict(_APPS)
 
 
 class AppAdapter:
     name = "app"
-    aliases: Tuple[str, ...] = ()
+    aliases: tuple[str, ...] = ()
     display_name = "App"
     window_spec = WindowSpec()
     search_term = ""                       # typed into Start search by open_app
-    result_names: Tuple[str, ...] = ()     # names of the Start result to click (default: search_term)
-    launch_command: Optional[Sequence[str]] = None   # non-human fallback
-    launch_uri: Optional[str] = None                 # non-human fallback
+    result_names: tuple[str, ...] = ()     # names of the Start result to click (default: search_term)
+    launch_command: Sequence[str] | None = None   # non-human fallback
+    launch_uri: str | None = None                 # non-human fallback
     auto_launch = False                    # launch at connect() when the window is missing
 
     def __init__(self, **overrides: Any):
@@ -59,7 +60,7 @@ class AppAdapter:
             setattr(self, key, value)
 
     # ----------------------------------------------------------- window access
-    def find_window(self, runner: Any) -> Optional[Any]:
+    def find_window(self, runner: Any) -> Any | None:
         """The app's top-level window (the one in front when there are several)."""
         windows = runner.uia.find_windows(self.window_spec)
         if not windows:
@@ -104,11 +105,11 @@ class AppAdapter:
             if runner.uia.window_state(window) == "minimized":
                 try:
                     winapi.show_window(int(window.NativeWindowHandle))
-                except Exception:
+                except Exception:  # noqa: BLE001, S110
                     pass
             try:
                 window.SetActive()
-            except Exception:
+            except Exception:  # noqa: BLE001, S110
                 pass
             runner.sleep(0.4)
             if self.is_foreground(runner):
@@ -145,11 +146,11 @@ class AppAdapter:
         return self.wait_for_window(runner, runner.config.wait_timeout)
 
     # ------------------------------------------------------------ observation
-    def observe_document(self, runner: Any) -> Dict[str, Any]:
+    def observe_document(self, runner: Any) -> dict[str, Any]:
         """App-specific state stored under ``observation.document`` in every step."""
         window = self.window
         return {"app": self.name, "window_box": runner.uia.box(window) if window is not None else None}
 
-    def resolve_special_target(self, runner: Any, query: Dict[str, Any]) -> Optional[Tuple[list, Any]]:
+    def resolve_special_target(self, runner: Any, query: dict[str, Any]) -> tuple[list, Any] | None:
         """Resolve app-specific point targets (PowerPoint: placeholder / slide_point). None = not mine."""
         return None

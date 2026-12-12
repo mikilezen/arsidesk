@@ -10,16 +10,24 @@ import re
 import subprocess
 import time
 import traceback
-from datetime import datetime, timezone
+from collections.abc import Callable, Sequence
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Callable, Dict, List, Optional, Sequence
+from typing import Any
 
 from . import winapi
 from .conditions import Conditions
 from .config import Policy, RunnerConfig
 from .errors import (
-    AutomationError, PlatformError, PolicyViolation, TargetNotFound, TaskValidationError,
-    VerificationFailed, WindowNotFound, StopRequested, is_fatal,
+    AutomationError,
+    PlatformError,
+    PolicyViolation,
+    StopRequested,
+    TargetNotFound,
+    TaskValidationError,
+    VerificationFailed,
+    WindowNotFound,
+    is_fatal,
 )
 from .geometry import box_center, box_valid, denormalize, reading_order
 from .input_driver import InputDriver
@@ -45,11 +53,11 @@ class Runner:
         dataset_root: Any = "dataset",
         typing_interval: float = 0.035,
         wait_timeout: float = 15.0,
-        config: Optional[RunnerConfig] = None,
-        policy: Optional[Policy] = None,
+        config: RunnerConfig | None = None,
+        policy: Policy | None = None,
         human_input_cls: Any = None,
-        uia: Optional[UIA] = None,
-        default_app: Optional[str] = None,
+        uia: UIA | None = None,
+        default_app: str | None = None,
     ):
         if os.name != "nt" and uia is None:
             raise OSError("Windows UI automation requires Windows.")
@@ -75,14 +83,14 @@ class Runner:
         self.locator = Locator(self)
         self.conditions = Conditions(self)
         self.recorder = Recorder(self)
-        self.adapters: Dict[str, Any] = {}
+        self.adapters: dict[str, Any] = {}
         self.adapter: Any = None
         self.task_id = ""
         self.goal = ""
-        self.task_values: Dict[str, Any] = {}
+        self.task_values: dict[str, Any] = {}
         self.step_number = 0
-        self.recovered_failures: List[Dict[str, Any]] = []
-        self._observe_override: Optional[str] = None
+        self.recovered_failures: list[dict[str, Any]] = []
+        self._observe_override: str | None = None
         if default_app:
             self.default_app = default_app
         self.use_app(self.default_app)
@@ -118,7 +126,7 @@ class Runner:
         self.adapter = self.app(name_or_spec)
         return self.adapter
 
-    def labels(self, key: str) -> List[str]:
+    def labels(self, key: str) -> list[str]:
         return self.config.labels(key)
 
     def sleep(self, seconds: float) -> None:
@@ -131,7 +139,7 @@ class Runner:
     def _check_stop(self) -> None:
         try:
             escape_down = bool(ctypes.windll.user32.GetAsyncKeyState(0x1B) & 0x8000)
-        except Exception:
+        except Exception:  # noqa: BLE001
             escape_down = False
         if escape_down:
             raise StopRequested(
@@ -163,7 +171,7 @@ class Runner:
             return self.adapter.window
         raise WindowNotFound("No active window is available.")
 
-    def window_box(self) -> List[int]:
+    def window_box(self) -> list[int]:
         box = self.uia.box(self.active_window())
         if not box_valid(box):
             raise WindowNotFound("The active window has no visible area.")
@@ -173,14 +181,14 @@ class Runner:
         window = self.uia.foreground_window()
         return self.uia.text(window, "Name") if window is not None else ""
 
-    def roots_for(self, scope: str = "auto") -> List[Any]:
+    def roots_for(self, scope: str = "auto") -> list[Any]:
         """Which parts of the UI tree a query searches. auto = foreground window, then the app window."""
         scope = (scope or "auto").casefold()
         if scope == "taskbar":
             return self.uia.taskbar_roots()
         if scope == "desktop":
             return self.uia.top_windows()
-        roots: List[Any] = []
+        roots: list[Any] = []
         if scope in ("auto", "foreground"):
             foreground = self.uia.foreground_window()
             if foreground is not None:
@@ -192,12 +200,12 @@ class Runner:
         return roots
 
     # ------------------------------------------------------------ observation
-    def observe_ui(self, light: Optional[bool] = None) -> Dict[str, Any]:
+    def observe_ui(self, light: bool | None = None) -> dict[str, Any]:
         mode = self._observe_override or self.config.observe
         light = (mode == "light") if light is None else light
         try:
             window = self.active_window()
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             from . import winapi
 
             return {
@@ -212,16 +220,16 @@ class Runner:
                 window, max_nodes=cfg.snapshot_max_nodes, max_depth=cfg.snapshot_max_depth,
                 budget_s=cfg.snapshot_budget_s, probe_limit=cfg.state_probe_limit, light=light,
             )
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             return {"error": "ui_observation_failed", "detail": str(exc)[:160]}
 
-    def observe_document(self) -> Dict[str, Any]:
+    def observe_document(self) -> dict[str, Any]:
         try:
             return self.adapter.observe_document(self)
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             return {"error": "document_observation_failed", "detail": str(exc)[:180]}
 
-    def observe(self) -> Dict[str, Any]:
+    def observe(self) -> dict[str, Any]:
         mode = self._observe_override or self.config.observe
         if mode == "none":
             return {"ui": None, "document": None}
@@ -254,11 +262,11 @@ class Runner:
     # ------------------------------------------------------------- step engine
     def _perform(
         self,
-        action: Dict[str, Any],
+        action: dict[str, Any],
         operation: Callable[[], None],
         *,
-        wait: Optional[float] = None,
-        interaction: Optional[Dict[str, Any]] = None,
+        wait: float | None = None,
+        interaction: dict[str, Any] | None = None,
     ) -> None:
         """Run one UI operation and record before/after screenshots, observations, input events."""
         self._check_stop()
@@ -281,17 +289,17 @@ class Runner:
             rec.set_baseline(raw_before)
         before = self.observe()
         self.input.reset_logs()
-        started = datetime.now(timezone.utc)
+        started = datetime.now(UTC)
         started_perf = time.perf_counter()
         ok, error, failure = True, None, None
         try:
             operation()
             self.sleep(cfg.post_action_wait if wait is None else wait)
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             ok, failure = False, exc
             error = f"{type(exc).__name__}: {str(exc)[:240]}"
         ended_perf = time.perf_counter()
-        ended = datetime.now(timezone.utc)
+        ended = datetime.now(UTC)
         after = self.observe()
         mouse_after = self.input.position()
         shape_after = winapi.cursor_shape()
@@ -376,23 +384,23 @@ class Runner:
         anchor: Any = "center",
         button: str = "left",
         count: int = 1,
-        label: Optional[str] = None,
-        candidates: Optional[List[Dict[str, Any]]] = None,
-        selected: Optional[Dict[str, Any]] = None,
-        tool: Optional[str] = None,
+        label: str | None = None,
+        candidates: list[dict[str, Any]] | None = None,
+        selected: dict[str, Any] | None = None,
+        tool: str | None = None,
         value: Any = None,
         is_editable: bool = False,
         expect: Any = None,
-        expect_timeout: Optional[float] = None,
+        expect_timeout: float | None = None,
         scroll_to_find: bool = False,
         scroll_target: Any = None,
         fallback_point: Any = None,
-        timeout: Optional[float] = None,
-        wait: Optional[float] = None,
+        timeout: float | None = None,
+        wait: float | None = None,
     ) -> None:
         if scroll_to_find and not is_point_query(target):
             self.scroll_until_visible(target, scroll_target=scroll_target)
-        details: Dict[str, Any] = {}
+        details: dict[str, Any] = {}
         if candidates is not None:
             details["candidates"] = candidates
         if selected is not None:
@@ -405,7 +413,7 @@ class Runner:
             details["is_editable"] = True
 
         def operation() -> None:
-            point: List[int]
+            point: list[int]
             box: Any
             match = None
             try:
@@ -449,8 +457,8 @@ class Runner:
             interaction=details,
         )
 
-    def hover(self, target: Any, *, label: Optional[str] = None) -> None:
-        details: Dict[str, Any] = {}
+    def hover(self, target: Any, *, label: str | None = None) -> None:
+        details: dict[str, Any] = {}
 
         def operation() -> None:
             point, box = self.locator.point_for(target)
@@ -464,11 +472,11 @@ class Runner:
         start: Any,
         end: Any,
         *,
-        label: Optional[str] = None,
-        margin: Optional[Dict[str, Any]] = None,
-        geometry: Optional[Dict[str, Any]] = None,
+        label: str | None = None,
+        margin: dict[str, Any] | None = None,
+        geometry: dict[str, Any] | None = None,
     ) -> None:
-        details: Dict[str, Any] = {}
+        details: dict[str, Any] = {}
         if margin is not None:
             details["margin"] = margin
         if geometry is not None:
@@ -480,7 +488,7 @@ class Runner:
             details.update(action_xy=end_point, target_box={"start": start_box, "end": end_box})
             self.input.drag(start_point, end_point, duration=0.45)
 
-        action: Dict[str, Any] = {"type": "drag", "start": start, "end": end, "label": label}
+        action: dict[str, Any] = {"type": "drag", "start": start, "end": end, "label": label}
         if margin:
             action["margin"] = margin
         if geometry:
@@ -492,11 +500,11 @@ class Runner:
         amount: int = -3,
         *,
         target: Any = None,
-        x: Optional[int] = None,
-        y: Optional[int] = None,
-        label: Optional[str] = None,
+        x: int | None = None,
+        y: int | None = None,
+        label: str | None = None,
     ) -> None:
-        details: Dict[str, Any] = {}
+        details: dict[str, Any] = {}
         if target is None and x is None:
             target = {"window_point": [0.6, 0.55]}
 
@@ -513,8 +521,8 @@ class Runner:
         )
 
     def type_text(self, value: str, tool: str = "tool_text_generation", *, is_editable: bool = True,
-                  replace_existing: bool = True, label: Optional[str] = None,
-                  wait: Optional[float] = None) -> None:
+                  replace_existing: bool = True, label: str | None = None,
+                  wait: float | None = None) -> None:
         text = str(value)
 
         def operation() -> None:
@@ -533,7 +541,7 @@ class Runner:
                          "replace_existing": replace_existing},
         )
 
-    def press_key(self, key: str, *, label: Optional[str] = None, wait: Optional[float] = None) -> None:
+    def press_key(self, key: str, *, label: str | None = None, wait: float | None = None) -> None:
         self.input.check_key(key)
         self._perform(
             {"type": "key", "key": key, "label": label},
@@ -548,7 +556,7 @@ class Runner:
             wait=0,
         )
 
-    def wait_for(self, cond: Any, timeout: Optional[float] = None, *, label: str = "Wait for the screen",
+    def wait_for(self, cond: Any, timeout: float | None = None, *, label: str = "Wait for the screen",
                  soft: bool = False) -> None:
         """Recorded wait: polls until ``cond`` holds (no input is sent)."""
         self._perform(
@@ -557,7 +565,7 @@ class Runner:
             wait=0,
         )
 
-    def poll(self, cond: Any, timeout: Optional[float] = None, *, soft: bool = True, label: str = "") -> bool:
+    def poll(self, cond: Any, timeout: float | None = None, *, soft: bool = True, label: str = "") -> bool:
         """Unrecorded check used inside macros."""
         return self.conditions.wait(cond, timeout, label=label, soft=soft)
 
@@ -566,7 +574,7 @@ class Runner:
             return True
         return self.locator.find_once(query) is not None
 
-    def wait_for_target(self, query: Any, timeout: Optional[float] = None) -> Optional[Any]:
+    def wait_for_target(self, query: Any, timeout: float | None = None) -> Any | None:
         return self.locator.wait_for(query, self.config.resolve_timeout if timeout is None else timeout)
 
     def scroll_until_visible(self, target: Any, *, scroll_target: Any = None) -> bool:
@@ -584,12 +592,12 @@ class Runner:
 
     # ----------------------------------------------------------------- galleries
     @staticmethod
-    def _tile_matches(tile: Dict[str, Any], names: Sequence[str], patterns: Sequence[Any]) -> bool:
+    def _tile_matches(tile: dict[str, Any], names: Sequence[str], patterns: Sequence[Any]) -> bool:
         lowered = str(tile["name"]).casefold()
         return any(name in lowered for name in names) or any(p.search(str(tile["name"])) for p in patterns)
 
     def _collect_tiles(self, container: Any, names: Sequence[str], patterns: Sequence[Any],
-                       roles: Sequence[str], min_size: Sequence[int]) -> List[Dict[str, Any]]:
+                       roles: Sequence[str], min_size: Sequence[int]) -> list[dict[str, Any]]:
         size = (int(min_size[0]), int(min_size[1]))
         if container is not None:
             match = self.locator.find_once(container, require_visible=False)
@@ -606,8 +614,8 @@ class Runner:
                     return group
         return groups[0]
 
-    def _choose_tile(self, tiles: List[Dict[str, Any]], names: Sequence[str], patterns: Sequence[Any],
-                     index: Optional[int], avoid_selected: bool, fallback: str) -> int:
+    def _choose_tile(self, tiles: list[dict[str, Any]], names: Sequence[str], patterns: Sequence[Any],
+                     index: int | None, avoid_selected: bool, fallback: str) -> int:
         if names or patterns:
             matched = [i for i, tile in enumerate(tiles) if self._tile_matches(tile, names, patterns)]
             matched.sort(key=lambda i: (str(tiles[i]["name"]).strip().casefold() not in names, len(str(tiles[i]["name"]))))
@@ -632,29 +640,29 @@ class Runner:
         self,
         *,
         container: Any = None,
-        names: Optional[Sequence[str]] = None,
-        regex: Optional[Sequence[str]] = None,
-        index: Optional[int] = None,
+        names: Sequence[str] | None = None,
+        regex: Sequence[str] | None = None,
+        index: int | None = None,
         avoid_selected: bool = False,
         fallback: str = "first_unselected",
         roles: Sequence[str] = ("button", "listitem"),
         min_size: Sequence[int] = (90, 64),
         tool: str = "tool_template_selection",
-        label: Optional[str] = None,
+        label: str | None = None,
         expect_selected: bool = True,
-        timeout: Optional[float] = None,
+        timeout: float | None = None,
         wait: float = 0.7,
         theme_value: str = "",
     ) -> None:
         """Click one tile of a gallery (themes, templates, layouts...). Records every candidate tile."""
         wanted = [str(n).strip().casefold() for n in (names or []) if str(n).strip()]
         patterns = [re.compile(str(r), re.IGNORECASE) for r in (regex or [])]
-        details: Dict[str, Any] = {}
+        details: dict[str, Any] = {}
 
         def operation() -> None:
             limit = self.config.resolve_timeout if timeout is None else timeout
             end = time.monotonic() + max(0.0, limit)
-            tiles: List[Dict[str, Any]] = []
+            tiles: list[dict[str, Any]] = []
             while True:
                 tiles = self._collect_tiles(container, wanted, patterns, roles, min_size)
                 if tiles or time.monotonic() >= end:
@@ -698,7 +706,7 @@ class Runner:
             interaction=details,
         )
 
-    def _tile_state(self, container: Any, name: str, roles: Sequence[str], min_size: Sequence[int]) -> Optional[bool]:
+    def _tile_state(self, container: Any, name: str, roles: Sequence[str], min_size: Sequence[int]) -> bool | None:
         tiles = self._collect_tiles(container, [name.casefold()], [], roles, min_size)
         for tile in tiles:
             if str(tile["name"]).strip().casefold() == name.strip().casefold():
@@ -725,8 +733,8 @@ class Runner:
         raise VerificationFailed(f"The tile {name!r} did not become selected.")
 
     # ------------------------------------------------------------------ launching
-    def launch_process(self, *, command: Optional[Sequence[str]] = None, uri: Optional[str] = None,
-                       label: Optional[str] = None) -> None:
+    def launch_process(self, *, command: Sequence[str] | None = None, uri: str | None = None,
+                       label: str | None = None) -> None:
         """NON-human fallback: start a program or URI directly. Blocked unless the policy allows it,
         and flagged ``human_like: false`` in the trajectory so it can be filtered out of a dataset."""
         if not self.policy.allow_nonhuman_fallbacks:
@@ -753,8 +761,8 @@ class Runner:
             interaction={"fallback": True, "human_like": False, "strategy": "direct_launch"},
         )
 
-    def open_app(self, adapter: Any, *, strategies: Optional[Sequence[str]] = None,
-                 timeout: Optional[float] = None) -> None:
+    def open_app(self, adapter: Any, *, strategies: Sequence[str] | None = None,
+                 timeout: float | None = None) -> None:
         """Bring ``adapter``'s window up: reuse it if open, else Start-menu search, else (if allowed) direct launch."""
         limit = self.config.wait_timeout if timeout is None else timeout
         deadline = time.monotonic() + max(0.0, float(limit))
@@ -764,7 +772,7 @@ class Runner:
             if not adapter.is_foreground(self):
                 adapter.focus(self, record=True)
             return
-        problems: List[str] = []
+        problems: list[str] = []
         for strategy in strategies or ["start_menu", "direct"]:
             remaining = max(0.0, deadline - time.monotonic())
             if remaining <= 0:
@@ -790,7 +798,7 @@ class Runner:
             hint="Check the Start button / search names with --dump-ui, or allow --allow-fallback-launch.",
         )
 
-    def _open_via_start_menu(self, adapter: Any, *, deadline: Optional[float] = None) -> None:
+    def _open_via_start_menu(self, adapter: Any, *, deadline: float | None = None) -> None:
         """Open an app via Windows Start search using minimal keyboard input (no brittle UIA search loops)."""
         term = adapter.search_term or adapter.display_name or adapter.name
         remaining = lambda: max(0.0, deadline - time.monotonic()) if deadline is not None else self.config.wait_timeout
@@ -806,7 +814,7 @@ class Runner:
         """Attach to the current app's window (adapters decide whether to launch it)."""
         self.adapter.connect(self)
 
-    def execute_action(self, action: Dict[str, Any]) -> None:
+    def execute_action(self, action: dict[str, Any]) -> None:
         """Execute one action dict from a task file (templates, guards and recovery included)."""
         action = self._render(action)
         if not isinstance(action, dict):
@@ -827,7 +835,7 @@ class Runner:
         finally:
             self._observe_override = previous
 
-    def _recover(self, action: Dict[str, Any], exc: Exception) -> bool:
+    def _recover(self, action: dict[str, Any], exc: Exception) -> bool:
         on_fail = action.get("on_fail")
         if isinstance(on_fail, list):
             self.log.warning("%s failed (%s); running its on_fail actions", action.get("type"), exc)
@@ -851,12 +859,12 @@ class Runner:
             return True
         return False
 
-    def run_actions(self, actions: Sequence[Dict[str, Any]]) -> None:
+    def run_actions(self, actions: Sequence[dict[str, Any]]) -> None:
         for action in actions:
             self._check_stop()
             self.execute_action(action)
 
-    def start_task(self, task: Dict[str, Any], *, values: Optional[Dict[str, Any]] = None) -> Path:
+    def start_task(self, task: dict[str, Any], *, values: dict[str, Any] | None = None) -> Path:
         """Initialize a recorded task without executing its actions.
 
         This lets a persistent JSON host execute an action chunk, inspect the UI, and
@@ -916,7 +924,7 @@ class Runner:
             self.recorder.close()
         return run_dir
 
-    def run(self, task: Dict[str, Any], *, values: Optional[Dict[str, Any]] = None) -> Path:
+    def run(self, task: dict[str, Any], *, values: dict[str, Any] | None = None) -> Path:
         """Run one complete task and return the folder that holds its dataset."""
         task = copy.deepcopy(task)
         if values:
@@ -937,12 +945,12 @@ class Runner:
             self.finish_task("failed", error=f"{type(exc).__name__}: {exc}", traceback=traceback.format_exc()[-4000:])
             raise
 
-    def run_variants(self, task: Dict[str, Any], variants: Optional[Sequence[Dict[str, Any]]] = None,
-                     *, repeat: int = 1) -> List[Path]:
+    def run_variants(self, task: dict[str, Any], variants: Sequence[dict[str, Any]] | None = None,
+                     *, repeat: int = 1) -> list[Path]:
         """Run a task once per value set in ``variants`` (default: task['variants']), ``repeat`` times each.
         This is how one task file turns into many dataset runs."""
         sets = list(variants if variants is not None else task.get("variants") or [{}])
-        runs: List[Path] = []
+        runs: list[Path] = []
         total = len(sets) * max(1, repeat)
         counter = 0
         for override in sets:
@@ -956,7 +964,7 @@ class Runner:
                         raise
         return runs
 
-    def dump_ui(self, app: Optional[str] = None, *, delay: float = 0.0, max_depth: int = 8, max_nodes: int = 800) -> List[str]:
+    def dump_ui(self, app: str | None = None, *, delay: float = 0.0, max_depth: int = 8, max_nodes: int = 800) -> list[str]:
         """Text tree of an app's window (or the foreground window): shows the real names on this PC."""
         window = None
         if app:

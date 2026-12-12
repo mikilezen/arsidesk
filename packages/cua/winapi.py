@@ -6,7 +6,7 @@ import ctypes
 import os
 import platform
 import sys
-from typing import Any, Dict, Optional
+from typing import Any
 
 from .errors import PlatformError
 
@@ -33,7 +33,7 @@ _SYSTEM_CURSORS = {
     32650: "appstarting",
     32651: "help",
 }
-_cursor_handles: Dict[int, str] = {}
+_cursor_handles: dict[int, str] = {}
 
 
 def enable_dpi_awareness() -> str:
@@ -43,17 +43,17 @@ def enable_dpi_awareness() -> str:
     try:
         if ctypes.windll.user32.SetProcessDpiAwarenessContext(ctypes.c_void_p(-4)):
             return "per_monitor_v2"
-    except Exception:
+    except Exception:  # noqa: BLE001, S110
         pass
     try:
         if ctypes.windll.shcore.SetProcessDpiAwareness(2) == 0:
             return "per_monitor"
-    except Exception:
+    except Exception:  # noqa: BLE001, S110
         pass
     try:
         ctypes.windll.user32.SetProcessDPIAware()
         return "system"
-    except Exception:
+    except Exception:  # noqa: BLE001
         return "unavailable"
 
 
@@ -62,17 +62,17 @@ def dpi_scale() -> float:
         return 1.0
     try:
         return round(ctypes.windll.user32.GetDpiForSystem() / 96.0, 3)
-    except Exception:
+    except Exception:  # noqa: BLE001
         return 1.0
 
 
-def screen_size() -> Optional[tuple]:
+def screen_size() -> tuple | None:
     if not IS_WINDOWS:
         return None
     try:
         user32 = ctypes.windll.user32
         return int(user32.GetSystemMetrics(0)), int(user32.GetSystemMetrics(1))
-    except Exception:
+    except Exception:  # noqa: BLE001
         return None
 
 
@@ -109,7 +109,7 @@ def cursor_shape() -> str:
                 if handle:
                     _cursor_handles[int(handle)] = name
         return _cursor_handles.get(int(info.hCursor or 0), "custom")
-    except Exception:
+    except Exception:  # noqa: BLE001
         return "unknown"
 
 
@@ -135,12 +135,12 @@ def process_image_name(pid: int) -> str:
                 return os.path.basename(buffer.value)
         finally:
             kernel32.CloseHandle(handle)
-    except Exception:
+    except Exception:  # noqa: BLE001, S110
         pass
     return ""
 
 
-_structs: Optional[tuple] = None
+_structs: tuple | None = None
 
 
 def _input_structs() -> tuple:
@@ -211,7 +211,7 @@ def window_state(hwnd: int) -> str:
         if user32.IsZoomed(ctypes.c_void_p(hwnd)):
             return "maximized"
         return "normal"
-    except Exception:
+    except Exception:  # noqa: BLE001
         return "unknown"
 
 
@@ -283,6 +283,6 @@ def environment_info() -> dict[str, Any]:
     if IS_WINDOWS:
         try:
             info["windows_build"] = sys.getwindowsversion().build  # type: ignore[attr-defined]
-        except Exception:
+        except Exception:  # noqa: BLE001, S110
             pass
     return info

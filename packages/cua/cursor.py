@@ -7,16 +7,17 @@ PIL is imported lazily so the rest of the package works without it.
 
 from __future__ import annotations
 
-from typing import Any, List, Optional, Sequence, Tuple
+from collections.abc import Sequence
+from typing import Any
 
 
-def _arrow(x: int, y: int) -> Tuple[List[Tuple[int, int]], List[Tuple[int, int]]]:
+def _arrow(x: int, y: int) -> tuple[list[tuple[int, int]], list[tuple[int, int]]]:
     outline = [(x, y), (x, y + 19), (x + 5, y + 14), (x + 9, y + 23), (x + 13, y + 21), (x + 9, y + 12), (x + 16, y + 12)]
     fill = [(x + 2, y + 4), (x + 2, y + 14), (x + 6, y + 11), (x + 10, y + 19), (x + 11, y + 18), (x + 7, y + 10), (x + 13, y + 10)]
     return outline, fill
 
 
-def _hand(x: int, y: int) -> Tuple[List[Tuple[int, int]], List[Tuple[int, int]]]:
+def _hand(x: int, y: int) -> tuple[list[tuple[int, int]], list[tuple[int, int]]]:
     outline = [
         (x + 2, y), (x + 6, y), (x + 6, y + 9), (x + 8, y + 7), (x + 11, y + 8), (x + 13, y + 10),
         (x + 16, y + 11), (x + 16, y + 18), (x + 13, y + 23), (x + 4, y + 23), (x, y + 15), (x + 2, y + 14),
@@ -28,7 +29,7 @@ def _hand(x: int, y: int) -> Tuple[List[Tuple[int, int]], List[Tuple[int, int]]]
     return outline, fill
 
 
-def draw_cursor(image: Any, xy: Optional[Sequence[int]], shape: str = "arrow") -> Any:
+def draw_cursor(image: Any, xy: Sequence[int] | None, shape: str = "arrow") -> Any:
     """Paint the pointer onto ``image`` (mutates and returns it). ``hidden`` draws nothing."""
     if xy is None or shape == "hidden":
         return image
@@ -78,11 +79,11 @@ def draw_cursor(image: Any, xy: Optional[Sequence[int]], shape: str = "arrow") -
 def draw_annotations(
     image: Any,
     *,
-    pointer: Optional[Sequence[int]] = None,
-    target_box: Optional[Sequence[int]] = None,
-    path: Optional[Sequence[Any]] = None,
-    click_xy: Optional[Sequence[int]] = None,
-    label: Optional[str] = None,
+    pointer: Sequence[int] | None = None,
+    target_box: Sequence[int] | None = None,
+    path: Sequence[Any] | None = None,
+    click_xy: Sequence[int] | None = None,
+    label: str | None = None,
 ) -> Any:
     """Debug overlay: red target box, blue pointer trail, orange click ripple, label text."""
     from PIL import ImageDraw
@@ -118,7 +119,7 @@ def to_gray_small(image: Any, factor: int = 4) -> Any:
     return gray.resize((max(1, gray.width // factor), max(1, gray.height // factor)))
 
 
-def mean_luminance(gray_small: Any, box: Optional[Sequence[int]], factor: int = 4) -> float:
+def mean_luminance(gray_small: Any, box: Sequence[int] | None, factor: int = 4) -> float:
     """Average brightness (0-255) of ``box`` (screen pixels) inside a ``to_gray_small`` image."""
     from PIL import ImageStat
 

@@ -12,7 +12,6 @@ import time
 from ctypes import wintypes
 from typing import Any
 
-
 _INPUT_KEYBOARD = 1
 _KEYEVENTF_KEYUP = 0x0002
 _KEYEVENTF_UNICODE = 0x0004

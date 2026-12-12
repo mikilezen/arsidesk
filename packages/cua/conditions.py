@@ -20,7 +20,7 @@ from __future__ import annotations
 
 import re
 import time
-from typing import Any, Dict, List, Tuple
+from typing import Any
 
 from .cursor import mean_luminance, to_gray_small
 from .errors import TaskValidationError, VerificationFailed
@@ -30,7 +30,7 @@ from .locator import Query
 def _label(query: Any) -> str:
     try:
         return Query.parse(query).describe()
-    except Exception:
+    except Exception:  # noqa: BLE001
         return str(query)
 
 
@@ -39,10 +39,10 @@ class Conditions:
         self.runner = runner
 
     @staticmethod
-    def known_keys() -> List[str]:
+    def known_keys() -> list[str]:
         return sorted(name[3:] for name in dir(Conditions) if name.startswith("_c_"))
 
-    def evaluate(self, cond: Any) -> Tuple[bool, str]:
+    def evaluate(self, cond: Any) -> tuple[bool, str]:
         if isinstance(cond, (str, list, tuple)):
             cond = {"exists": cond}
         if not isinstance(cond, dict):
@@ -61,7 +61,7 @@ class Conditions:
             return self.evaluate(cond)[0]
         except TaskValidationError:
             raise
-        except Exception:
+        except Exception:  # noqa: BLE001
             return False
 
     def wait(self, cond: Any, timeout: Any = None, *, label: str = "", soft: bool = False) -> bool:
@@ -74,7 +74,7 @@ class Conditions:
                 ok, detail = self.evaluate(cond)
             except TaskValidationError:
                 raise
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001
                 ok, detail = False, f"{type(exc).__name__}: {exc}"
             if ok:
                 return True
@@ -91,27 +91,27 @@ class Conditions:
         )
 
     # ------------------------------------------------------------ condition keys
-    def _c_exists(self, query: Any) -> Tuple[bool, str]:
+    def _c_exists(self, query: Any) -> tuple[bool, str]:
         found = self.runner.locator.find_once(query) is not None
         return found, f"expected to see {_label(query)}"
 
-    def _c_not_exists(self, query: Any) -> Tuple[bool, str]:
+    def _c_not_exists(self, query: Any) -> tuple[bool, str]:
         gone = self.runner.locator.find_once(query) is None
         return gone, f"{_label(query)} is still visible"
 
-    def _c_selected(self, query: Any) -> Tuple[bool, str]:
+    def _c_selected(self, query: Any) -> tuple[bool, str]:
         match = self.runner.locator.find_once(query, require_visible=False)
         if match is None:
             return False, f"{_label(query)} not found"
         return self.runner.uia.selected(match.control) is True, f"{match.name!r} is not selected"
 
-    def _c_not_selected(self, query: Any) -> Tuple[bool, str]:
+    def _c_not_selected(self, query: Any) -> tuple[bool, str]:
         match = self.runner.locator.find_once(query, require_visible=False)
         if match is None:
             return False, f"{_label(query)} not found"
         return self.runner.uia.selected(match.control) is not True, f"{match.name!r} is selected"
 
-    def _c_toggle(self, spec: Dict[str, Any]) -> Tuple[bool, str]:
+    def _c_toggle(self, spec: dict[str, Any]) -> tuple[bool, str]:
         match = self.runner.locator.find_once(spec["target"], require_visible=False)
         if match is None:
             return False, f"{_label(spec['target'])} not found"
@@ -119,7 +119,7 @@ class Conditions:
         wanted = str(spec.get("state", "on")).casefold()
         return state == wanted, f"{match.name!r} is {state}, wanted {wanted}"
 
-    def _c_window_title(self, value: Any) -> Tuple[bool, str]:
+    def _c_window_title(self, value: Any) -> tuple[bool, str]:
         runner = self.runner
         window = runner.uia.foreground_window() or runner.adapter.window
         title = runner.uia.text(window, "Name") if window is not None else ""
@@ -129,15 +129,15 @@ class Conditions:
             ok = str(value).casefold() in title.casefold()
         return ok, f"window title is {title!r}"
 
-    def _c_app_window(self, name: str) -> Tuple[bool, str]:
+    def _c_app_window(self, name: str) -> tuple[bool, str]:
         adapter = self.runner.app(name)
         return adapter.find_window(self.runner) is not None, f"no open window for app {name!r}"
 
-    def _c_foreground_app(self, name: str) -> Tuple[bool, str]:
+    def _c_foreground_app(self, name: str) -> tuple[bool, str]:
         adapter = self.runner.app(name)
         return adapter.is_foreground(self.runner), f"app {name!r} is not in front"
 
-    def _c_visual_change(self, spec: Any) -> Tuple[bool, str]:
+    def _c_visual_change(self, spec: Any) -> tuple[bool, str]:
         runner = self.runner
         spec = spec if isinstance(spec, dict) else {}
         baseline = runner.recorder.baseline
@@ -148,7 +148,7 @@ class Conditions:
         if region == "window":
             try:
                 box = runner.window_box()
-            except Exception:
+            except Exception:  # noqa: BLE001
                 box = None
         elif isinstance(region, (list, tuple)) and len(region) == 4:
             box = [int(v) for v in region]
@@ -168,17 +168,17 @@ class Conditions:
             ok = abs(delta) >= needed
         return ok, f"brightness changed by {delta:+.1f} (needed {direction} {needed})"
 
-    def _c_any_of(self, items: List[Any]) -> Tuple[bool, str]:
+    def _c_any_of(self, items: list[Any]) -> tuple[bool, str]:
         results = [self.evaluate(item) for item in items]
         return any(ok for ok, _ in results), "none matched: " + "; ".join(detail for _, detail in results)
 
-    def _c_all_of(self, items: List[Any]) -> Tuple[bool, str]:
+    def _c_all_of(self, items: list[Any]) -> tuple[bool, str]:
         for item in items:
             ok, detail = self.evaluate(item)
             if not ok:
                 return False, detail
         return True, "ok"
 
-    def _c_not(self, item: Any) -> Tuple[bool, str]:
+    def _c_not(self, item: Any) -> tuple[bool, str]:
         ok, _detail = self.evaluate(item)
         return (not ok), "the negated condition was true"

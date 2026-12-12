@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import os
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 from arsidesk.agent.schemas import ProposedAction
 from arsidesk.llm.base import (
@@ -21,13 +21,13 @@ class GroqProvider(LLMProvider):
     def __init__(
         self,
         *,
-        model: Optional[str] = None,
-        client: Optional[Any] = None,
+        model: str | None = None,
+        client: Any | None = None,
         temperature: float = 0.6,
-        max_completion_tokens: Optional[int] = None,
+        max_completion_tokens: int | None = None,
         top_p: float = 0.95,
         reasoning_effort: str = "default",
-        timeout: Optional[float] = None,
+        timeout: float | None = None,
     ) -> None:
         self.model = model or os.getenv("ARSIDESK_GROQ_MODEL", "qwen/qwen3.8-27b")
         self._client = client
@@ -53,9 +53,9 @@ class GroqProvider(LLMProvider):
         self,
         *,
         instruction: str,
-        observation: Dict[str, Any],
-        plan: List[str],
-        trace_events: List[Dict[str, Any]],
+        observation: dict[str, Any],
+        plan: list[str],
+        trace_events: list[dict[str, Any]],
         system_prompt: str = "",
     ) -> ProposedAction:
         user_content = build_planner_user_message(
@@ -64,7 +64,7 @@ class GroqProvider(LLMProvider):
             plan=plan,
             trace_events=trace_events,
         )
-        messages: List[Dict[str, str]] = []
+        messages: list[dict[str, str]] = []
         if system_prompt:
             messages.append({"role": "system", "content": system_prompt})
         messages.append({"role": "user", "content": user_content})
@@ -79,7 +79,7 @@ class GroqProvider(LLMProvider):
             stream=True,
             stop=None,
         )
-        parts: List[str] = []
+        parts: list[str] = []
         for chunk in completion:
             delta = chunk.choices[0].delta.content if chunk.choices else None
             if delta:

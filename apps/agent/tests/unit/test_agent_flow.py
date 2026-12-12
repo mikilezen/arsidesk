@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any, Dict, List
+from typing import Any
 
 from arsidesk.agent.loop import ArsiDeskGraph
 from arsidesk.agent.planner import TaskPlanner, load_skill_prompt
@@ -24,9 +24,9 @@ class _FakeLLM(LLMProvider):
         self,
         *,
         instruction: str,
-        observation: Dict[str, Any],
-        plan: List[str],
-        trace_events: List[Dict[str, Any]],
+        observation: dict[str, Any],
+        plan: list[str],
+        trace_events: list[dict[str, Any]],
         system_prompt: str = "",
     ) -> ProposedAction:
         self.calls += 1
@@ -44,9 +44,9 @@ class _FakeLLM(LLMProvider):
 
 class _FakeBridge:
     def __init__(self) -> None:
-        self.calls: List[tuple[str, Dict[str, Any]]] = []
+        self.calls: list[tuple[str, dict[str, Any]]] = []
 
-    def call(self, name: str, arguments: Dict[str, Any] | None = None) -> Dict[str, Any]:
+    def call(self, name: str, arguments: dict[str, Any] | None = None) -> dict[str, Any]:
         args = dict(arguments or {})
         self.calls.append((name, args))
         if name == "computer.observe":

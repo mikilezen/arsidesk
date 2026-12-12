@@ -5,14 +5,14 @@ from __future__ import annotations
 import json
 import re
 from abc import ABC, abstractmethod
-from typing import Any, Dict, List
+from typing import Any
 
 from arsidesk.agent.schemas import ProposedAction
 
 _FENCE_RE = re.compile(r"```(?:json)?\s*(\{.*?\})\s*```", re.DOTALL)
 _THINK_RE = re.compile(r"<think>.*?</think>", re.DOTALL | re.IGNORECASE)
 
-PROPOSED_ACTION_JSON_SCHEMA: Dict[str, Any] = {
+PROPOSED_ACTION_JSON_SCHEMA: dict[str, Any] = {
     "type": "object",
     "properties": {
         "app": {"type": "string"},
@@ -61,7 +61,7 @@ PROPOSED_ACTION_JSON_SCHEMA: Dict[str, Any] = {
 }
 
 
-def _compact_observation(observation: Dict[str, Any]) -> Dict[str, Any]:
+def _compact_observation(observation: dict[str, Any]) -> dict[str, Any]:
     """Keep essential desktop/UI context while bounding element counts for LLM TPM limits."""
     if not isinstance(observation, dict):
         return {}
@@ -78,9 +78,9 @@ def _compact_observation(observation: Dict[str, Any]) -> Dict[str, Any]:
     return obs
 
 
-def _compact_trace(trace_events: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+def _compact_trace(trace_events: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Summarize the last 3 trace events to avoid sending redundant payload tokens."""
-    out: List[Dict[str, Any]] = []
+    out: list[dict[str, Any]] = []
     for ev in trace_events[-3:]:
         act = ev.get("action") or {}
         ver = ev.get("verification") or {}
@@ -100,9 +100,9 @@ def _compact_trace(trace_events: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
 def build_planner_user_message(
     *,
     instruction: str,
-    observation: Dict[str, Any],
-    plan: List[str],
-    trace_events: List[Dict[str, Any]],
+    observation: dict[str, Any],
+    plan: list[str],
+    trace_events: list[dict[str, Any]],
 ) -> str:
     """Build a deterministic, screenshot-free structured input message for the LLM."""
     payload = {
@@ -143,9 +143,9 @@ class LLMProvider(ABC):
         self,
         *,
         instruction: str,
-        observation: Dict[str, Any],
-        plan: List[str],
-        trace_events: List[Dict[str, Any]],
+        observation: dict[str, Any],
+        plan: list[str],
+        trace_events: list[dict[str, Any]],
         system_prompt: str = "",
     ) -> ProposedAction:
         """Return a structured ProposedAction for the current desktop state."""

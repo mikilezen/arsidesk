@@ -15,10 +15,11 @@ from __future__ import annotations
 
 import json
 import logging
+from collections.abc import Sequence
 from dataclasses import asdict
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Dict, Optional, Sequence
+from typing import Any
 
 from . import cursor as cursor_tools
 from . import winapi
@@ -38,18 +39,18 @@ def _json_default(obj: Any) -> Any:
 class Recorder:
     def __init__(self, runner: Any):
         self.runner = runner
-        self.run_dir: Optional[Path] = None
-        self.trajectory_path: Optional[Path] = None
+        self.run_dir: Path | None = None
+        self.trajectory_path: Path | None = None
         self.run_id = ""
         self.active = False
         self.baseline: Any = None  # downscaled grayscale of the last "before" screenshot
-        self._handler: Optional[logging.Handler] = None
-        self.counters: Dict[str, int] = {"steps": 0, "failed_steps": 0, "fallback_steps": 0, "non_human_steps": 0}
+        self._handler: logging.Handler | None = None
+        self.counters: dict[str, int] = {"steps": 0, "failed_steps": 0, "fallback_steps": 0, "non_human_steps": 0}
 
     # ------------------------------------------------------------ lifecycle
     def begin(self) -> Path:
         runner, cfg = self.runner, self.runner.config
-        started = datetime.now(timezone.utc)
+        started = datetime.now(UTC)
         self.run_id = started.strftime("%Y%m%dT%H%M%S_%fZ")
         self.run_dir = cfg.dataset_root / runner.task_id / self.run_id
         self.run_dir.mkdir(parents=True, exist_ok=False)
@@ -104,7 +105,7 @@ class Recorder:
             "task_id": self.runner.task_id,
             "status": status,
             "steps": self.runner.step_number,
-            "finished_utc": datetime.now(timezone.utc).isoformat(),
+            "finished_utc": datetime.now(UTC).isoformat(),
             "app": self.runner.adapter.name if self.runner.adapter else None,
             "pure_human_like": self.counters["non_human_steps"] == 0,
             **self.counters,
@@ -118,11 +119,11 @@ class Recorder:
     def capture(self) -> Any:
         try:
             return self.runner.input.screenshot().convert("RGB")
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             self.runner.log.warning("screenshot failed: %s", exc)
             return None
 
-    def save(self, image: Any, filename: str, pointer_xy: Optional[Sequence[int]] = None, shape: str = "arrow") -> Optional[str]:
+    def save(self, image: Any, filename: str, pointer_xy: Sequence[int] | None = None, shape: str = "arrow") -> str | None:
         """Save a screenshot with the pointer painted in. Never raises."""
         if image is None or self.run_dir is None:
             return None
@@ -133,7 +134,7 @@ class Recorder:
                 cursor_tools.draw_cursor(picture, pointer_xy, shape)
             picture.save(self.run_dir / filename)
             return filename
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             self.runner.log.warning("could not save %s: %s", filename, exc)
             return None
 
@@ -142,13 +143,13 @@ class Recorder:
         image: Any,
         filename: str,
         *,
-        pointer_xy: Optional[Sequence[int]] = None,
+        pointer_xy: Sequence[int] | None = None,
         shape: str = "arrow",
         target_box: Any = None,
         path: Any = None,
-        click_xy: Optional[Sequence[int]] = None,
-        label: Optional[str] = None,
-    ) -> Optional[str]:
+        click_xy: Sequence[int] | None = None,
+        label: str | None = None,
+    ) -> str | None:
         if image is None or self.run_dir is None:
             return None
         try:
@@ -158,18 +159,18 @@ class Recorder:
             cursor_tools.draw_cursor(picture, pointer_xy, shape)
             picture.save(self.run_dir / filename)
             return filename
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             self.runner.log.warning("could not save %s: %s", filename, exc)
             return None
 
     def set_baseline(self, image: Any) -> None:
         try:
             self.baseline = cursor_tools.to_gray_small(image) if image is not None else None
-        except Exception:
+        except Exception:  # noqa: BLE001
             self.baseline = None
 
     # ------------------------------------------------------------ trajectory
-    def append(self, record: Dict[str, Any]) -> None:
+    def append(self, record: dict[str, Any]) -> None:
         if self.trajectory_path is None:
             return
         self.counters["steps"] += 1

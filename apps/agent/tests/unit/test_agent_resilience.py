@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import time
-from typing import Any, Dict, List
+from typing import Any
 
 from arsidesk.agent.loop import ArsiDeskGraph
 from arsidesk.agent.planner import TaskPlanner
@@ -38,9 +38,9 @@ class _OkLLM(LLMProvider):
 
 class _SlowObserveBridge:
     def __init__(self) -> None:
-        self.observe_lights: List[bool] = []
+        self.observe_lights: list[bool] = []
 
-    def call(self, name: str, arguments: Dict[str, Any] | None = None) -> Dict[str, Any]:
+    def call(self, name: str, arguments: dict[str, Any] | None = None) -> dict[str, Any]:
         args = dict(arguments or {})
         if name == "computer.observe":
             light = bool(args.get("light"))
@@ -108,7 +108,7 @@ def test_parse_proposed_action_ignores_think_tags() -> None:
 
 def test_observe_falls_back_to_desktop_on_app_window_not_found() -> None:
     class _AppMissingBridge:
-        def call(self, name: str, arguments: Dict[str, Any] | None = None) -> Dict[str, Any]:
+        def call(self, name: str, arguments: dict[str, Any] | None = None) -> dict[str, Any]:
             args = dict(arguments or {})
             if name == "computer.observe" and args.get("app") == "word":
                 return {"isError": True, "structuredContent": {"error": "app_window_not_found"}}
@@ -130,9 +130,9 @@ def test_observe_falls_back_to_desktop_on_app_window_not_found() -> None:
 def test_vision_fallback_and_tool_discovery() -> None:
     class _VisionBridge:
         def __init__(self) -> None:
-            self.screenshots: List[bool] = []
+            self.screenshots: list[bool] = []
 
-        def call(self, name: str, arguments: Dict[str, Any] | None = None) -> Dict[str, Any]:
+        def call(self, name: str, arguments: dict[str, Any] | None = None) -> dict[str, Any]:
             args = dict(arguments or {})
             if name == "computer.describe":
                 return {"isError": False, "structuredContent": {"actions": [{"name": "type", "required": ["value"]}]}}
@@ -188,7 +188,7 @@ def test_done_true_on_action_still_executes_before_completing() -> None:
         def __init__(self) -> None:
             self.performed = False
 
-        def call(self, name: str, arguments: Dict[str, Any] | None = None) -> Dict[str, Any]:
+        def call(self, name: str, arguments: dict[str, Any] | None = None) -> dict[str, Any]:
             if name == "computer.observe":
                 return {"isError": False, "structuredContent": {"observation_id": "o1", "current_state": {"ui": {}}}}
             self.performed = True
@@ -209,7 +209,7 @@ def test_openrouter_provider_and_router() -> None:
         def raise_for_status(self) -> None:
             return None
 
-        def json(self) -> Dict[str, Any]:
+        def json(self) -> dict[str, Any]:
             return {
                 "choices": [
                     {
@@ -223,9 +223,9 @@ def test_openrouter_provider_and_router() -> None:
     class _FakeHTTPClient:
         def __init__(self) -> None:
             self.last_url = ""
-            self.last_json: Dict[str, Any] = {}
+            self.last_json: dict[str, Any] = {}
 
-        def post(self, url: str, headers: Dict[str, str], json: Dict[str, Any]) -> _FakeResponse:
+        def post(self, url: str, headers: dict[str, str], json: dict[str, Any]) -> _FakeResponse:
             self.last_url = url
             self.last_json = json
             return _FakeResponse()

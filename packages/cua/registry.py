@@ -14,8 +14,9 @@ a new app never means editing the runner:
 from __future__ import annotations
 
 import difflib
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
-from typing import Any, Callable, Dict, Iterable, List, Tuple
+from typing import Any
 
 from .errors import TaskValidationError, UnknownActionError
 from .locator import Query, is_point_query
@@ -35,17 +36,17 @@ _TARGET_KEYS = ("target", "start", "end", "container", "opener", "within", "tab_
 @dataclass
 class ActionSpec:
     name: str
-    handler: Callable[[Any, Dict[str, Any]], None]
-    required: Tuple[str, ...] = ()
-    optional: Tuple[str, ...] = ()
-    aliases: Tuple[str, ...] = ()
-    nested: Tuple[str, ...] = ()   # keys that hold lists of actions
+    handler: Callable[[Any, dict[str, Any]], None]
+    required: tuple[str, ...] = ()
+    optional: tuple[str, ...] = ()
+    aliases: tuple[str, ...] = ()
+    nested: tuple[str, ...] = ()   # keys that hold lists of actions
     description: str = ""
     app: str = ""                  # "" = works everywhere
 
 
-_ACTIONS: Dict[str, ActionSpec] = {}
-_ALIASES: Dict[str, str] = {}
+_ACTIONS: dict[str, ActionSpec] = {}
+_ALIASES: dict[str, str] = {}
 
 
 def register_action(
@@ -82,20 +83,20 @@ def get_action(name: str) -> ActionSpec:
     return spec
 
 
-def list_actions() -> List[ActionSpec]:
+def list_actions() -> list[ActionSpec]:
     return sorted(_ACTIONS.values(), key=lambda spec: (spec.app, spec.name))
 
 
-def _check_target(value: Any, where: str, problems: List[str]) -> None:
+def _check_target(value: Any, where: str, problems: list[str]) -> None:
     if value is None or is_point_query(value):
         return
     try:
         Query.parse(value)
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         problems.append(f"{where}: {exc}")
 
 
-def _validate_action(action: Any, where: str, problems: List[str], warnings: List[str]) -> None:
+def _validate_action(action: Any, where: str, problems: list[str], warnings: list[str]) -> None:
     if not isinstance(action, dict):
         problems.append(f"{where}: an action must be an object, got {type(action).__name__}")
         return
@@ -127,10 +128,10 @@ def _validate_action(action: Any, where: str, problems: List[str], warnings: Lis
                 _validate_action(child, f"{where}.{key}[{index}]", problems, warnings)
 
 
-def validate_task(task: Any) -> List[str]:
+def validate_task(task: Any) -> list[str]:
     """Check a task dict. Raises TaskValidationError with every problem found; returns warnings."""
-    problems: List[str] = []
-    warnings: List[str] = []
+    problems: list[str] = []
+    warnings: list[str] = []
     if not isinstance(task, dict):
         raise TaskValidationError("A task must be a dict with task_id, goal and actions.")
     for key in ("task_id", "goal", "app", "values", "actions"):

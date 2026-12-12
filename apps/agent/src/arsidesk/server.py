@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
-from datetime import datetime, timezone
 import hmac
 import json
 import logging
@@ -12,7 +10,9 @@ import re
 import secrets
 import threading
 import uuid
-from typing import Any, Dict, List, Optional
+from dataclasses import dataclass, field
+from datetime import UTC, datetime
+from typing import Any
 
 from fastapi import Depends, FastAPI, HTTPException, Path, Request, status
 from fastapi.middleware.cors import CORSMiddleware
@@ -38,7 +38,7 @@ _DEFAULT_CORS_ORIGINS = [
 ]
 
 
-def _load_cors_origins() -> List[str]:
+def _load_cors_origins() -> list[str]:
     raw = os.getenv("ARSIDESK_CORS_ORIGINS", "").strip()
     if not raw:
         return list(_DEFAULT_CORS_ORIGINS)
@@ -78,16 +78,16 @@ class TaskCreateRequest(BaseModel):
     """Payload to start an ArsiDesk agent task."""
 
     instruction: str = Field(..., min_length=1, max_length=4000)
-    provider: Optional[str] = Field(default=None, max_length=32)
-    model: Optional[str] = Field(default=None, max_length=128)
-    fallback_providers: List[str] = Field(default_factory=list, max_length=5)
-    authorized_scope: List[str] = Field(default_factory=list, max_length=50)
-    plan: List[str] = Field(default_factory=list, max_length=50)
+    provider: str | None = Field(default=None, max_length=32)
+    model: str | None = Field(default=None, max_length=128)
+    fallback_providers: list[str] = Field(default_factory=list, max_length=5)
+    authorized_scope: list[str] = Field(default_factory=list, max_length=50)
+    plan: list[str] = Field(default_factory=list, max_length=50)
     max_iterations: int = Field(default=20, ge=1, le=100)
     allow_replace_delete: bool = False
     observe_timeout: float = Field(default=15.0, gt=0.0, le=120.0)
     enable_vision_fallback: bool = False
-    llm_timeout: Optional[float] = Field(default=None, gt=0.0, le=300.0)
+    llm_timeout: float | None = Field(default=None, gt=0.0, le=300.0)
 
     @field_validator("instruction")
     @classmethod
@@ -96,7 +96,7 @@ class TaskCreateRequest(BaseModel):
 
     @field_validator("provider")
     @classmethod
-    def validate_provider(cls, v: Optional[str]) -> Optional[str]:
+    def validate_provider(cls, v: str | None) -> str | None:
         if v is None:
             return None
         cleaned = v.strip().casefold()
@@ -108,7 +108,7 @@ class TaskCreateRequest(BaseModel):
 
     @field_validator("model")
     @classmethod
-    def validate_model(cls, v: Optional[str]) -> Optional[str]:
+    def validate_model(cls, v: str | None) -> str | None:
         if v is None:
             return None
         cleaned = v.strip()
@@ -120,7 +120,7 @@ class TaskCreateRequest(BaseModel):
 
     @field_validator("authorized_scope", "plan")
     @classmethod
-    def validate_string_list(cls, items: List[str]) -> List[str]:
+    def validate_string_list(cls, items: list[str]) -> list[str]:
         return [
             _validate_clean_text(item, field_name="list item", max_length=512)
             for item in items
@@ -138,11 +138,11 @@ class PendingApproval(BaseModel):
 
     app: str
     operation: str
-    target: Optional[Any] = None
+    target: Any | None = None
     reason: str = ""
-    approval_prompt: Optional[str] = None
-    file_path: Optional[str] = None
-    recipient: Optional[str] = None
+    approval_prompt: str | None = None
+    file_path: str | None = None
+    recipient: str | None = None
 
 
 class TaskStatusResponse(BaseModel):
@@ -152,22 +152,22 @@ class TaskStatusResponse(BaseModel):
     status: str
     instruction: str
     created_at: str
-    current_step: Optional[str] = None
-    pending_approval: Optional[PendingApproval] = None
-    trace_events: List[Dict[str, Any]] = Field(default_factory=list)
-    error: Optional[str] = None
+    current_step: str | None = None
+    pending_approval: PendingApproval | None = None
+    trace_events: list[dict[str, Any]] = Field(default_factory=list)
+    error: str | None = None
 
 
 @dataclass
 class _TaskRecord:
     task_id: str
     instruction: str
-    created_at: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+    created_at: str = field(default_factory=lambda: datetime.now(UTC).isoformat())
     status: str = "queued"
-    current_step: Optional[str] = "Starting task..."
-    pending_approval: Optional[PendingApproval] = None
-    trace_events: List[Dict[str, Any]] = field(default_factory=list)
-    error: Optional[str] = None
+    current_step: str | None = "Starting task..."
+    pending_approval: PendingApproval | None = None
+    trace_events: list[dict[str, Any]] = field(default_factory=list)
+    error: str | None = None
     approval_event: threading.Event = field(default_factory=threading.Event)
     approval_decision: bool = False
     pause_event: threading.Event = field(default_factory=threading.Event)
@@ -209,7 +209,7 @@ _PROVIDER_DEFAULT_MODELS = {
 }
 
 
-def _load_provider_catalog() -> List[Dict[str, Any]]:
+def _load_provider_catalog() -> list[dict[str, Any]]:
     raw_json = os.getenv("ARSIDESK_PROVIDERS_JSON", "").strip()
     if raw_json:
         try:
@@ -219,7 +219,7 @@ def _load_provider_catalog() -> List[Dict[str, Any]]:
         except json.JSONDecodeError:
             logger.warning("Ignoring invalid ARSIDESK_PROVIDERS_JSON.")
 
-    catalog: List[Dict[str, Any]] = []
+    catalog: list[dict[str, Any]] = []
     for provider_id, default_models in _PROVIDER_DEFAULT_MODELS.items():
         env_models = os.getenv(f"ARSIDESK_{provider_id.upper()}_MODELS", "").strip()
         models = (
@@ -261,7 +261,7 @@ def _run_task_worker(
             provider_key = router.default_provider.upper()
             os.environ[f"ARSIDESK_{provider_key}_MODEL"] = request.model
 
-        def on_step(label: str, payload: Dict[str, Any]) -> None:
+        def on_step(label: str, payload: dict[str, Any]) -> None:
             with record.lock:
                 record.current_step = label
                 if "trace_events" in payload:
@@ -364,8 +364,8 @@ def _run_task_worker(
 
 def create_app(
     *,
-    auth_token: Optional[str] = None,
-    cors_origins: Optional[List[str]] = None,
+    auth_token: str | None = None,
+    cors_origins: list[str] | None = None,
 ) -> FastAPI:
     """Create and configure the ArsiDesk local agent FastAPI application."""
     expected_token = auth_token or _load_auth_token()
@@ -388,12 +388,12 @@ def create_app(
         response.headers["Cache-Control"] = "no-store"
         return response
 
-    tasks: Dict[str, _TaskRecord] = {}
+    tasks: dict[str, _TaskRecord] = {}
     tasks_lock = threading.Lock()
     short_term_memory = ShortTermMemory(max_items=10)
 
     def require_auth(
-        credentials: Optional[HTTPAuthorizationCredentials] = Depends(_bearer_scheme),
+        credentials: HTTPAuthorizationCredentials | None = Depends(_bearer_scheme),  # noqa: B008
     ) -> None:
         if credentials is None or credentials.scheme.lower() != "bearer":
             raise HTTPException(
@@ -407,28 +407,28 @@ def create_app(
             )
 
     @app.get("/health")
-    def health() -> Dict[str, str]:
+    def health() -> dict[str, str]:
         return {"status": "ok"}
 
     @app.get("/providers", dependencies=[Depends(require_auth)])
-    def list_providers() -> Dict[str, Any]:
+    def list_providers() -> dict[str, Any]:
         return {"providers": _load_provider_catalog()}
 
     @app.get("/memory/short-term", dependencies=[Depends(require_auth)])
-    def get_short_term_memory() -> Dict[str, Any]:
+    def get_short_term_memory() -> dict[str, Any]:
         return {"entries": short_term_memory.list_entries()}
 
     @app.delete("/memory/short-term", dependencies=[Depends(require_auth)])
-    def clear_short_term_memory() -> Dict[str, str]:
+    def clear_short_term_memory() -> dict[str, str]:
         short_term_memory.clear()
         return {"status": "cleared"}
 
     @app.get(
         "/tasks",
-        response_model=List[TaskStatusResponse],
+        response_model=list[TaskStatusResponse],
         dependencies=[Depends(require_auth)],
     )
-    def list_tasks() -> List[TaskStatusResponse]:
+    def list_tasks() -> list[TaskStatusResponse]:
         with tasks_lock:
             records = list(tasks.values())
         return [record.to_response() for record in reversed(records)]

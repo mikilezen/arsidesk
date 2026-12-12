@@ -9,10 +9,10 @@ from __future__ import annotations
 import base64
 import hashlib
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from io import BytesIO
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any
 
 from .apps import list_apps
 from .errors import TaskValidationError
@@ -76,7 +76,7 @@ TASK_SCHEMA = {
     "additionalProperties": True,
 }
 
-TOOL_DEFINITIONS: List[Dict[str, Any]] = [
+TOOL_DEFINITIONS: list[dict[str, Any]] = [
     {
         "name": "computer.describe",
         "description": "List registered desktop apps and visible-UI actions the runner can perform.",
@@ -139,7 +139,7 @@ def _snapshot(
     light: Any = None,
     *,
     include_screenshot: bool = False,
-) -> tuple[Dict[str, Any], str]:
+) -> tuple[dict[str, Any], str]:
     ui = runner.observe_ui(light=light)
     document = None
     if hasattr(runner, "observe_document"):
@@ -147,9 +147,9 @@ def _snapshot(
             doc_obs = runner.observe_document()
             if isinstance(doc_obs, dict) and "error" not in doc_obs:
                 document = doc_obs
-        except Exception:
+        except Exception:  # noqa: BLE001
             document = None
-    snapshot: Dict[str, Any] = {"ui": ui}
+    snapshot: dict[str, Any] = {"ui": ui}
     if document is not None:
         snapshot["document"] = document
     observation_id = _observation_id(snapshot)
@@ -160,7 +160,7 @@ def _snapshot(
             image = runner.input.screenshot()
             visual_image = image.convert("L").resize((64, 36))
             visual = hashlib.sha256(visual_image.tobytes()).hexdigest()[:16]
-        except Exception:
+        except Exception:  # noqa: BLE001, S110
             pass
         snapshot["visual_fingerprint"] = visual
         if image is None:
@@ -178,12 +178,12 @@ def _snapshot(
                     "height": bounded.height,
                     "data": base64.b64encode(buffer.getvalue()).decode("ascii"),
                 }
-            except Exception:
+            except Exception:  # noqa: BLE001
                 snapshot["screenshot_error"] = "screenshot_encoding_failed"
     return snapshot, observation_id
 
 
-def _tool_result(payload: Dict[str, Any], *, is_error: bool = False) -> Dict[str, Any]:
+def _tool_result(payload: dict[str, Any], *, is_error: bool = False) -> dict[str, Any]:
     return {
         "content": [{"type": "text", "text": json.dumps(payload, ensure_ascii=True, default=str)}],
         "structuredContent": payload,
@@ -198,10 +198,10 @@ class ACIPToolBridge:
         self.runner = runner
 
     @staticmethod
-    def tools() -> List[Dict[str, Any]]:
+    def tools() -> list[dict[str, Any]]:
         return json.loads(json.dumps(TOOL_DEFINITIONS))
 
-    def call(self, name: str, arguments: Dict[str, Any] | None = None) -> Dict[str, Any]:
+    def call(self, name: str, arguments: dict[str, Any] | None = None) -> dict[str, Any]:
         arguments = arguments or {}
         try:
             if name == "computer.describe":
@@ -254,7 +254,7 @@ class ACIPToolBridge:
                     "protocol": PROTOCOL,
                     "version": VERSION,
                     "app": self.runner.adapter.name if self.runner.adapter else None,
-                    "observed_at": datetime.now(timezone.utc).isoformat(),
+                    "observed_at": datetime.now(UTC).isoformat(),
                     "stage": {"status": "observed"},
                     "next_step": {"type": "computer.perform", "label": "Choose the next visible action from the current state."},
                     "observation_id": observation_id,
@@ -341,7 +341,7 @@ class ACIPToolBridge:
                 })
 
             raise TaskValidationError(f"Unknown ACIP tool {name!r}.")
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             error = {
                 "protocol": PROTOCOL,
                 "error": type(exc).__name__,
@@ -367,6 +367,6 @@ class ACIPToolBridge:
                         "label": "Review the current state and failed step before retrying.",
                     },
                 )
-            except Exception as observe_exc:
+            except Exception as observe_exc:  # noqa: BLE001
                 error["state_error"] = f"{type(observe_exc).__name__}: {observe_exc}"
             return _tool_result(error, is_error=True)

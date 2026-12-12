@@ -3,7 +3,7 @@ runner primitive, and every primitive records its own steps, so macros stay full
 
 from __future__ import annotations
 
-from typing import Any, Dict, List
+from typing import Any
 
 from .errors import TargetNotFound, TaskValidationError, is_fatal
 from .registry import register_action
@@ -14,8 +14,8 @@ _CLICK_KEYS = (
 )
 
 
-def _click_args(action: Dict[str, Any], *, is_editable_default: bool = False) -> Dict[str, Any]:
-    return dict(
+def _click_args(action: dict[str, Any], *, is_editable_default: bool = False) -> dict[str, Any]:
+    return dict(  # noqa: C408
         anchor=action.get("anchor", "center"),
         label=action.get("label"),
         candidates=action.get("candidates"),
@@ -33,7 +33,7 @@ def _click_args(action: Dict[str, Any], *, is_editable_default: bool = False) ->
     )
 
 
-def _as_list(value: Any) -> List[Any]:
+def _as_list(value: Any) -> list[Any]:
     if value is None:
         return []
     return list(value) if isinstance(value, (list, tuple)) else [value]
@@ -42,43 +42,43 @@ def _as_list(value: Any) -> List[Any]:
 # ---------------------------------------------------------------- pointer actions
 @register_action("click", required=("target",), optional=_CLICK_KEYS + ("button", "count"),
                  description="Left click a target (name query, pixels, relative or window point).")
-def _click(r: Any, a: Dict[str, Any]) -> None:
+def _click(r: Any, a: dict[str, Any]) -> None:
     r.click(a["target"], button=a.get("button", "left"), count=int(a.get("count", 1)), **_click_args(a))
 
 
 @register_action("double_click", required=("target",), optional=_CLICK_KEYS,
                  description="Double click a target (editable by default).")
-def _double_click(r: Any, a: Dict[str, Any]) -> None:
+def _double_click(r: Any, a: dict[str, Any]) -> None:
     r.click(a["target"], count=2, **_click_args(a, is_editable_default=True))
 
 
 @register_action("right_click", required=("target",), optional=_CLICK_KEYS,
                  description="Right click a target.")
-def _right_click(r: Any, a: Dict[str, Any]) -> None:
+def _right_click(r: Any, a: dict[str, Any]) -> None:
     r.click(a["target"], button="right", **_click_args(a))
 
 
 @register_action("hover", required=("target",), aliases=("move_mouse",), description="Move the pointer onto a target.")
-def _hover(r: Any, a: Dict[str, Any]) -> None:
+def _hover(r: Any, a: dict[str, Any]) -> None:
     r.hover(a["target"], label=a.get("label"))
 
 
 @register_action("drag", required=("start", "end"), optional=("margin", "geometry"),
                  description="Press at start, move, release at end.")
-def _drag(r: Any, a: Dict[str, Any]) -> None:
+def _drag(r: Any, a: dict[str, Any]) -> None:
     r.drag(a["start"], a["end"], label=a.get("label"), margin=a.get("margin"), geometry=a.get("geometry"))
 
 
 @register_action("scroll", optional=("target", "x", "y", "amount"),
                  description="Mouse wheel; negative amount scrolls down. Defaults to the window centre.")
-def _scroll(r: Any, a: Dict[str, Any]) -> None:
+def _scroll(r: Any, a: dict[str, Any]) -> None:
     r.scroll(int(a.get("amount", -3)), target=a.get("target"), x=a.get("x"), y=a.get("y"), label=a.get("label"))
 
 
 # ------------------------------------------------------------------ keyboard
 @register_action("type", required=("value",), optional=("target", "tool", "is_editable", "replace_existing"),
                  description="Focus target if provided, then type the value (replace_existing=false to append).")
-def _type(r: Any, a: Dict[str, Any]) -> None:
+def _type(r: Any, a: dict[str, Any]) -> None:
     if a.get("target") is not None:
         r.click(a["target"], label=a.get("label") or "Focus target before typing")
     r.type_text(str(a["value"]), str(a.get("tool", "tool_text_generation")),
@@ -89,37 +89,37 @@ def _type(r: Any, a: Dict[str, Any]) -> None:
 
 @register_action("key", required=("key",), aliases=("press_key",),
                  description="Press a key or shortcut (for example enter, ctrl+l, alt+f4).")
-def _key(r: Any, a: Dict[str, Any]) -> None:
+def _key(r: Any, a: dict[str, Any]) -> None:
     r.press_key(str(a["key"]), label=a.get("label"), wait=a.get("wait"))
 
 
 # ---------------------------------------------------------------- waiting/checks
 @register_action("wait", optional=("seconds",), description="Do nothing for a while (recorded).")
-def _wait(r: Any, a: Dict[str, Any]) -> None:
+def _wait(r: Any, a: dict[str, Any]) -> None:
     r.wait_seconds(float(a.get("seconds", 0.5)), str(a.get("label", "Wait")))
 
 
 @register_action("wait_for", required=("condition",), optional=("soft",),
                  description="Recorded wait until a screen condition holds.")
-def _wait_for(r: Any, a: Dict[str, Any]) -> None:
+def _wait_for(r: Any, a: dict[str, Any]) -> None:
     r.wait_for(a["condition"], a.get("timeout"), label=str(a.get("label", "Wait for the screen")),
                soft=bool(a.get("soft", False)))
 
 
 @register_action("assert", required=("condition",), aliases=("verify",),
                  description="Fail the run unless a screen condition holds (not recorded as a step).")
-def _assert(r: Any, a: Dict[str, Any]) -> None:
+def _assert(r: Any, a: dict[str, Any]) -> None:
     r.conditions.wait(a["condition"], a.get("timeout"), label=str(a.get("label", "Assertion")), soft=False)
 
 
 @register_action("checkpoint", description="Record a step with no input: a labelled screenshot + observation.")
-def _checkpoint(r: Any, a: Dict[str, Any]) -> None:
+def _checkpoint(r: Any, a: dict[str, Any]) -> None:
     r._perform({"type": "checkpoint", "label": a.get("label", "Checkpoint")}, lambda: None, wait=0)
 
 
 # -------------------------------------------------------------------- windows/apps
 @register_action("focus_window", optional=("app",), description="Bring an app's window to the front.")
-def _focus_window(r: Any, a: Dict[str, Any]) -> None:
+def _focus_window(r: Any, a: dict[str, Any]) -> None:
     adapter = r.app(a["app"]) if a.get("app") else r.adapter
     if adapter.find_window(r) is None:
         raise TargetNotFound(f"No open window for {adapter.display_name}.")
@@ -133,7 +133,7 @@ def _focus_window(r: Any, a: Dict[str, Any]) -> None:
     aliases=("window_state",),
     description="Set an open window's state to 'maximized', 'minimized', or 'normal' (restore).",
 )
-def _set_window_state(r: Any, a: Dict[str, Any]) -> None:
+def _set_window_state(r: Any, a: dict[str, Any]) -> None:
     from . import winapi
 
     state_map = {"maximized": 3, "maximize": 3, "minimized": 6, "minimize": 6, "normal": 9, "restore": 9}
@@ -150,19 +150,19 @@ def _set_window_state(r: Any, a: Dict[str, Any]) -> None:
 
 @register_action("open_app", optional=("app", "strategies"),
                  description="Open an app like a person: Start menu, type its name, click the result.")
-def _open_app(r: Any, a: Dict[str, Any]) -> None:
+def _open_app(r: Any, a: dict[str, Any]) -> None:
     adapter = r.use_app(a["app"]) if a.get("app") else r.adapter
     r.open_app(adapter, strategies=a.get("strategies"), timeout=a.get("timeout"))
 
 
 @register_action("use_app", required=("app",), description="Make another app the target of the next actions.")
-def _use_app(r: Any, a: Dict[str, Any]) -> None:
+def _use_app(r: Any, a: dict[str, Any]) -> None:
     adapter = r.use_app(a["app"])
     adapter.window = adapter.find_window(r)
 
 
 @register_action("close_window", description="Click the Close button of the front window.")
-def _close_window(r: Any, a: Dict[str, Any]) -> None:
+def _close_window(r: Any, a: dict[str, Any]) -> None:
     window = r.adapter.window or r.adapter.find_window(r)
     r.click(
         {"any_of": r.labels("close"), "role": "button", "scope": "foreground", "prefer": {"region": "top_right"}},
@@ -177,14 +177,14 @@ def _close_window(r: Any, a: Dict[str, Any]) -> None:
 
 @register_action("launch_process", optional=("command", "uri"),
                  description="NON-human fallback: start a program/URI. Needs Policy.allow_nonhuman_fallbacks.")
-def _launch_process(r: Any, a: Dict[str, Any]) -> None:
+def _launch_process(r: Any, a: dict[str, Any]) -> None:
     r.launch_process(command=a.get("command"), uri=a.get("uri"), label=a.get("label"))
 
 
 # ------------------------------------------------------------------- controls
 @register_action("select_option", required=("target", "option"), optional=("scroll_to_find", "expect_timeout"),
                  description="Open a combo box and choose an entry by name.")
-def _select_option(r: Any, a: Dict[str, Any]) -> None:
+def _select_option(r: Any, a: dict[str, Any]) -> None:
     r.click(a["target"], label=a.get("label") or "Open the drop-down", wait=a.get("wait"))
     option = a["option"]
     query = option if isinstance(option, dict) else {"any_of": _as_list(option), "role": "listitem"}
@@ -195,7 +195,7 @@ def _select_option(r: Any, a: Dict[str, Any]) -> None:
 
 @register_action("toggle", required=("target", "state"), optional=("expect_timeout",),
                  description="Make a switch/check box 'on' or 'off'; clicks only when it is not already.")
-def _toggle(r: Any, a: Dict[str, Any]) -> None:
+def _toggle(r: Any, a: dict[str, Any]) -> None:
     wanted = str(a["state"]).casefold()
     if wanted not in ("on", "off"):
         raise TaskValidationError("toggle.state must be 'on' or 'off'")
@@ -215,8 +215,8 @@ def _toggle(r: Any, a: Dict[str, Any]) -> None:
               "tool", "expect_selected", "theme_value"),
     description="Click one tile of a gallery (themes, templates...) by name; records every candidate tile.",
 )
-def _pick_tile(r: Any, a: Dict[str, Any]) -> None:
-    kwargs: Dict[str, Any] = {}
+def _pick_tile(r: Any, a: dict[str, Any]) -> None:
+    kwargs: dict[str, Any] = {}
     for key in ("roles", "min_size", "tool", "theme_value"):
         if key in a:
             kwargs[key] = a[key]
@@ -231,13 +231,13 @@ def _pick_tile(r: Any, a: Dict[str, Any]) -> None:
 
 # --------------------------------------------------------------------- flow control
 @register_action("sequence", required=("actions",), nested=("actions",), description="Run a list of actions.")
-def _sequence(r: Any, a: Dict[str, Any]) -> None:
+def _sequence(r: Any, a: dict[str, Any]) -> None:
     r.run_actions(a["actions"])
 
 
 @register_action("repeat", required=("actions",), optional=("count", "until"), nested=("actions",),
                  description="Run actions count times, or until a condition holds.")
-def _repeat(r: Any, a: Dict[str, Any]) -> None:
+def _repeat(r: Any, a: dict[str, Any]) -> None:
     for _ in range(max(1, int(a.get("count", 1)))):
         if a.get("until") is not None and r.conditions.holds(a["until"]):
             return
@@ -246,7 +246,7 @@ def _repeat(r: Any, a: Dict[str, Any]) -> None:
 
 @register_action("try", required=("actions",), nested=("actions", "else_actions"),
                  description="Run actions; if one fails run else_actions instead of aborting.")
-def _try(r: Any, a: Dict[str, Any]) -> None:
+def _try(r: Any, a: dict[str, Any]) -> None:
     try:
         r.run_actions(a["actions"])
     except Exception as exc:
@@ -258,5 +258,5 @@ def _try(r: Any, a: Dict[str, Any]) -> None:
 
 @register_action("if", required=("condition",), optional=(), nested=("then", "else"),
                  description="Run 'then' when the condition holds on screen, otherwise 'else'.")
-def _if(r: Any, a: Dict[str, Any]) -> None:
+def _if(r: Any, a: dict[str, Any]) -> None:
     r.run_actions(a.get("then", []) if r.conditions.holds(a["condition"]) else a.get("else", []))

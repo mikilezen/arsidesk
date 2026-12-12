@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
+import threading
 from collections import deque
 from dataclasses import dataclass
-import threading
-from typing import Any, Deque, Dict, List
+from typing import Any
 
 from arsidesk.trace.redact import redact_dict
 
@@ -19,7 +19,7 @@ class ShortTermEntry:
     status: str
     summary: str = ""
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return {
             "task_id": self.task_id,
             "instruction": self.instruction,
@@ -32,7 +32,7 @@ class ShortTermMemory:
     """Thread-safe bounded sliding window of recent session task outcomes."""
 
     def __init__(self, max_items: int = 10) -> None:
-        self._entries: Deque[ShortTermEntry] = deque(maxlen=max(1, max_items))
+        self._entries: deque[ShortTermEntry] = deque(maxlen=max(1, max_items))
         self._lock = threading.Lock()
 
     def add(
@@ -58,7 +58,7 @@ class ShortTermMemory:
         with self._lock:
             self._entries.append(entry)
 
-    def list_entries(self) -> List[Dict[str, Any]]:
+    def list_entries(self) -> list[dict[str, Any]]:
         with self._lock:
             return [entry.to_dict() for entry in self._entries]
 
@@ -71,7 +71,7 @@ class ShortTermMemory:
             recent = list(self._entries)[-max(1, limit) :]
         if not recent:
             return ""
-        lines: List[str] = []
+        lines: list[str] = []
         for item in recent:
             detail = f" -> {item.summary}" if item.summary else ""
             lines.append(f"- [{item.status}] {item.instruction}{detail}")

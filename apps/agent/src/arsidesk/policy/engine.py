@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import List, Optional
 
 from arsidesk.agent.schemas import (
     ActionCategory,
@@ -19,10 +18,10 @@ from arsidesk.policy.rejection import RejectionStore
 class PolicyConfig:
     allow_replace_delete: bool = False
     require_approval_for_edit: bool = False
-    authorized_scope: List[str] = field(default_factory=list)
+    authorized_scope: list[str] = field(default_factory=list)
 
 
-def _in_scope(path_str: Optional[str], scope: List[str]) -> bool:
+def _in_scope(path_str: str | None, scope: list[str]) -> bool:
     if not scope:
         return True
     if not path_str:
@@ -40,7 +39,7 @@ def _in_scope(path_str: Optional[str], scope: List[str]) -> bool:
 class PolicyEngine:
     """Evaluates proposed actions against ArsiDesk permission and safety rules."""
 
-    def __init__(self, config: Optional[PolicyConfig] = None) -> None:
+    def __init__(self, config: PolicyConfig | None = None) -> None:
         self.config = config or PolicyConfig()
 
     def evaluate(
@@ -48,7 +47,7 @@ class PolicyEngine:
         action: ProposedAction,
         risk: RiskAssessment,
         *,
-        rejections: Optional[RejectionStore] = None,
+        rejections: RejectionStore | None = None,
     ) -> PolicyDecision:
         if rejections is not None and rejections.is_rejected(action):
             return PolicyDecision(

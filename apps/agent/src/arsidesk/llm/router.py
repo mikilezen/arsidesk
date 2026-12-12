@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import os
-from typing import Dict, Optional
 
 from arsidesk.llm.base import LLMProvider
 from arsidesk.llm.gemini import GeminiProvider
@@ -17,16 +16,16 @@ class LLMRouter:
 
     def __init__(
         self,
-        providers: Optional[Dict[str, LLMProvider]] = None,
-        default_provider: Optional[str] = None,
+        providers: dict[str, LLMProvider] | None = None,
+        default_provider: str | None = None,
     ) -> None:
-        self._providers: Dict[str, LLMProvider] = dict(providers or {})
+        self._providers: dict[str, LLMProvider] = dict(providers or {})
         self.default_provider = (
             default_provider or os.getenv("ARSIDESK_LLM_PROVIDER", "groq")
         ).casefold()
 
     @classmethod
-    def with_defaults(cls, default_provider: Optional[str] = None) -> "LLMRouter":
+    def with_defaults(cls, default_provider: str | None = None) -> LLMRouter:
         """Create a router pre-registered with OpenAI, Gemini, and Groq providers."""
         return cls(
             providers={
@@ -41,7 +40,7 @@ class LLMRouter:
     def register(self, name: str, provider: LLMProvider) -> None:
         self._providers[name.casefold()] = provider
 
-    def get(self, name: Optional[str] = None) -> LLMProvider:
+    def get(self, name: str | None = None) -> LLMProvider:
         key = (name or self.default_provider).casefold()
         if key not in self._providers:
             raise KeyError(

@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from typing import List
-
 from arsidesk.agent.schemas import ActionCategory, ProposedAction, RiskAssessment
 
 _DELETE_OPS = {"delete", "remove", "replace", "overwrite"}
@@ -20,7 +18,7 @@ def _is_outlook_send(action: ProposedAction) -> bool:
     params = action.parameters or {}
     if op == "key" and str(params.get("key", "")).casefold() == "ctrl+enter":
         return True
-    if op == "click" and "send" in str(action.target or "").casefold():
+    if op == "click" and "send" in str(action.target or "").casefold():  # noqa: SIM103
         return True
     return False
 
@@ -29,7 +27,7 @@ def classify_action(action: ProposedAction) -> RiskAssessment:
     """Assign an ActionCategory and risk score [0.0, 1.0] to a proposed action."""
     op = action.operation.casefold()
     params = action.parameters or {}
-    signals: List[str] = []
+    signals: list[str] = []
 
     if op in _SEND_OPS or _is_outlook_send(action):
         signals.append("external_send_operation")

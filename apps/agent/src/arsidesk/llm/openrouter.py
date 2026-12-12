@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import os
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 import httpx
 
@@ -23,12 +23,12 @@ class OpenRouterProvider(LLMProvider):
     def __init__(
         self,
         *,
-        model: Optional[str] = None,
-        api_key: Optional[str] = None,
-        client: Optional[Any] = None,
+        model: str | None = None,
+        api_key: str | None = None,
+        client: Any | None = None,
         temperature: float = 0.2,
         max_tokens: int = 2048,
-        timeout: Optional[float] = None,
+        timeout: float | None = None,
     ) -> None:
         self.model = model or os.getenv("ARSIDESK_OPENROUTER_MODEL", "meta/muse-ember-1.1:free")
         self._api_key = api_key
@@ -48,9 +48,9 @@ class OpenRouterProvider(LLMProvider):
         self,
         *,
         instruction: str,
-        observation: Dict[str, Any],
-        plan: List[str],
-        trace_events: List[Dict[str, Any]],
+        observation: dict[str, Any],
+        plan: list[str],
+        trace_events: list[dict[str, Any]],
         system_prompt: str = "",
     ) -> ProposedAction:
         user_content = build_planner_user_message(
@@ -59,7 +59,7 @@ class OpenRouterProvider(LLMProvider):
             plan=plan,
             trace_events=trace_events,
         )
-        messages: List[Dict[str, str]] = []
+        messages: list[dict[str, str]] = []
         if system_prompt:
             messages.append({"role": "system", "content": system_prompt})
         messages.append({"role": "user", "content": user_content})

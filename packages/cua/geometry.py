@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
-from typing import Any, List, Optional, Sequence, Tuple
+from collections.abc import Sequence
+from typing import Any
 
-Box = List[int]
-Point = List[int]
+Box = list[int]
+Point = list[int]
 
 #: Fractions of a window: (left, top, right, bottom). Used by the ``prefer: {"region": ...}`` hint.
 REGIONS = {
@@ -28,7 +29,7 @@ def box_from_rect(rect: Any) -> Box:
     return [int(rect.left), int(rect.top), int(rect.right), int(rect.bottom)]
 
 
-def box_size(box: Sequence[int]) -> Tuple[int, int]:
+def box_size(box: Sequence[int]) -> tuple[int, int]:
     return box[2] - box[0], box[3] - box[1]
 
 
@@ -72,7 +73,7 @@ def anchor_point(box: Sequence[int], anchor: Any = "center") -> Point:
     return [int((left + right) / 2), middle_y]
 
 
-def normalize(point: Sequence[float], box: Sequence[int]) -> List[float]:
+def normalize(point: Sequence[float], box: Sequence[int]) -> list[float]:
     width, height = max(1, box[2] - box[0]), max(1, box[3] - box[1])
     return [round((point[0] - box[0]) / width, 4), round((point[1] - box[1]) / height, 4)]
 
@@ -81,7 +82,7 @@ def denormalize(rel: Sequence[float], box: Sequence[int]) -> Point:
     return [round(box[0] + rel[0] * (box[2] - box[0])), round(box[1] + rel[1] * (box[3] - box[1]))]
 
 
-def region_box(outer: Sequence[int], region: str) -> Optional[Box]:
+def region_box(outer: Sequence[int], region: str) -> Box | None:
     fractions = REGIONS.get(str(region).casefold())
     if fractions is None:
         return None
@@ -100,16 +101,16 @@ def in_region(box: Sequence[int], outer: Sequence[int], region: str) -> bool:
     return target is not None and box_contains(target, box_center(box))
 
 
-def reading_order(boxes: Sequence[Sequence[int]], row_tolerance: int = 14) -> List[int]:
+def reading_order(boxes: Sequence[Sequence[int]], row_tolerance: int = 14) -> list[int]:
     """Indexes of ``boxes`` sorted top-to-bottom, left-to-right (rows tolerate small offsets)."""
     indexed = sorted(range(len(boxes)), key=lambda i: (boxes[i][1], boxes[i][0]))
-    rows: List[List[int]] = []
+    rows: list[list[int]] = []
     for index in indexed:
         if rows and abs(boxes[index][1] - boxes[rows[-1][0]][1]) <= row_tolerance:
             rows[-1].append(index)
         else:
             rows.append([index])
-    ordered: List[int] = []
+    ordered: list[int] = []
     for row in rows:
         ordered.extend(sorted(row, key=lambda i: boxes[i][0]))
     return ordered

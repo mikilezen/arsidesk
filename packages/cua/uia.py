@@ -9,8 +9,9 @@ from __future__ import annotations
 
 import re
 import time
+from collections.abc import Iterator
 from dataclasses import dataclass
-from typing import Any, Dict, Iterator, List, Optional, Tuple
+from typing import Any
 
 from . import winapi
 from .errors import DependencyError
@@ -21,13 +22,13 @@ from .geometry import box_from_rect
 class WindowSpec:
     """How to recognise one app's top-level window. All given fields must match."""
 
-    class_names: Tuple[str, ...] = ()
+    class_names: tuple[str, ...] = ()
     title_regex: str = ""
-    titles: Tuple[str, ...] = ()
-    process_names: Tuple[str, ...] = ()
+    titles: tuple[str, ...] = ()
+    process_names: tuple[str, ...] = ()
 
     @classmethod
-    def from_any(cls, data: Any) -> "WindowSpec":
+    def from_any(cls, data: Any) -> WindowSpec:
         if isinstance(data, WindowSpec):
             return data
         data = dict(data or {})
@@ -50,7 +51,7 @@ class WindowSpec:
             return False
         if self.title_regex and not re.search(self.title_regex, title, re.IGNORECASE):
             return False
-        if self.process_names and process.casefold() not in {p.casefold() for p in self.process_names}:
+        if self.process_names and process.casefold() not in {p.casefold() for p in self.process_names}:  # noqa: SIM103
             return False
         return True
 
@@ -76,22 +77,22 @@ class UIA:
     def text(control: Any, attribute: str, default: str = "") -> str:
         try:
             value = str(getattr(control, attribute) or default)
-        except Exception:
+        except Exception:  # noqa: BLE001
             value = str(default)
         # Some Windows UIA providers return lone UTF-16 surrogates in control names.
         # Normalize valid pairs and replace unpaired code units before they reach JSON/logs.
         return value.encode("utf-16-le", "surrogatepass").decode("utf-16-le", "replace")
 
-    def box(self, control: Any) -> List[int]:
+    def box(self, control: Any) -> list[int]:
         try:
             return box_from_rect(control.BoundingRectangle)
-        except Exception:
+        except Exception:  # noqa: BLE001
             return [0, 0, 0, 0]
 
-    def children(self, control: Any) -> List[Any]:
+    def children(self, control: Any) -> list[Any]:
         try:
             return list(control.GetChildren())
-        except Exception:
+        except Exception:  # noqa: BLE001
             return []
 
     def walk(
@@ -99,8 +100,8 @@ class UIA:
         root: Any,
         max_nodes: int = 450,
         max_depth: int = 9,
-        deadline: Optional[float] = None,
-    ) -> Iterator[Tuple[Any, int]]:
+        deadline: float | None = None,
+    ) -> Iterator[tuple[Any, int]]:
         """Depth-first, document-order walk yielding (control, depth). Bounded by nodes, depth and time."""
         if max_depth < 1:
             return
@@ -123,43 +124,43 @@ class UIA:
         try:
             handle_a, handle_b = int(a.NativeWindowHandle), int(b.NativeWindowHandle)
             return handle_a != 0 and handle_a == handle_b
-        except Exception:
+        except Exception:  # noqa: BLE001
             return False
 
     # --------------------------------------------------------------- windows
-    def foreground_window(self) -> Optional[Any]:
+    def foreground_window(self) -> Any | None:
         try:
             control = self.auto.GetForegroundControl()
-        except Exception:
+        except Exception:  # noqa: BLE001
             return None
         while control is not None:
             if "window" in self.text(control, "ControlTypeName").casefold():
                 return control
             try:
                 control = control.GetParentControl()
-            except Exception:
+            except Exception:  # noqa: BLE001
                 return None
         return None
 
-    def focused(self) -> Optional[Any]:
+    def focused(self) -> Any | None:
         try:
             return self.auto.GetFocusedControl()
-        except Exception:
+        except Exception:  # noqa: BLE001
             return None
 
-    def top_windows(self) -> List[Any]:
+    def top_windows(self) -> list[Any]:
         # Enumerating Desktop.GetChildren() can block while UIA walks every open
         # window/provider. Enumerate HWNDs first, then create controls only for
         # the matching app windows.
         if not winapi.IS_WINDOWS:
             return self.children(self.root())
-        controls: List[Any] = []
+        controls: list[Any] = []
         for hwnd, _class_name, _title, _pid in winapi.top_level_windows():
             try:
                 control = self.auto.ControlFromHandle(hwnd)
                 if control is not None:
                     controls.append(control)
-            except Exception:
+            except Exception:  # noqa: BLE001, S112
                 continue
         return controls
 
@@ -168,7 +169,7 @@ class UIA:
         if spec.process_names:
             try:
                 process = winapi.process_image_name(int(window.ProcessId))
-            except Exception:
+            except Exception:  # noqa: BLE001
                 process = ""
         return spec.matches(
             class_name=self.text(window, "ClassName"),
@@ -176,12 +177,12 @@ class UIA:
             process=process,
         )
 
-    def find_windows(self, spec: WindowSpec) -> List[Any]:
+    def find_windows(self, spec: WindowSpec) -> list[Any]:
         if spec.is_empty():
             return []
         if not winapi.IS_WINDOWS:
             return [window for window in self.top_windows() if self.window_matches(window, spec)]
-        matches: List[Any] = []
+        matches: list[Any] = []
         for hwnd, class_name, title, pid in winapi.top_level_windows():
             process = winapi.process_image_name(pid) if spec.process_names else ""
             if not spec.matches(class_name=class_name, title=title, process=process):
@@ -190,58 +191,58 @@ class UIA:
                 control = self.auto.ControlFromHandle(hwnd)
                 if control is not None:
                     matches.append(control)
-            except Exception:
+            except Exception:  # noqa: BLE001, S112
                 continue
         return matches
 
-    def taskbar_roots(self) -> List[Any]:
+    def taskbar_roots(self) -> list[Any]:
         names = ("Shell_TrayWnd", "Shell_SecondaryTrayWnd")
         return [w for w in self.top_windows() if self.text(w, "ClassName") in names]
 
-    def window_state(self, control: Any) -> Optional[str]:
+    def window_state(self, control: Any) -> str | None:
         try:
             pattern = control.GetWindowPattern()
             if pattern is None:
                 return None
             return {0: "normal", 1: "maximized", 2: "minimized"}.get(int(pattern.WindowVisualState))
-        except Exception:
+        except Exception:  # noqa: BLE001
             return None
 
     # -------------------------------------------------------------- patterns
     def is_offscreen(self, control: Any) -> bool:
         try:
             return bool(control.IsOffscreen)
-        except Exception:
+        except Exception:  # noqa: BLE001
             return False
 
-    def selected(self, control: Any) -> Optional[bool]:
+    def selected(self, control: Any) -> bool | None:
         try:
             pattern = control.GetSelectionItemPattern()
             return None if pattern is None else bool(pattern.IsSelected)
-        except Exception:
+        except Exception:  # noqa: BLE001
             return None
 
-    def toggle_state(self, control: Any) -> Optional[str]:
+    def toggle_state(self, control: Any) -> str | None:
         try:
             pattern = control.GetTogglePattern()
             if pattern is None:
                 return None
             return {0: "off", 1: "on", 2: "indeterminate"}.get(int(pattern.ToggleState))
-        except Exception:
+        except Exception:  # noqa: BLE001
             return None
 
-    def value(self, control: Any) -> Optional[str]:
+    def value(self, control: Any) -> str | None:
         try:
             pattern = control.GetValuePattern()
             if pattern is None:
                 return None
             value = str(pattern.Value)
             return value.encode("utf-16-le", "surrogatepass").decode("utf-16-le", "replace")
-        except Exception:
+        except Exception:  # noqa: BLE001
             return None
 
-    def _states(self, control: Any, control_type: str) -> Dict[str, Any]:
-        found: Dict[str, Any] = {}
+    def _states(self, control: Any, control_type: str) -> dict[str, Any]:
+        found: dict[str, Any] = {}
         if any(key in control_type for key in _SELECTION_TYPES):
             state = self.selected(control)
             if state is not None:
@@ -262,10 +263,10 @@ class UIA:
         budget_s: float = 4.0,
         probe_limit: int = 80,
         light: bool = False,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Observation dict. Same keys as the original runner plus selected/toggle state on some items."""
-        elements: List[Dict[str, Any]] = []
-        editable: List[Dict[str, Any]] = []
+        elements: list[dict[str, Any]] = []
+        editable: list[dict[str, Any]] = []
         visited = 0
         timed_out = False
         if not light:
@@ -281,10 +282,10 @@ class UIA:
                     control_type = self.text(control, "ControlTypeName")
                     box = box_from_rect(control.BoundingRectangle)
                     enabled = bool(control.IsEnabled)
-                except Exception:
+                except Exception:  # noqa: BLE001, S112
                     continue
                 lowered = control_type.casefold()
-                item: Dict[str, Any] = {
+                item: dict[str, Any] = {
                     "name": name,
                     "automation_id": automation_id,
                     "control_type": control_type,
@@ -304,7 +305,7 @@ class UIA:
             control = self.auto.GetForegroundControl()
             if control:
                 foreground = {"name": self.text(control, "Name"), "class": self.text(control, "ClassName")}
-        except Exception:
+        except Exception:  # noqa: BLE001, S110
             pass
         try:
             control = self.auto.GetFocusedControl()
@@ -315,11 +316,11 @@ class UIA:
                     "control_type": self.text(control, "ControlTypeName"),
                     "box": self.box(control),
                 }
-        except Exception:
+        except Exception:  # noqa: BLE001, S110
             pass
         try:
             hwnd = int(getattr(window, "NativeWindowHandle", 0) or 0)
-        except Exception:
+        except Exception:  # noqa: BLE001
             hwnd = 0
         return {
             "window": {
@@ -337,7 +338,7 @@ class UIA:
             "truncated": visited >= max_nodes or timed_out,
         }
 
-    def dump_tree(self, root: Any, max_depth: int = 8, max_nodes: int = 800, seconds: float = 20.0) -> List[str]:
+    def dump_tree(self, root: Any, max_depth: int = 8, max_nodes: int = 800, seconds: float = 20.0) -> list[str]:
         """Human-readable tree, used by ``--dump-ui`` to discover real element names on your machine."""
         lines = []
         deadline = time.monotonic() + seconds

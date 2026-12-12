@@ -5,7 +5,7 @@ from __future__ import annotations
 import sys
 import uuid
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any
 
 from arsidesk.agent.schemas import ProposedAction
 
@@ -34,7 +34,7 @@ def _load_cua_bridge(dataset_root: str = "dataset") -> Any:
 class ToolRouter:
     """Routes authorized actions and observation requests to ACIPToolBridge."""
 
-    def __init__(self, bridge: Optional[Any] = None, *, dataset_root: str = "dataset") -> None:
+    def __init__(self, bridge: Any | None = None, *, dataset_root: str = "dataset") -> None:
         self._bridge = bridge
         self._dataset_root = dataset_root
 
@@ -44,18 +44,18 @@ class ToolRouter:
             self._bridge = _load_cua_bridge(self._dataset_root)
         return self._bridge
 
-    def describe(self) -> Dict[str, Any]:
+    def describe(self) -> dict[str, Any]:
         return self.bridge.call("computer.describe", {})
 
     def observe(
         self,
         *,
-        app: Optional[str] = None,
+        app: str | None = None,
         light: bool = False,
         include_screenshot: bool = False,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Scrape UI tree and document content without capturing screenshots by default."""
-        args: Dict[str, Any] = {"light": light, "include_screenshot": include_screenshot}
+        args: dict[str, Any] = {"light": light, "include_screenshot": include_screenshot}
         if app:
             args["app"] = app
         return self.bridge.call("computer.observe", args)
@@ -64,16 +64,16 @@ class ToolRouter:
         self,
         action: ProposedAction,
         *,
-        expected_observation_id: Optional[str] = None,
-    ) -> Dict[str, Any]:
-        step: Dict[str, Any] = {"type": action.operation}
+        expected_observation_id: str | None = None,
+    ) -> dict[str, Any]:
+        step: dict[str, Any] = {"type": action.operation}
         if action.target is not None:
             step["target"] = action.target
         if action.reason:
             step["label"] = action.reason
         step.update(action.parameters or {})
 
-        params: Dict[str, Any] = {
+        params: dict[str, Any] = {
             "task": {
                 "task_id": f"task-{uuid.uuid4().hex[:8]}",
                 "app": action.app,

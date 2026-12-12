@@ -5,13 +5,13 @@ from __future__ import annotations
 import json
 from dataclasses import asdict, dataclass, field, fields
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any
 
 FRAMEWORK_VERSION = "2.0.0"
 
 #: UI labels the framework itself needs. Add other languages through RunnerConfig.names,
 #: for example RunnerConfig(names={"start": ["Démarrer"]}).
-DEFAULT_NAMES: Dict[str, List[str]] = {
+DEFAULT_NAMES: dict[str, list[str]] = {
     "start": ["Start"],
     "start_search": ["Search box", "Search", "Type here to search"],
     "close": ["Close"],
@@ -63,7 +63,7 @@ class RunnerConfig:
     image_format: str = "png"
     continue_on_error: bool = False
     log_level: str = "INFO"
-    names: Dict[str, List[str]] = field(default_factory=dict)
+    names: dict[str, list[str]] = field(default_factory=dict)
     policy: Policy = field(default_factory=Policy)
 
     def __post_init__(self) -> None:
@@ -71,16 +71,16 @@ class RunnerConfig:
         if self.observe not in {"full", "light", "none"}:
             raise ValueError("observe must be 'full', 'light' or 'none'")
 
-    def labels(self, key: str) -> List[str]:
+    def labels(self, key: str) -> list[str]:
         """Return configured labels first, then the English defaults."""
-        merged: List[str] = []
+        merged: list[str] = []
         for name in list(self.names.get(key, [])) + DEFAULT_NAMES.get(key, []):
             if name not in merged:
                 merged.append(name)
         return merged
 
     @classmethod
-    def from_dict(cls, data: Dict[str, Any]) -> "RunnerConfig":
+    def from_dict(cls, data: dict[str, Any]) -> RunnerConfig:
         known = {f.name for f in fields(cls)}
         kwargs = {k: v for k, v in data.items() if k in known and k != "policy"}
         policy_known = {f.name for f in fields(Policy)}
@@ -88,10 +88,10 @@ class RunnerConfig:
         return cls(policy=policy, **kwargs)
 
     @classmethod
-    def from_json(cls, path: str | Path) -> "RunnerConfig":
+    def from_json(cls, path: str | Path) -> RunnerConfig:
         return cls.from_dict(json.loads(Path(path).read_text(encoding="utf-8")))
 
-    def public_dict(self) -> Dict[str, Any]:
+    def public_dict(self) -> dict[str, Any]:
         data = asdict(self)
         data["dataset_root"] = str(self.dataset_root)
         return data

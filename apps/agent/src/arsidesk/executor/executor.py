@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any, Dict, Optional
+from typing import Any
 
 from arsidesk.agent.schemas import PolicyDecision, ProposedAction
 from arsidesk.executor.tool_router import ToolRouter
@@ -11,19 +11,19 @@ from arsidesk.executor.tool_router import ToolRouter
 class ActionExecutor:
     """Executes authorized actions via ToolRouter."""
 
-    def __init__(self, router: Optional[ToolRouter] = None) -> None:
+    def __init__(self, router: ToolRouter | None = None) -> None:
         self.router = router or ToolRouter()
 
-    def describe(self) -> Dict[str, Any]:
+    def describe(self) -> dict[str, Any]:
         return self.router.describe()
 
     def observe(
         self,
         *,
-        app: Optional[str] = None,
+        app: str | None = None,
         light: bool = False,
         include_screenshot: bool = False,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         return self.router.observe(app=app, light=light, include_screenshot=include_screenshot)
 
     def execute(
@@ -31,8 +31,8 @@ class ActionExecutor:
         action: ProposedAction,
         decision: PolicyDecision,
         *,
-        expected_observation_id: Optional[str] = None,
-    ) -> Dict[str, Any]:
+        expected_observation_id: str | None = None,
+    ) -> dict[str, Any]:
         if decision.decision != "allow":
             raise PermissionError(
                 f"Cannot execute action {action.operation!r} with policy decision {decision.decision!r}."

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 from types import SimpleNamespace
-from typing import Any, Dict
+from typing import Any
 
 from arsidesk.llm import GeminiProvider, GroqProvider, LLMRouter, OpenAIProvider
 
@@ -22,7 +22,7 @@ def _sample_action_json() -> str:
 
 
 def test_groq_provider_streaming_and_params() -> None:
-    captured: Dict[str, Any] = {}
+    captured: dict[str, Any] = {}
     payload = _sample_action_json()
     chunks = [
         SimpleNamespace(choices=[SimpleNamespace(delta=SimpleNamespace(content=payload[:20]))]),
@@ -57,7 +57,7 @@ def test_groq_provider_streaming_and_params() -> None:
 
 
 def test_openai_provider_structured_output() -> None:
-    captured: Dict[str, Any] = {}
+    captured: dict[str, Any] = {}
 
     class _FakeCompletions:
         def create(self, **kwargs: Any):
@@ -80,7 +80,7 @@ def test_openai_provider_structured_output() -> None:
 
 
 def test_gemini_provider_structured_output() -> None:
-    captured: Dict[str, Any] = {}
+    captured: dict[str, Any] = {}
 
     class _FakeModels:
         def generate_content(self, **kwargs: Any):

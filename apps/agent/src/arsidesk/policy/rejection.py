@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Iterable, Set
+from collections.abc import Iterable
 
 from arsidesk.agent.schemas import ProposedAction
 
@@ -11,7 +11,7 @@ class RejectionStore:
     """Tracks rejected action signatures for the current task."""
 
     def __init__(self, initial: Iterable[str] = ()) -> None:
-        self._rejected: Set[str] = set(initial)
+        self._rejected: set[str] = set(initial)
 
     def record_rejection(self, action: ProposedAction) -> str:
         sig = action.signature()
