@@ -1,0 +1,3482 @@
+{
+  "goal": "Previous focus and use_app attempts failed because the Telegram window is not recognized by the automation layer. Opening the app explicitly should establish the correct automation context.",
+  "task_id": "task-1c26d077",
+  "run_id": "20261210T081545_173066Z",
+  "started_utc": "2026-12-10T08:15:45.173066+00:00",
+  "values": {},
+  "initial_screenshot": "0000.png",
+  "initial_observation": {
+    "ui": {
+      "window": {
+        "name": "\u200emiki (125898)",
+        "class": "class MainWindow",
+        "state": "maximized",
+        "box": [
+          0,
+          0,
+          1920,
+          1128
+        ]
+      },
+      "screen_size": [
+        1920,
+        1200
+      ],
+      "open_windows": [
+        {
+          "title": "ArsiDesk",
+          "class": "Chrome_WidgetWin_1",
+          "state": "normal"
+        },
+        {
+          "title": "Click to Do",
+          "class": "IslandWindow",
+          "state": "normal"
+        },
+        {
+          "title": "\u200emiki (125898)",
+          "class": "Qt6121QWindowIcon",
+          "state": "maximized"
+        },
+        {
+          "title": "server.py - arsidesk - Visual Studio Code",
+          "class": "Chrome_WidgetWin_1",
+          "state": "maximized"
+        },
+        {
+          "title": "ArsiDesk",
+          "class": "Chrome_WidgetWin_1",
+          "state": "minimized"
+        },
+        {
+          "title": "Refactor Main Py For Fast...",
+          "class": "Chrome_WidgetWin_1",
+          "state": "minimized"
+        },
+        {
+          "title": "Tenlegra m - Search and 2 more pages - School - Microsoft\u200b Edge",
+          "class": "Chrome_WidgetWin_1",
+          "state": "maximized"
+        },
+        {
+          "title": "React Components, Templates & Themes \u2014 12,000+ Crafted UI | 21st - Google Chrome",
+          "class": "Chrome_WidgetWin_1",
+          "state": "maximized"
+        },
+        {
+          "title": "Templates | 21st - Google Chrome",
+          "class": "Chrome_WidgetWin_1",
+          "state": "maximized"
+        },
+        {
+          "title": "[Movies_Hislordship on TG] - VLC media player",
+          "class": "Qt5QWindowIcon",
+          "state": "maximized"
+        },
+        {
+          "title": "Windows Input Experience",
+          "class": "Windows.UI.Core.CoreWindow",
+          "state": "normal"
+        },
+        {
+          "title": "Program Manager",
+          "class": "Progman",
+          "state": "normal"
+        }
+      ],
+      "foreground": {
+        "name": "\u200emiki (125898)",
+        "class": "class MainWindow"
+      },
+      "focused": {
+        "name": "",
+        "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget",
+        "control_type": "GroupControl",
+        "box": [
+          108,
+          36,
+          498,
+          1128
+        ]
+      },
+      "elements": [
+        {
+          "name": "System",
+          "automation_id": "MenuBar",
+          "control_type": "MenuBarControl",
+          "box": [
+            0,
+            0,
+            33,
+            33
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "System",
+          "automation_id": "",
+          "control_type": "MenuItemControl",
+          "box": [
+            0,
+            0,
+            33,
+            33
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Minimize",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Restore",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Close",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::Platform::TitleWidget",
+          "control_type": "GroupControl",
+          "box": [
+            0,
+            0,
+            1920,
+            36
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::Platform::TitleWidget.class Ui::RpWidget",
+          "control_type": "GroupControl",
+          "box": [
+            0,
+            0,
+            1920,
+            36
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Minimize",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::Platform::TitleWidget.class Ui::RpWidget.class Ui::IconButton",
+          "control_type": "ButtonControl",
+          "box": [
+            1758,
+            0,
+            1812,
+            36
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Restore",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::Platform::TitleWidget.class Ui::RpWidget.class Ui::IconButton",
+          "control_type": "ButtonControl",
+          "box": [
+            1812,
+            0,
+            1866,
+            36
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Close",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::Platform::TitleWidget.class Ui::RpWidget.class Ui::IconButton",
+          "control_type": "ButtonControl",
+          "box": [
+            1866,
+            0,
+            1920,
+            36
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::Platform::TitleWidget.class Ui::PlainShadow",
+          "control_type": "GroupControl",
+          "box": [
+            0,
+            35,
+            1920,
+            36
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget",
+          "control_type": "GroupControl",
+          "box": [
+            0,
+            36,
+            1920,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget",
+          "control_type": "GroupControl",
+          "box": [
+            0,
+            36,
+            1920,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget",
+          "control_type": "GroupControl",
+          "box": [
+            0,
+            36,
+            108,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Main menu",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::SideBarButton",
+          "control_type": "ButtonControl",
+          "box": [
+            0,
+            36,
+            108,
+            117
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea",
+          "control_type": "GroupControl",
+          "box": [
+            0,
+            117,
+            108,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea.qt_scrollarea_viewport",
+          "control_type": "GroupControl",
+          "box": [
+            0,
+            117,
+            108,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea.qt_scrollarea_viewport.class Ui::VerticalLayout",
+          "control_type": "GroupControl",
+          "box": [
+            0,
+            117,
+            108,
+            905
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Chat Folders",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea.qt_scrollarea_viewport.class Ui::VerticalLayout.class Window::`anonymous namespace'::TabListLayout",
+          "control_type": "ListControl",
+          "box": [
+            0,
+            117,
+            108,
+            812
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "All chats (378 unread chats)",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea.qt_scrollarea_viewport.class Ui::VerticalLayout.class Window::`anonymous namespace'::TabListLayout.class Ui::SideBarButton",
+          "control_type": "ListItemControl",
+          "box": [
+            0,
+            117,
+            108,
+            210
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Personal (2 unread chats)",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea.qt_scrollarea_viewport.class Ui::VerticalLayout.class Window::`anonymous namespace'::TabListLayout.class Ui::SideBarButton",
+          "control_type": "ListItemControl",
+          "box": [
+            0,
+            210,
+            108,
+            303
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "File (14 unread chats)",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea.qt_scrollarea_viewport.class Ui::VerticalLayout.class Window::`anonymous namespace'::TabListLayout.class Ui::SideBarButton",
+          "control_type": "ListItemControl",
+          "box": [
+            0,
+            303,
+            108,
+            396
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channels (304 unread chats)",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea.qt_scrollarea_viewport.class Ui::VerticalLayout.class Window::`anonymous namespace'::TabListLayout.class Ui::SideBarButton",
+          "control_type": "ListItemControl",
+          "box": [
+            0,
+            396,
+            108,
+            489
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Bots (84 unread chats)",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea.qt_scrollarea_viewport.class Ui::VerticalLayout.class Window::`anonymous namespace'::TabListLayout.class Ui::SideBarButton",
+          "control_type": "ListItemControl",
+          "box": [
+            0,
+            489,
+            108,
+            582
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Data science (16 unread chats)",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea.qt_scrollarea_viewport.class Ui::VerticalLayout.class Window::`anonymous namespace'::TabListLayout.class Ui::SideBarButton",
+          "control_type": "ListItemControl",
+          "box": [
+            0,
+            582,
+            108,
+            697
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "\ud83d\udcda DevPack (15 unread chats)",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea.qt_scrollarea_viewport.class Ui::VerticalLayout.class Window::`anonymous namespace'::TabListLayout.class Ui::SideBarButton",
+          "control_type": "ListItemControl",
+          "box": [
+            0,
+            697,
+            108,
+            812
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Edit",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea.qt_scrollarea_viewport.class Ui::VerticalLayout.class Ui::SideBarButton",
+          "control_type": "ButtonControl",
+          "box": [
+            0,
+            812,
+            108,
+            905
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget",
+          "control_type": "GroupControl",
+          "box": [
+            108,
+            36,
+            1920,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class HistoryWidget",
+          "control_type": "GroupControl",
+          "box": [
+            498,
+            36,
+            1920,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget",
+          "control_type": "GroupControl",
+          "box": [
+            108,
+            36,
+            498,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::RpWidget",
+          "control_type": "GroupControl",
+          "box": [
+            108,
+            36,
+            498,
+            117
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Search",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::RpWidget.class Ui::IconButton",
+          "control_type": "ButtonControl",
+          "box": [
+            48,
+            46,
+            108,
+            106
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Search",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::RpWidget.class Ui::InputField",
+          "control_type": "EditControl",
+          "box": [
+            124,
+            50,
+            482,
+            102
+          ],
+          "enabled": true,
+          "is_editable": true
+        },
+        {
+          "name": "Search",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::RpWidget.class Ui::InputField.class Ui::InputField::Inner",
+          "control_type": "EditControl",
+          "box": [
+            142,
+            62,
+            437,
+            95
+          ],
+          "enabled": true,
+          "is_editable": true
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::RpWidget.class Ui::InputField.class Ui::InputField::Inner.qt_scrollarea_viewport",
+          "control_type": "GroupControl",
+          "box": [
+            142,
+            62,
+            437,
+            95
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll",
+          "control_type": "GroupControl",
+          "box": [
+            108,
+            117,
+            498,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout",
+          "control_type": "GroupControl",
+          "box": [
+            108,
+            -9150,
+            498,
+            96612
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Chats",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListControl",
+          "box": [
+            108,
+            -9150,
+            498,
+            96612
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Folder Archived chats",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -9150,
+            498,
+            -9057
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, Arsi University \u12a0\u122d\u1232 \u12e9\u1295\u1268\u122d\u1232\u1272, Pinned, https://www.facebook.com/100064748293256/posts/1592332856268309/?app=fbl, Reactions: \u2764 3, Received, 12/3/2026 at 5:02 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -9057,
+            498,
+            -8964
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Bot, Greencoin \ud83d\udd0b\ud83c\udf40, Muted, Pinned, Seen, @dagmawibabi, 2/20/2026 at 4:12 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -8964,
+            498,
+            -8871
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, UDEMY FREE \ufe0f| Coursevania, Muted, Pinned, 1067 new messages, Photo, \u200e\u2068\\[NEW\\] GPM-b\u2122 Certification -- Exam Preparation 2026\n\nFREE - 98 Enrolls Left\n\nPrepare for ..., Received, at 11:10 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -8871,
+            498,
+            -8778
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, \ud835\udcb5\ud835\udcce\ud835\udcc1\ud835\udcb6\ud835\udcc7\ud835\udcb6, Muted, 118 new messages, Photo, \u200e\u2068\ud83d\udea8 VIP CONTENT LOCKED \ud83d\udea8\n\ud83d\udd10 Unlock Now\n\ud83d\udccc High-Value Ticket Inside\n\n\u26a1 Full Access After Unl..., Reactions: \u2764, Received, at 11:15 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -8778,
+            498,
+            -8685
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, Afriwork (Freelance Ethiopia), Muted, 621 new messages, Job Title: store keeper\n\nJob Type: On-site - Permanent (Full-time)\n\nWork Location: Addis Ababa, Ethi..., Received, at 11:15 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -8685,
+            498,
+            -8592
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, Udemy Course, Muted, 30662 new messages, Photo, \u200e\u2068F5 Certified! Administrator, BIG-IP - Exam Preparation 2026\n\nFREE - 97 Enrolls Left\n\nPrepar..., Received, at 11:15 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -8592,
+            498,
+            -8499
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, BUSINESS TIPS 102, Muted, 1693 new messages, FORBES: Microsoft Warns That AI Agents Are Creating Their Own Private 'Neuralese' Language and May B..., Received, at 11:15 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -8499,
+            498,
+            -8406
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, ICON \ud835\udd4b\ud835\udd4d, Muted, 37 new messages, \u200dThe Exit State\n\nMOVIE \u2022 2026 \u2022 1H 32M\n\u25cf N/A | Horror, Thriller\n\u25cf In the not-too-distant future, a g..., Received, at 11:15 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -8406,
+            498,
+            -8313
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, Front End World, Muted, 347 new messages, Photo, \u200e\u2068CSS timeline-scope: One Scroll, Multiple Carousels\n\nWhen an element tracks a timeline, like..., Received, at 11:15 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -8313,
+            498,
+            -8220
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, EL SHAMAL \ud83c\uddf0\ud83c\uddfc, Muted, 182 new messages, \ud83d\udc46, Received, at 11:13 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -8220,
+            498,
+            -8127
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, KAHLIL PREMIUM, Muted, 2 new messages, Photo, \u200e\u2068Guys please \u12a5\u12e8\u1308\u1263\u127d\u1201 \u12ed\u1204\u1295 \u12a0\u12ab\u12cd\u1295\u1275 Report \u12a0\u12f5\u122d\u1309\u1275 \u12e8\u1294\u1295 \u126a\u12f5\u12ee\u12ce\u127d Post \u12a5\u12eb\u12f0\u1228\u1309 \u1290\u12cd\ud83d\udc47\n\nhttps://www.tiktok.com..., Reactions: \u2764, Received, at 11:13 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -8127,
+            498,
+            -8034
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, \u0432 IT \u0438 \u0432\u044b\u0439\u0442\u0438, Muted, 1153 new messages, Video, \u200e\u2068\u0413\u0435\u043d\u0438\u0439 \u0437\u0430\u043f\u0443\u0441\u0442\u0438\u043b iOS \u043d\u0430 \u0442\u0435\u043b\u0435\u0444\u043e\u043d\u0435\u2026 \u0432 GTA VI. \u041c\u043e\u0434\u0434\u0435\u0440 \u0443\u0442\u0432\u0435\u0440\u0436\u0434\u0430\u0435\u0442, \u0447\u0442\u043e \u0442\u0435\u043f\u0435\u0440\u044c \u043e\u043d \u043c\u043e\u0436\u0435\u0442 \u0441\u043c\u043e\u0442\u0440\u0435\u0442\u044c \u0432..., Received, at 11:13 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -8034,
+            498,
+            -7941
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, Improve Your English\ud83c\udf19, Muted, 155 new messages, Video, \u200e\u2068How many of these playground games can you name in English? \ud83c\udfc3\n\nWords like leapfrog, hopsco..., Reactions: \ud83e\udd70 4, \ud83d\ude18, \u2764 4, \ud83d\udc4d, \ud83e\udd1d, Received, at 11:11 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -7941,
+            498,
+            -7848
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, \ud835\uddd6\ud835\uddff\ud835\ude06\ud835\uddfd\ud835\ude01\ud835\uddfc \ud835\uddd4\ud835\uddf6\ud835\uddff\ud835\uddf1\ud835\uddff\ud835\uddfc\ud835\uddfd \ud835\uddd5\ud835\uddd7 \ud83d\udc51, Muted, 922 new messages, \u09b8\u09ac\u09be\u0987 \u09b8\u09be\u09aa\u09cb\u09b0\u09cd\u099f\u09c7 \u09ae\u09c7\u09b8\u09c7\u099c \u0995\u09b0\u09c7\u09a8 \u09a4\u09be\u09b9\u09b2\u09c7 \u09b0\u09bf\u09aa\u09cd\u09b2\u09be\u0987 \u09aa\u09be\u09ac\u09c7\u09a8, Reactions: \ud83d\udc4d, Received, at 11:11 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -7848,
+            498,
+            -7755
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Group, Unity Game Developers, Muted, 63 new messages, RootPaws: \ud83d\udc7d\ud83d\udc7dGoogle ads and promotions.\nSEO RANKING (pro\ud83d\udc7a \nBlackHat)\nCrypto leads and recovery sale. \n\nWebsi..., Received, at 11:07 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -7755,
+            498,
+            -7662
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, Science in telegram, Muted, 33 new messages, Photo, \u200e\u2068\ud83d\udd2c Tiny chip turns one laser color into three new ones\n\nResearchers at the Joint Quantum In..., Received, at 11:03 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -7662,
+            498,
+            -7569
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, Photo Shot, Muted, 1503 new messages, Photo, \u200e\u2068\ud83d\udce2 Advertising in this channel\n\nYou can place an ad via Telega\u2024io. It takes just a few minu..., Received, at 11:03 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -7569,
+            498,
+            -7476
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Group, Github Student Developer Pack, Muted, 282 new messages, \ud835\udd6e\ud835\udd86\ud835\udd95\ud835\udd97\ud835\udd8e\ud835\udd88\ud835\udd94\ud835\udd97\ud835\udd93: \ud83d\udccc\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\u2604\ufe0f\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udccc Table\nQuote \ud83d\udd17AND MANY MORE PRODUCT SUPER CHEAP PRICE IN B0T\n\ud83d\ude33\u2714\ufe0f \u2764..., Received, at 11:00 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -7476,
+            498,
+            -7383
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, \u12e8\u129b Space - Ask Anything Ethiopia, Muted, 278 new messages, #education #relationships\n\nAnyone who  have taken a written exam for junior programmer at Abay Bank ..., Received, at 11:00 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -7383,
+            498,
+            -7290
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, Proxy MTProto, Muted, 898 new messages, Server: Unknown\nPort: 4515\nSecret: eee9a4f23b1d768c04a8d7f39120ca5b6e626973636f7474692e79656b74616e6..., Received, at 11:00 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -7290,
+            498,
+            -7197
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, Startups & Ventures, Verified, Muted, 24 new messages, Photo, \u200e\u2068\ud83d\udc41\ufe0f $1 Salary: Nvidia Cuts Huang's Pay\n\nJensen Huang's salary at Nvidia drops to $1 a year ..., Received, at 10:50 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -7197,
+            498,
+            -7104
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, The BEST job\ud83d\udcb0, Muted, 296 new messages, Photo, \u200e\u2068\u2714\ufe0f Change yourself \u2014 and your life will change too\n\n\u267e\ufe0f On the way to your goals, there will..., Received, at 10:49 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -7104,
+            498,
+            -7011
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, Codecademy | \u041f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435, Muted, 24 new messages, Photo, \u200e\u2068\ud83e\udd16 \u041f\u043e\u043b\u043d\u044b\u0439 roadmap \u043f\u043e \u0438\u0441\u043a\u0443\u0441\u0441\u0442\u0432\u0435\u043d\u043d\u043e\u043c\u0443 \u0438\u043d\u0442\u0435\u043b\u043b\u0435\u043a\u0442\u0443 2026\n\n\u041f\u043e\u043b\u043d\u044b\u0439 roadmap \u043f\u043e \u0418\u0418 \u0437\u0430 35 \u043c\u0438\u043d\u0443\u0442: \u043e\u0442 \u0438..., Received, at 10:48 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -7011,
+            498,
+            -6918
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, \u041f\u0440\u043e\u0441\u0442\u043e\u0439 HTML | \u041f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435, Muted, 148 new messages, Photo, \u200e\u2068\ud83e\udda2 CSS Grid \u0448\u043f\u0430\u0440\u0433\u0430\u043b\u043a\u0430: \u0441\u0435\u0442\u043a\u0430 \u043a\u0430\u0440\u0442\u043e\u0447\u0435\u043a, \u043e\u0431\u043b\u0430\u0441\u0442\u0438 \u043c\u0430\u043a\u0435\u0442\u0430 \u0438 auto-fit\n\n\u0414\u0435\u043b\u0438\u043c\u0441\u044f \u0441\u0442\u0430\u0442\u044c\u0435\u0439 \u0441 \u043f\u0440\u0430\u043a\u0442\u0438\u0447..., Received, at 10:45 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -6918,
+            498,
+            -6825
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, AI Post \u2014 Artificial Intelligence, Muted, 1 new message, Photo, \u200e\u2068\u2757\ufe0fShane Legg, co-founder of Google DeepMind, raised his odds of AGI arriving before 2028 fr..., Received, at 10:42 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -6825,
+            498,
+            -6732
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, Udemy Bits, Muted, 279 new messages, Photo, \u200e\u2068Foundations of Coding: Practice Tests for 9th-10th Graders | Udemy\n200 fun practice questio..., Received, at 10:34 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -6732,
+            498,
+            -6639
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, FrontEndDev, Muted, 178 new messages, Photo, \u200e\u2068Markuplint \u043f\u0440\u043e\u0432\u0435\u0440\u044f\u0435\u0442 HTML \u0438 \u0448\u0430\u0431\u043b\u043e\u043d\u044b \u043f\u043e \u043f\u0440\u0430\u0432\u0438\u043b\u0430\u043c\n\nMarkuplint \u2014 HTML-\u043b\u0438\u043d\u0442\u0435\u0440 \u0434\u043b\u044f \u0440\u0430\u0437\u043c\u0435\u0442\u043a\u0438, \u043a\u043e\u0442..., Received, at 10:30 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -6639,
+            498,
+            -6546
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Group, INSA Chess Camp, Muted, 5 new messages, CrossWalker \u271e: https://t.me/thejjlog, Received, at 10:27 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -6546,
+            498,
+            -6426
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Sifen, Muted, \ud83e\udd13, Received, at 10:23 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -6426,
+            498,
+            -6333
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, \ud83c\udf99s\u1d00\u0280\u1d04\u1d00s\u1d1b\u026a\u1d04 \u1d0d\u1d07\u1d0d\u1d07s\u2122, Muted, 2 new messages, Photo, Reactions: \ud83e\udd70, Received, at 10:21 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -6333,
+            498,
+            -6240
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, UnFiltered Humour, Muted, 92 new messages, Photo, Reactions: \ud83d\udd25, Received, at 10:21 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -6240,
+            498,
+            -6147
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Bot, Afriwork Applicant Bot, Muted, 16 new messages, Job Title: Senior Full-Stack Developer  Property & Rental Management Systems\n\nJob Type: Hybrid - Par..., Received, at 10:15 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -6147,
+            498,
+            -6054
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, Dirty humour\u2122, Muted, 210 new messages, Photo, Reactions: \ud83e\udd23, Received, at 10:13 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -6054,
+            498,
+            -5961
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, Spotify Africa, Muted, 1 new message, Photo, \u200e\u2068\ud83d\udce2 Advertising in this channel\n\nYou can place an ad via Telega\u2024io. It takes just a few minu..., Received, at 10:06 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -5961,
+            498,
+            -5868
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, President Dcoder, Muted, 94 new messages, Photo, \u200e\u2068\ud83d\uddf3 I voted for Mr. SeeFun.Dev for Best Dev Channel at the Telegram Creative Awards 2026.\n\nW..., Received, at 9:55 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -5868,
+            498,
+            -5775
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, Ethiopian Business Review, Muted, 142 new messages, Photo, \u200e\u2068\u1325\u122a \u1260\u12c8\u12f3\u1305!\n\u12ed\u12f0\u12cd\u1209\u1364 \u12e8\u1325\u122a\u12cd\u1295 \u12c8\u132a \u12c8\u12f3\u1305\u12ce \u12ed\u1238\u134d\u1293\u120d!\n\n\u12e8\u12a0\u12e8\u122d \u1230\u12d3\u1275 \u1296\u122e\u1295\u121d \u1206\u1290 \u1233\u12ed\u1296\u1228\u1295 \u1260\u12a0\u12f2\u1231 \u201c\u1325\u122a \u1260\u12c8\u12f3\u1305\u201d (Pay for Me) \u12a0\u1308\u120d..., Received, at 9:54 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -5775,
+            498,
+            -5682
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, Mint Business News - Official Channel, Verified, Muted, 294 new messages, #MintMarkets | Trident shares jumped as much as 13.2%, extending a four-session rally after the comp..., Received, at 9:51 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -5682,
+            498,
+            -5589
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, Python Courses & Resources, Muted, 35 new messages, Photo, \u200e\u2068All 14 lectures of the \"Principles of Deep Representation Learning\" course are now availabl..., Received, at 9:48 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -5589,
+            498,
+            -5496
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, ATC NEWS, Muted, 278 new messages, Photo, \u200e\u2068\u12e8\u1324\u1293 \u1263\u1208\u1219\u12eb\u12ce\u127d \u12e8\u1265\u1243\u1275 \u121d\u12d8\u1293 \u1348\u1270\u1293!\n\n\u1260\u1273\u1205\u1233\u1235 2019 \u12d3.\u121d \u1260\u1324\u1293 \u121a\u1292\u1235\u1274\u122d \u12e8\u121a\u1230\u1320\u12cd\u1295 \u12e8\u1265\u1243\u1275 \u121d\u12d8\u1293 \u1348\u1270\u1293 \u1208\u1218\u12cd\u1230\u12f5 \u1235\u121b\u127d\u1201\u1295 \u12a8\u134b\u12ed\u12f3 \u1241\u1325\u122d..., Received, at 9:46 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -5496,
+            498,
+            -5403
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, Addis AI, Muted, 4 new messages, Photo, \u200e\u2068There is a quiet magic in hearing your own language under a new sky.\n\nThe rhythms of home, ..., Reactions: \u2764, Received, at 9:46 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -5403,
+            498,
+            -5310
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, Coursera Courses Free, 207 new messages, Photo, \u200e\u2068Rajgir Hot Springs \u2014 Brahmakund and Buddhist-Hindu Heritage\n\nDiscover the spiritual signifi..., Received, at 9:30 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -5310,
+            498,
+            -5217
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, Eduonix Courses Free, Muted, 130 new messages, Photo, \u200e\u2068Rajgir Hot Springs \u2014 Brahmakund and Buddhist-Hindu Heritage\n\nDiscover the spiritual signifi..., Received, at 9:30 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -5217,
+            498,
+            -5124
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, Kana Television - Ehel Wuha, Muted, 169 new messages, Photo, \u200e\u2068\ud83c\udfac \u12a5\u1205\u120d \u12cd\u1203 \u2014 \u12ad\u134d\u120d 120 \u1270\u1208\u1240\u1240! \ud83d\udd25\n\n\u25b6\ufe0f \u12a5\u12da\u1205 \u12ed\u1218\u120d\u12a8\u1271 \ud83d\udc47\nhttps://sinimabet.com/series/ehel-wuha/part-1..., Received, at 9:21 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -5124,
+            498,
+            -5031
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Group, IT 2016 Batch, Draft, Netsi: the teacher said that the assignment will cover by class activity,so don't do the assignment, Received, at 9:20 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -5031,
+            498,
+            -4911
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Crazy Facts\u2122\ud83d\udca1, Muted, 6 new messages, A match worth following\nWhich fixture has your attention this week? Join the channel and follow the ..., Received, at 9:05 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -4911,
+            498,
+            -4818
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, \u041f\u0440\u043e\u0441\u0442\u043e\u0439 JavaScript | \u041f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435, Muted, 14 new messages, Photo, \u200e\u2068#\u044e\u043c\u043e\u0440\u2069, Received, at 9:00 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -4818,
+            498,
+            -4725
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Ethio telecom, Verified, Muted, 134 new messages, Photo, \u200e\u2068One Smart Platform to Plan, Track, and Scale.\n\nOur ERP Supply Chain module unifies your \ud83d\udce6 ..., Reactions: \ud83d\udc4d, Received, at 9:00 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -4725,
+            498,
+            -4632
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Be Like Bro, Muted, 88 new messages, Photo, \u200e\u2068Profair\n\nProfair\n\n\ud83c\udfcf \ud835\udc0d\ud835\udc28.\ud835\udfcf \ud835\udc02\ud835\udc1a\ud835\udc2c\ud835\udc22\ud835\udc27\ud835\udc28 \ud835\udc12\ud835\udc29\ud835\udc28\ud835\udc2b\ud835\udc2d\ud835\udc2c\ud835\udc1b\ud835\udc28\ud835\udc28\ud835\udc24 \ud835\udc22\ud835\udc27 \ud835\udc08\ud835\udc27\ud835\udc1d\ud835\udc22\ud835\udc1a \ud83c\udfb0 \ud835\udc02\ud835\udc1a\ud835\udc2c\ud835\udc22\ufffd..., Received, at 9:00 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -4632,
+            498,
+            -4539
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Science and facts, Muted, 113 new messages, Video, \u200e\u2068Here\u2019s a look at what passengers would see on a 1,330 km/h supersonic train in Japan.\n\nScie..., Received, at 8:59 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -4539,
+            498,
+            -4446
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Blum: All Crypto \u2013 One App, Verified, Muted, 53 new messages, \ud83c\udd95 Majority voted New. Here\u2019s what to look for.\n\nNew is where freshly launched tokens show up on Mem..., Received, at 8:39 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -4446,
+            498,
+            -4353
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Bot, kobra kai seriali\ud83c\uddfa\ud83c\uddff bot | wednesdey 3-fasl, Muted, 4 new messages, \ud83d\udcb8 INSTAGRAM ORQALI PUL ISHLASHNI XOHLAYSIZMI?\n\nSizga oddiy va qulay onlayn ish taklif qilamiz! \ud83d\udcf1\n\n..., Received, at 8:26 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -4353,
+            498,
+            -4260
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Dagmawi Babi \ud83c\uddea\ud83c\uddf9, Muted, 19 new messages, The need for an always-on local AI server at home \ud83d\ude13, Reactions: \ud83d\ude01 2, Received, at 8:05 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -4260,
+            498,
+            -4167
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, TradingGain - Crypto Signals, Muted, 349 new messages, Photo, \u200e\u2068\ud83d\udd25 WWFC 26 is officially LIVE! \ud83d\udd25\n\nThe competition has started, and the race for the 5,000,..., Reactions: \u2764 2, \ud83d\udd25, \ud83e\udd70, Received, at 7:21 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -4167,
+            498,
+            -4074
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Group, Neural Nets Chat, Muted, 4 new messages",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -4074,
+            498,
+            -3981
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Photoshop Tutorial, Muted, 11 new messages, Photo, \u200e\u2068\ud83d\udd35#Intermediate_level\n\ud83d\udd34Credit: PiXimperfect\n\n\ud83c\udd95Tutorial Link\n\n\ud83d\udcf1Photoshop\n\ud83d\udc7eSpecial ADS\u2069, Received, at 6:15 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -3981,
+            498,
+            -3888
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, EarnCraft, Muted, 53 new messages, \ud83c\udf81 Here\u2019s your daily gift code:\nFYVBYE(tap to claim)\n\n\nJust a little bonus to keep you going.\nCome b..., Reactions: \u2764 2, \ud83d\ude01, \ud83e\udd74, Received, at 6:00 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -3888,
+            498,
+            -3795
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, 3D Model for you!, Muted, 236 new messages, NOVA BED - 3D Model.zip, Received, at 4:29 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -3795,
+            498,
+            -3702
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Bot, ID Bot [Channel, Group, User & Bot ] | UserInfoBot | My ID Bot, Muted, 38 new messages, Photo, \u200e\u2068\ud83c\udf81 Claim Your Free 40$+ USDT Now\n\n\ud83d\udc49 Join Now: https://t.me/ChristmasWishFestivalBot/app?st..., Received, at 4:20 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -3702,
+            498,
+            -3609
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Bot, Amharic Translation Bot, Muted, Draft, 36 new messages, Photo, \u200e\u2068\ud83c\udf81 Claim Your Free 40$+ USDT Now\n\n\ud83d\udc49 Join Now: https://t.me/ChristmasWishFestivalBot/app?st..., Received, at 4:20 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -3609,
+            498,
+            -3516
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Investment kingyru \ud83d\udc8e, Muted, 230 new messages, \u0412\u0441\u0435 \u0431\u043e\u043b\u044c\u0448\u0435 \u0438 \u0431\u043e\u043b\u044c\u0448\u0435 \u0443\u0437\u043d\u0430\u044e \u043b\u044e\u0434\u0435\u0439, \u043a\u043e\u0442\u043e\u0440\u044b\u0435 \u043a\u0443\u043f\u0438\u043b\u0438 GRAM \u043f\u043e $7. \n\n\u0423 \u043c\u0435\u043d\u044f \u043d\u0435 \u0445\u0432\u0430\u0442\u0430\u0435\u0442 \u0441\u043e\u0447\u0443\u0432\u0441\u0442\u0432\u0438\u044f \u043a \u043d\u0438\u043c\u2026, Reactions: star 2, \ud83d\udc40 12, \ud83e\udd23 7, \u2764 3, \ud83d\udca9 3, \ud83e\udd13, \ud83e\udee1, Received, at 1:46 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -3516,
+            498,
+            -3423
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Ethio Exit Exam and COC Exam Materials, Muted, 114 new messages, Photo, \u200e\u2068\u12e8\u1324\u1293 \u1263\u1208\u1219\u12eb\u12ce\u127d \u12e8\u1265\u1243\u1275 \u121d\u12d8\u1293 \u1348\u1270\u1293!\n\n\u1260\u1273\u1205\u1233\u1235 2019 \u12d3.\u121d \u1260\u1324\u1293 \u121a\u1292\u1235\u1274\u122d \u12e8\u121a\u1230\u1320\u12cd\u1295 \u12e8\u1265\u1243\u1275 \u121d\u12d8\u1293 \u1348\u1270\u1293 \u1208\u1218\u12cd\u1230\u12f5 \u1235\u121b\u127d\u1201\u1295 \u12a8\u134b\u12ed\u12f3 \u1241\u1325\u122d..., Received, at 1:29 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -3423,
+            498,
+            -3330
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, TIKVAH-ETHIOPIA, Muted, 43 new messages, Photo, \u200e\u2068\ud83d\udeab \n\n\" \u1205\u130b\u12ca \u1295\u130d\u12f5 \u1348\u1243\u12f5 \u12eb\u120b\u1278\u12cd\u121d \u1262\u1206\u1291 \u1275\u121d\u1205\u122d\u1275 \u1264\u1275 \u12a0\u12ab\u1263\u1262 \u1218\u1206\u1293\u1278\u12cd \u127d\u130d\u122d \u1235\u1208\u121a\u1206\u1295 \u12d8\u122d\u134d \u12a5\u1295\u12f2\u1240\u12ed\u1229\u1293 \u1218\u121b\u122d \u121b\u1235\u1270\u121b\u1229\u1295 \u12e8\u121b\u12eb\u12cd\u12a9 \u12a5\u1295\u12f2..., Received, at 12:35 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -3330,
+            498,
+            -3237
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Data Analytics, Muted, 266 new messages, \ud83d\ude80 Essential Tools Every Data Analyst Should Know\n\nIf you're starting your journey as a Data Analyst..., Reactions: \u2764 8, \ud83d\ude01, \ud83d\udc4c, Received, at 12:13 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -3237,
+            498,
+            -3144
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Agentic AI Coding: Claude, Gemini, Codex, OpenCode, Muted, 4 new messages, Stop fighting account bans, regional card blocks & nerfed API proxies for Claude Code.\n\nPureIDE Clou..., Received, at 12:00 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -3144,
+            498,
+            -3051
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, \u15e9+ \u12a0\u12ab\u12f3\u121a, Muted, 25 new messages, Arsenalian \u1270\u1299 \u1208\u1324\u1293 \u1325\u1229 \u1290\u12cd\u1362 \ud83d\ude02\ud83d\ude02\ud83d\ude02\n@via exambankfreshman, Reactions: \ud83e\udd23 5, Received, yesterday at 11:51 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -3051,
+            498,
+            -2958
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, TV Shows Bot \ud83c\udfac, Muted, 9 new messages, Photo, \u200e\u2068The visuals of \u2018BEYOND THE SPIDER-VERSE\u2019.\n\nIn theaters on June 18, 2027.\u2069, Received, yesterday at 11:50 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -2958,
+            498,
+            -2865
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Coding Free Books | Python | AI, Muted, 21 new messages, \ud83d\udcbb Programming A\u2013Z: Essential Concepts Every Developer Should Know\n\n\ud83d\udd39 A \u2014 Algorithm \u279c Step-by-step ..., Reactions: \u2764 2, Received, yesterday at 11:39 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -2865,
+            498,
+            -2772
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Programming Resources | Python | Javascript | Artificial Intelligence Updates | Computer Science Courses | AI Books, Muted, 17 new messages, Photo, \u200e\u2068Lol \ud83d\ude02\u2069, Reactions: \ud83d\ude01 5, Received, yesterday at 11:37 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -2772,
+            498,
+            -2679
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Coding Interview Resources, Muted, 29 new messages, Photo, Received, yesterday at 11:37 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -2679,
+            498,
+            -2586
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Facts Funny But True, Muted, 2 new messages, \u26a0\ufe0f Best of scientific channels onTelegram\n\ud83d\udc49 @EnglishLearn\n---------, Received, yesterday at 11:36 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -2586,
+            498,
+            -2493
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Advanced English Skills, Muted, 594 new messages, \u26a0\ufe0f Best of scientific channels onTelegram\n\ud83d\udc49 @EnglishLearn\n---------, Received, yesterday at 11:36 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -2493,
+            498,
+            -2400
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, INSIDER USA | News, Muted, 165 new messages, Photo, \u200e\u2068\ud83c\uddfa\ud83c\udde6 Ukraine, US and Europe Align on Peace Talk Positions\n\nUkraine, the United States and e..., Reactions: \u2764 2, \ud83e\udd14 2, \ud83e\udd2f, \ud83d\udc68\u200d\ud83d\udcbb, Received, yesterday at 11:27 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -2400,
+            498,
+            -2307
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, INSIDER | News | Politics | USA, Muted, 89 new messages, Photo, \u200e\u2068\ud83c\udfe6 Fed Raises Rates to 4.25% Despite Trump's Demands for Cuts\n\nThe Federal Reserve voted un..., Reactions: \u2764 2, \ud83d\udd25 2, \ud83d\udc4d, Received, yesterday at 11:18 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -2307,
+            498,
+            -2214
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Saved Messages, miki, Video, \u200e\u2068\ud83c\udfac Enjoy the show, miki!\n\n\ud83d\udccc The Matrix (1999) \u2022 720p\n\nNo signup. No ads. Just pure cinema...., Received, yesterday at 10:22 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -2214,
+            498,
+            -2121
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Bot, CinemagicHD.ch - Free Movies to Download | Watch | 4K, Muted, File has been deleted.\n\nClick below to get your file \ud83d\udc47, Received, yesterday at 10:21 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -2121,
+            498,
+            -2028
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Bot, Cinemagic HD\ud83c\udfac | BOT - English Movies | Series | Downloader \ud83d\udce5, Muted, Seen, /start, Reactions: \ud83c\udf89, yesterday at 10:21 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -2028,
+            498,
+            -1935
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Buzz \ud83d\udcac Quotes, Muted, 89 new messages, Photo, \u200e\u2068Buzz \ud83d\udcac Quotes\u2069, Reactions: \u2764 11, \ud83d\udc4d 2, \u26a1, \ud83d\ude07, Received, yesterday at 10:20 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -1935,
+            498,
+            -1842
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Group, GC 2019 / 2027, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -1842,
+            498,
+            -1749
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, CSEC ASTU, Muted, 13 new messages, Photo, Received, yesterday at 10:01 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -1749,
+            498,
+            -1656
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Interesting facts, Muted, 183 new messages, Video, \u200e\u2068\ud83d\ude9c  We need rides like this. If you happen to have a tractor and a rubber tire, you know wh..., Reactions: \ud83e\udd70 3, \ud83d\ude10 2, \ud83d\udc4d, \ud83d\ude01, Received, yesterday at 9:57 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -1656,
+            498,
+            -1563
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, \u12a8\u121d\u122d\u1326\u127d_\u121b\u1205\u12f0\u122d\u2122 \ud83c\udfa7, Muted, 28 new messages, Photo, \u200e\u2068\u2764\ufe0f\u200d\ud83d\udd25\ud83d\udc94\u2764\ufe0f\u200d\ud83d\udd25\ud83d\udc94\u2764\ufe0f\u200d\ud83d\udd25\ud83d\udc94\n   \n         \u2764\ufe0f\u200d\ud83d\udd25 \u1240\u1320\u122e \ud83d\ude01\n\n\u12a0\u1295\u1308\u129b\u129d \u1235\u120d\u123d \u12f0\u1235 \u12ed\u1208\u129b\u120d \u12eb\u120d\u123d\u12cd\n\u12e8\u1275 \u12ed\u123b\u120b\u120d \u1235\u120d\u123d \u1266\u1273 \u12eb\u120d\u1218\u122d..., Reactions: \ud83e\udd23 27, \ud83d\udc40 3, \ud83d\udc4d 2, \u2764, \ud83d\udd25, \ud83e\udd14, Received, yesterday at 9:56 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -1563,
+            498,
+            -1470
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Ethiopian Business Daily, Muted, 120 new messages, Photo, \u200e\u2068\ud83d\udcac \u12e8\u1218\u1328\u1228\u123b \u121b\u1235\u1320\u1295\u1240\u1242\u12eb \u1270\u1230\u1325\u1277\u120d!\n\n\u12e8\u12a0\u12f2\u1235 \u12a0\u1260\u1263 \u12a8\u1270\u121b \u12a0\u1235\u1270\u12f3\u12f0\u122d \u12e8\u130d\u1295\u1263\u1273 \u1348\u1243\u12f5\u1293 \u1241\u1325\u1325\u122d \u1263\u1208\u1225\u120d\u1323\u1295\u1363 \u1260\u12a8\u1270\u121b \u12a0\u1235\u1270\u12f3\u12f0\u1229 \u12cd\u1233\u1294 \u12a5\u1295\u12f2\u1201\u121d ..., Reactions: \u2764 2, \ud83d\udc4d 2, Received, yesterday at 9:49 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -1470,
+            498,
+            -1377
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, ALX Ethiopia, Muted, 48 new messages, Video, \u200e\u2068What if every handmade Ethiopian craft carried its artisan\u2019s story and reached global buyer..., Received, yesterday at 9:40 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -1377,
+            498,
+            -1284
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Luna's pathway\ud83e\udd17, Muted, 54 new messages, Voice message, \u200e\u2068W \ud83d\udd25@birhan_nega\u2069, Reactions: \u2764 28, \ud83d\udd25 7, \ud83d\udd4a 4, \u2764\u200d\ud83d\udd25 2, \ud83d\ude01 2, \ud83e\udd1d, Received, yesterday at 9:34 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -1284,
+            498,
+            -1191
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, \ud83d\udc9b \u12e8 \u1218\u12dd\u1219\u122d \u130d\u1325\u121e\u127d \ud83d\udc9b, Muted, 51 new messages, Photo, \u200e\u2068\u2b50\ufe0f GobezBid \u12db\u122c\u121d \u12a0\u1238\u1293\u134a\u12ce\u127d\u1295 \u12a5\u12eb\u1295\u1260\u1238\u1260\u1238 \u12ed\u1308\u129b\u120d:: \u12d8\u1218\u1293\u12ca \u1235\u121b\u122d\u1275 \u1235\u120d\u12ae\u127d\u1295\u1363 \u12a4\u120c\u12ad\u1275\u122e\u1292\u12ad\u1235 \u12a5\u1293 \u1275\u120b\u120d\u1245 \u123d\u120d\u121b\u1276\u127d\u1295 \u12a5\u122d\u1235\u12ce\u1295 \u12a5\u12e8\u1320\u1260\u1241..., Reactions: \u2764 5, \ud83d\udc4d, Received, yesterday at 9:16 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -1191,
+            498,
+            -1098
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "... -, Muted, Not seen, 87323234 (1).jpg, yesterday at 9:15 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -1098,
+            498,
+            -1005
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Inspiration Attitude, Muted, 114 new messages, Photo, \u200e\u2068The amount of good things in your life depends on your ability to notice them.\n\nInspiration..., Reactions: \u2764 33, \ud83d\udcaf 12, \u2764\u200d\ud83d\udd25 5, \ud83d\udc4d 5, \ud83d\udd25 2, \ud83e\udd70, \ud83d\udc4f, \ud83d\ude01, Received, yesterday at 8:42 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -1005,
+            498,
+            -912
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Wholesome Memes \u2122, Muted, 18 new messages, Photo, \u200e\u2068@Wholesome_Meme_TM\u2705\ufe0f\u2069, Reactions: \ud83e\udd23 75, \u2764 12, \ud83d\ude01 12, \ud83d\udc4d 5, Received, yesterday at 8:41 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -912,
+            498,
+            -819
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Game Dev Learning Platform, Muted, 826 new messages, New asset\nCasino SFX \u2013 Sound Effects for Casino & Slot Games\n20 pts \u00b7 v1.0 \u00b7 cplomedia\nOpen on GameP..., Received, yesterday at 8:36 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -819,
+            498,
+            -726
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, TV Series Bot \ud83d\udcfa, Muted, 112 new messages, Photo, Received, yesterday at 8:16 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -726,
+            498,
+            -633
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Kuma., Muted, Admin assgnment -SNA.docx, Received, yesterday at 8:04 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -633,
+            498,
+            -540
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Abiy Ahmed Ali \ud83c\uddea\ud83c\uddf9, Verified, Muted, 110 new messages, Video, \u200e\u2068Ethiopia and Mozambique Strengthen Economic Ties Through Trade, Investment and African Soli..., Received, yesterday at 8:01 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -540,
+            498,
+            -447
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Ethiopian Artificial Intelligence Institute, Verified, Muted, Photo, \u200e\u2068\u12a4\u1295\u126a\u12f2\u12eb\u1363 \u121b\u12ed\u12ad\u122e\u1236\u134d\u1275\u1293 \u12a6\u1355\u1295\u12a4\u12a0\u12ed \u12e8\u12a4\u12a0\u12ed \u12a4\u1300\u1295\u1276\u127d\u1295 \u1260\u12a0\u1295\u12f5 \u120b\u12ed \u1208\u121b\u1220\u122b\u1275 \u1270\u1235\u121b\u1219\n\n\u12e8\u1274\u12ad\u1296\u120e\u1302 \u130d\u12d9\u134d \u12a9\u1263\u1295\u12eb\u12ce\u127d \u12a4\u1295\u126a\u12f2\u12eb\u1363 \u121b\u12ed\u12ad\u122e\u1236\u134d\u1275\u1293 \u12a6\u1355..., Reactions: \ud83d\udc4d 2, \ud83d\udd25, Received, yesterday at 8:00 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -447,
+            498,
+            -354
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, CEX.IO's Official Community Channel, Verified, Muted, 111 new messages, Photo, \u200e\u2068If no Bullcember, then what \u2753\u2069, Reactions: star, \u2764 19, \ud83d\udcaf 6, \ud83d\ude31, Received, yesterday at 7:54 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -354,
+            498,
+            -261
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, \u1200\u1260\u123b\u1295 memes\u2122\ud83c\uddea\ud83c\uddf9, 17 new messages, Photo, \u200e\u2068@habeshan_memes\u2069, Reactions: \ud83d\ude01 224, \ud83d\ude22 14, \u2764 13, \ud83d\udc4d 5, Received, yesterday at 7:43 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -261,
+            498,
+            -168
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, GameDev - Unreal Engine, Unity, Muted, 468 new messages, KitBash3D - AtomPunk.zip, Received, yesterday at 7:42 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -168,
+            498,
+            -75
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Old English Movies, Muted, 71 new messages, White Men Cant Jump 2023 @Films_433 (Telegram).mkv, \u200e\u2068@Films_433\n@Films_433\u2069, Received, yesterday at 7:40 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            -75,
+            498,
+            18
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Design ZIP, Muted, 49 new messages, Photo, \u200e\u2068\u042f\u0440\u043a\u0438\u0435 \u0432\u0430\u043a\u0430\u043d\u0441\u0438\u0438, \u043a\u043e\u0442\u043e\u0440\u044b\u0435 \u0442\u0435\u0431\u0435 \u0431\u0443\u0434\u0443\u0442 \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u044b:\n\n\u0412\u0435\u0431-\u0434\u0438\u0437\u0430\u0439\u043d\u0435\u0440 (\u0417\u041f \u0434\u043e 200.000\u0440) \u2014 \u0441\u0432\u043e\u0431\u043e\u0434\u043d\u044b\u0439 \u0433\u0440\u0430..., Received, yesterday at 7:15 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            18,
+            498,
+            111
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Shutterstock Self Service\u1b44\ud80c\udd53, Muted, 1 new message, Photo, \u200e\u2068T\u00fcrkiye ve d\u00fcnyadan g\u00fcncel haberler.\n\n\ud83d\udfe2 Haber \ud83d\udd34 Spor \ud83d\udfe3 Magazin\n\ud83d\udfe0 Ekonomi \ud83d\udd35 Teknoloji \ufffd..., Received, yesterday at 7:09 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            111,
+            498,
+            204
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, INSA - \u12e8\u12a2\u1295\u134e\u122d\u121c\u123d\u1295 \u1218\u1228\u1265 \u12f0\u1205\u1295\u1290\u1275 \u12a0\u1235\u1270\u12f3\u12f0\u122d - INSA, Muted, 74 new messages, Photo, Received, yesterday at 7:08 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            204,
+            498,
+            297
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, 3D Printing *Adult* STL, Muted, 787 new messages, Shadaloo Studios - Storm nsfw.7z, \u200e\u2068https://t.me/AdultFreeSTL\u2069, Reactions: \u2764, Received, yesterday at 7:05 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            297,
+            498,
+            390
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Cinemagic HD\ud83c\udfac - English Movies | Series \ud83c\udf7f, Muted, 40 new messages, Video, \u200e\u2068New clip from \"Avengers: Doomsday\" featuring the X-Men and the Avengers\n\n@Cinemagic_HD\u2069, Reactions: \ud83d\udd25 15, \ud83e\udd23 14, \ud83d\udc4d 5, \u2764 4, \ud83d\ude31, \ud83d\udd4a, \ud83d\uddff, Received, yesterday at 7:05 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            390,
+            498,
+            483
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, DESIGNRIP, Muted, 9 new messages, GIF, \u200e\u2068Friendly animals illustrations for Apps and Web\n\n24 Illustrations \u2013 This collection of animal..., Received, yesterday at 7:00 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            483,
+            498,
+            576
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, ChangeNOW Announcements, Muted, 295 new messages, Photo, \u200e\u2068Despite the market panic, certain assets saw a surge in swap activity.\n\nOur internal transa..., Received, yesterday at 7:00 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            576,
+            498,
+            669
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Bot, \u041b\u0438\u0447\u043d\u044b\u0439 \u041f\u0441\u0438\u0445\u043e\u043b\u043e\u0433, Muted, 2 new messages, Photo, \u200e\u2068\u0412 Telegram \u043f\u043e\u044f\u0432\u0438\u043b\u043e\u0441\u044c \u043b\u0438\u0446\u0435\u043d\u0437\u0438\u043e\u043d\u043d\u043e\u0435 \u043a\u0430\u0437\u0438\u043d\u043e\n\n\u041f\u0440\u043e\u0431\u0443\u0439\u0442\u0435: @TonPlay\u2069, Received, yesterday at 6:33 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            669,
+            498,
+            762
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Safaricom Ethiopia PLC, Verified, Muted, 7 new messages, Photo, \u200e\u2068\u12a5\u12eb\u1295\u12f3\u1295\u12f1 \u1325\u122a \u12ed\u1260\u120d\u1325 \u12eb\u1240\u122b\u122d\u1260\u1293\u120d\u1362\n\u1260\u1233\u134b\u122a\u12ae\u121d \u12e8\u1274\u120c \u1325\u1245\u120d \u12a807 \u12c8\u12f0 09 \u1241\u1325\u122d \u1260\u121d\u127e\u1275 \u12f0\u12cd\u1208\u1295 \u12e8\u1240\u1295 \u1270\u1240\u1295 \u12f0\u1235\u1273\u127d\u1295\u1295 \u12a5\u1293\u12ab\u134d\u120d\u1362 \n#safa..., Reactions: \u2764 2, \ud83d\udc4d 2, Received, yesterday at 6:24 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            762,
+            498,
+            855
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, \u041f\u0440\u0438\u0432\u0430\u0442\u043a\u0430 \u0434\u0438\u0437\u0430\u0439\u043d\u0435\u0440\u0430, Muted, 354 new messages, Photo, \u200e\u2068\ud83c\udf9e \u041f\u0430\u0440\u0430\u043b\u043b\u0430\u043a\u0441 \u0430\u043d\u0438\u043c\u0430\u0446\u0438\u044f \u0434\u043b\u044f GTA 6\n\n\u041f\u0440\u043e\u0444\u0435\u0441\u0441\u0438\u043e\u043d\u0430\u043b\u044c\u043d\u044b\u0439 \u043f\u0440\u043e\u0446\u0435\u0441\u0441 \u0441\u043e\u0437\u0434\u0430\u043d\u0438\u044f \u043f\u0430\u0440\u0430\u043b\u043b\u0430\u043a\u0441-\u044d\u0444\u0444\u0435\u043a\u0442\u043e\u0432 \u043d\u0430 \u043f\u0440..., Reactions: \u2764 5, \ud83d\udc4d 2, \ud83d\udd25 2, Received, yesterday at 6:15 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            855,
+            498,
+            948
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Maroset, Muted, 15 new messages, Job Title: Hiring: Creative Video Editor & Graphic Designer\n\nCompany: Private Client\n\nSalary: 12,000..., Received, yesterday at 6:09 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            948,
+            498,
+            1041
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, \u12e8\u129b \u1233\u12ed\u12ae\u120e\u1302||\ud83c\uddea\ud83c\uddf9, Muted, 13 new messages, \u12e8\u1218\u1295\u1348\u1235 \u132d\u1295\u1240\u1275 \u12eb\u1208\u1263\u1278\u12cd \u1230\u12ce\u127d \u124b\u1295\u124b\u1295 \u1260\u1270\u1208\u12e8 \u1218\u1295\u1308\u12f5 \u12ed\u1320\u1240\u121b\u1209\u1362\n\n@yegnapsychology, Reactions: \ud83d\udc4d 7, \u2764, \ud83d\udcaf, Received, yesterday at 6:00 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            1041,
+            498,
+            1134
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Facts Fever | Business Mindset, Muted, 8 new messages, \ud83d\udcca DAILY TRADING INSIGHTS WITH 25X long signals - access top crypto signals from today only to enhan..., Received, yesterday at 6:00 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            1134,
+            498,
+            1227
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, CRYPTO SAGOR OFFICIAL, Muted, 74 new messages, Photo, \u200e\u2068Alhamdullilah for everything \u2763\ufe0f\ud83e\udd17\u2069, Reactions: \u2764 5, \ud83e\udd70, Received, yesterday at 5:20 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            1227,
+            498,
+            1320
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Ethiopian Ministry of Industry, \u12e8\u12a2\u1295\u12f1\u1235\u1275\u122a \u121a\u1292\u1235\u1274\u122d, Muted, 83 new messages, Photo, Received, yesterday at 5:01 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            1320,
+            498,
+            1413
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Century Mods - Android Apps Apks, Muted, 240 new messages, TeraBox_v4.30.0 Mod By ModRings.apk, \u200e\u2068\ud83d\udd25 TeraBox v4.30.0 [Premium]\n\ud83d\udcf1 Playstore : Click Here\n\n\ud83c\udff7 Mo..., Reactions: \u2764 4, \ud83d\udc4d 2, Received, yesterday at 4:31 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            1413,
+            498,
+            1506
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Textivo . English Books & AI, Muted, 14 new messages, Video, \u200e\u2068AI Video Creators & Content Generators for 2025\nby Lenncy Jeudy\n\nAI Video Creators transfor..., Reactions: \u2764 2, Received, yesterday at 4:19 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            1506,
+            498,
+            1599
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Walt News (ex. Wallet), Verified, Muted, 11 new messages, Photo, \u200e\u2068\ud83c\udfc6 Another $10,000 for inviting friends\n\nWeek one of the referral contest is over, thanks t..., Reactions: star 2, \u2764 171, \ud83d\udc4d 118, \u26a1 114, \ud83c\udf7e 89, \ud83e\udd84 83, Received, yesterday at 4:04 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            1599,
+            498,
+            1692
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, GDG Addis, Muted, 6 new messages, Photo, \u200e\u2068\ud83d\udea8 REGISTRATION IS OFFICIALLY CLOSED! \ud83d\udd12\n\nThe response has been incredible! Thank you to ev..., Reactions: \u2764 4, \ud83e\udd29 3, \ud83d\udd25 2, Received, yesterday at 3:30 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            1692,
+            498,
+            1785
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Group, AI Startup Center 2026 | Cohort II",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            1785,
+            498,
+            1878
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, GDG On Campus AASTU, Muted, 47 new messages, Photo, Received, yesterday at 3:20 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            1878,
+            498,
+            1971
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, AI memes NeuroSpark, Muted, 2 new messages, Photo, \u200e\u2068\u041b\u043e\u0432\u0456\u0442\u044c \u0456\u0434\u0435\u044e \u0434\u043b\u044f \u043f\u043e\u0434\u0430\u0440\u0443\u043d\u043a\u0443 \u0432\u0430\u0439\u0431\u043a\u043e\u0434\u0435\u0440\u0430\u043c \ud83e\udd1d\u2069, Reactions: \ud83e\udd23 13, \ud83d\udc4f 2, \ud83d\ude01 2, \u2764, \ud83c\udf4c, Received, yesterday at 2:27 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            1971,
+            498,
+            2064
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Group, ARSI University IT dept Student only, Muted, 3 new messages, New: Photo, Received, yesterday at 2:06 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            2064,
+            498,
+            2157
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Telegram Designers, Verified, Muted, 56 new messages, Video, \u200e\u2068\u26ab\ufe0f Is your Resistance Dog a good investment?\n\nNow you can check. Tap Value on any collectib..., Reactions: \ud83d\udc4d 313, \ud83d\udc4e 91, Received, yesterday at 2:05 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            2157,
+            498,
+            2250
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Midjourney/Nano Banana Prompts NeuroSpark, Muted, 66 new messages, Photo, Received, yesterday at 1:59 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            2250,
+            498,
+            2343
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Group, INSA summer Camp 2018, Muted, 3 new messages, African Chess Academy ET: Voice message, Received, yesterday at 1:50 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            2343,
+            498,
+            2463
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Senior Frontend - javascript, html, css, Muted, 70 new messages, Photo, \u200e\u2068\ud83d\udd3d \u041a\u0430\u043a\u0430\u044f \u0438\u043a\u043e\u043d\u043a\u0430 \u043b\u0443\u0447\u0448\u0435 \u0432\u0441\u0435\u0433\u043e \u0433\u043e\u0432\u043e\u0440\u0438\u0442 \u00ab\u0437\u0434\u0435\u0441\u044c \u0440\u0430\u0441\u043a\u0440\u043e\u0435\u0442\u0441\u044f \u043c\u0435\u043d\u044e\u00bb\n\n\u0410\u043a\u043a\u043e\u0440\u0434\u0435\u043e\u043d \u0432 \u043d\u0430\u0432\u0438\u0433\u0430\u0446\u0438\u0438: \u043f\u0443\u043d\u043a\u0442, ..., Received, yesterday at 1:04 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            2463,
+            498,
+            2556
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, HDTv Series, Muted, 6 new messages, Photo, \u200e\u2068NCIS\nSeason 1-24 Episode 1-8\n\nCLICK HERE \u2714\ufe0f\nNew Episode Update\u2069, Reactions: \u2764 2, Received, yesterday at 12:18 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            2556,
+            498,
+            2649
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Kamasutra | Blog about sex, Muted, 17 new messages, Video, Reactions: \u2764 15, \ud83c\udf4c 4, Received, yesterday at 12:03 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            2649,
+            498,
+            2742
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Science of SEX, Muted, 16 new messages, Video, Reactions: \u2764 8, \ud83c\udf4c 3, Received, yesterday at 12:01 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            2742,
+            498,
+            2835
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, 4_4_4 Free Internet, Muted, 5 new messages, FLEX \ud83d\udcaa (16).flex, \u200e\u2068\u26a1\ufe0f\u12a0\u1228 \u121d\u12f5\u1290\u12cd \u12a5\u12e8\u1348\u1320\u1295\u1295 \u1235\u1295\u1208\u1245 \u12a5\u12ae \u126a\u12cd \u12a5\u1293 \u122a\u12eb\u12ad\u1275 \u12ed\u1218\u1273\u1265\u129b\u120d \u12a5\u1293 \u12e8\u1348\u1320\u1290 \u12a5\u1295\u12f5\u1295\u1208\u1245 \u1320\u1245 \u1320\u1245 \u122a\u12eb\u12ad\u1275 !\n\n\ud83d\udd25 \u1264\u1270\u1230\u1265..., Received, yesterday at 11:56 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            2835,
+            498,
+            2928
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, EAII AI Startup Center, Muted, Dear Cloud Service Users,\n\u00a0\nTo strengthen the security of our cloud services, SSH and RDP access thr..., Reactions: \u2764, \ud83d\udd25, Received, yesterday at 11:52 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            2928,
+            498,
+            3021
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, AI Programming, Muted, Photo, \u200e\u2068AI will replace you.\n\nMe, who already replaced myself with Claude. \ud83d\udc80\n\n#meme\u2069, Reactions: \ud83d\udc4d 23, \ud83d\ude01 19, \ud83d\udc4c 2, Received, yesterday at 11:51 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            3021,
+            498,
+            3114
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Asmat bet\u2122\u26bd\ufe0f, Muted, 2 new messages",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            3114,
+            498,
+            3207
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Yosi, Muted, Seen, NS part 4_created.csv, yesterday at 10:41 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            3207,
+            498,
+            3300
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Group, Flutter Full Course by Angela Yu, Muted, 1 new message",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            3300,
+            498,
+            3420
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, The Art of Seduction, Muted, 17 new messages",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            3420,
+            498,
+            3513
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Data Science & Machine Learning, Muted, 22 new messages, Photo, \u200e\u2068\ud83c\udf93 \ud835\uddd9\ud835\udde5\ud835\uddd8\ud835\uddd8 \ud835\udde2\ud835\udde1\ud835\udddf\ud835\udddc\ud835\udde1\ud835\uddd8 \ud835\uddd6\ud835\udde2\ud835\udde8\ud835\udde5\ud835\udde6\ud835\uddd8\ud835\udde6 \ud835\uddd9\ud835\udde5\ud835\udde2\ud835\udde0 \ud835\udde7\ud835\udddb\ud835\uddd8 \ud835\udde2\ud835\udde3\ud835\uddd8\ud835\udde1 \ud835\udde8\ud835\udde1\ud835\udddc\ud835\udde9\ud835\uddd8\ud835\udde5\ud835\udde6\ud835\udddc\ud835\udde7\ud835\uddec! \ud83d\ude80\n\n..., Received, yesterday at 8:26 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            3513,
+            498,
+            3606
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Group, CTC Media, Muted, 8 new messages, Henry: For those who are interested in space \ud83d\udc46, Received, yesterday at 6:53 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            3606,
+            498,
+            3726
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, MULLER APP \ufe0f, Muted, 20 new messages, Photo, \u200e\u2068\u12a5\u12e8\u1270\u122b\u1218\u12f3\u127d\u1201 \ud83d\udeb6\u200d\u2642\u200d\u27a1\ufe0f\ud83d\ude01\u2069, Reactions: \ud83d\ude31 12, \ud83d\udd25 3, Received, 12/8/2026 at 10:10 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            3726,
+            498,
+            3819
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Sarcasm, Muted, 801 new messages, Photo, \u200e\u2068@sarcasm9\u2069, Reactions: \ud83e\udd23 69, \ud83d\ude01 19, \u2764 2, Received, 12/8/2026 at 10:10 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            3819,
+            498,
+            3912
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Group, G4IT Final Year Project@2026",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            3912,
+            498,
+            4005
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Think Positive\u2122, Muted, 10 new messages, Photo, \u200e\u2068You're not rich until  you have something  that money can't buy.\u2069, Reactions: \u2764 13, Received, 12/8/2026 at 10:09 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            4005,
+            498,
+            4098
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Sentayehu\ud83d\udcaa, Muted, Miki system admin anchiga asegebign endat resagn...16062/16, Reactions: \ud83d\udc4d, Received, 12/8/2026 at 8:41 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            4098,
+            498,
+            4191
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Abdu EV Garage, Muted, 36 new messages, Video, \u200e\u2068\u26a1 Another Successful Repair at ABDU EV REPAIR! \ud83d\udd27\n\nSuccessfully repaired the Changan Q05 Po..., Reactions: \ud83d\udc4d, Received, 12/8/2026 at 8:32 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            4191,
+            498,
+            4284
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, The Coding Space: C, C++, C#, Java, Python, Rust, Go, PHP and More, Muted, Photo, \u200e\u2068A lot of people think learning Python for data means memorizing every library.\n\nThat\u2019s unde..., Reactions: \u2764 5, \ud83d\udc4d 2, Received, 12/8/2026 at 8:04 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            4284,
+            498,
+            4377
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Physics, Muted, 10 new messages",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            4377,
+            498,
+            4470
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Exodus | Creative PM, Muted, 185 new messages, I'm not taking a break, I'm just going offline for an unknown period of time. Goodbye everyone. Take..., Reactions: \u2764 11, Received, 12/8/2026 at 7:30 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            4470,
+            498,
+            4563
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Winner Research And Proposal Writers \ud83c\uddea\ud83c\uddf9, Muted, 475 new messages, Photo, Received, 12/8/2026 at 7:20 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            4563,
+            498,
+            4656
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Amharic Films - \u12a0\u121b\u122d\u129b \u134a\u120d\u121d, Muted, 64 new messages, Video, \u200e\u2068\u12a0\u134d\u120b \u134d\u1245\u122d \u12ad\u134d\u120d 334\n\nshare\n@Amharic_Films\n@Amharic_Films\u2069, Reactions: \u2764 133, \ud83d\udd25 16, \ud83d\udc4f 13, \ud83d\udc4d 12, \ud83e\udd2f 6, \ud83e\udd21 6, \ud83d\udc94 3, \ud83e\udd70, Received, 12/8/2026 at 6:17 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            4656,
+            498,
+            4749
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Graphic Designer | AI Design Prompts, Muted, 18 new messages, Video, \u200e\u2068\ud83c\udfac SALINA in motion. Prompt + ready-to-run site files below \ud83d\udc47\u2069, Reactions: \u2764, Received, 12/8/2026 at 6:00 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            4749,
+            498,
+            4842
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, DE'' INVISIBLE\ud83d\udcaf, Muted, 95 new messages, Photo, \u200e\u2068Stake 500k win 1 million \n\nGame is \ud83d\udcaf guaranteed sure win\n\nMake profit on it... don't miss ..., Reactions: \ud83d\udc4d 6, \u2764 5, \ud83d\udd25 4, \ud83c\udf89 4, Received, 12/8/2026 at 5:23 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            4842,
+            498,
+            4935
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Group, A2SV - Community, Muted, 2 new messages",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            4935,
+            498,
+            5055
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Blender Tricks, Muted, 22 new messages, Photo, \u200e\u20685 \u043f\u0440\u0430\u043a\u0442\u0438\u043a \u0443\u0441\u0442\u043e\u0439\u0447\u0438\u0432\u043e\u0433\u043e \u043b\u0438\u0434\u0435\u0440\u0441\u0442\u0432\u0430 \u0432 \u044d\u043f\u043e\u0445\u0443 \u0418\u0418 - \u0431\u0435\u0441\u043f\u043b\u0430\u0442\u043d\u043e\n\n\u2728 \u0412 2026 \u0433\u043e\u0434\u0443 \u043d\u0435\u0439\u0440\u043e\u0441\u0435\u0442\u0438 \u0437\u0430\u0431\u0438\u0440\u0430\u044e\u0442 \u0440\u0443..., Reactions: \ud83d\udc4d 4, \u2764, \ud83d\udc4c, Received, 12/8/2026 at 3:09 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            5055,
+            498,
+            5148
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Dd @eba, Muted, abrehamshiferawude12@arsi. 0900780177, Received, 12/8/2026 at 2:48 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            5148,
+            498,
+            5241
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "\u01b3\u016f\u01b4\u01b4\u00e5\u00e5, Muted, yusufhashimtibeso12@arsiun.edu.et, Received, 12/8/2026 at 2:30 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            5241,
+            498,
+            5334
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Ministry of innovation and technology (MinT), Muted, 136 new messages, Photo, Received, 12/8/2026 at 2:19 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            5334,
+            498,
+            5427
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Berhanu Sisay, Muted, Seen, arsides.pdf, \u200e\u2068Group 3 Proposal\u2069, 12/8/2026 at 2:18 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            5427,
+            498,
+            5520
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Learn Python, Muted, 28 new messages, Photo, \u200e\u2068Pandas vs PySpark Cheat Sheet is Here! \u26a1\ufe0f\n\nWhether you\u2019re working with small data on your l..., Reactions: \u2764 9, \ud83d\udc4d 5, Received, 12/8/2026 at 2:01 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            5520,
+            498,
+            5613
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Netsi, Muted, Awo gebitolignl gin 100 yikeral, Received, 12/8/2026 at 1:56 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            5613,
+            498,
+            5706
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Netflix Extra\ud83d\udca5\ud83c\udf7f\ud83c\udfa5, Muted, 26 new messages, \u200b\ufe0fMovie: Bida Max [2026]\nAlso Known As: Bida Max\nRating \u2b50\ufe0f:  / 10\n( based on 0 user ratings) |  | 1h..., Reactions: \u2764 8, \ud83d\udc4d 5, \ud83e\udd70 3, Received, 12/8/2026 at 12:38 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            5706,
+            498,
+            5799
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, \ud835\udde3\ud835\uddee\ud835\uddf6\ud835\uddf1 \ud835\uddd4\ud835\uddfd\ud835\uddfd\ud835\ude00 & \ud835\udde3\ud835\uddf0 \ud835\udde6\ud835\uddfc\ud835\uddf3\ud835\ude01\ud835\ude04\ud835\uddee\ud835\uddff\ud835\uddf2 \u00a9, Scam, Muted, 33 new messages, Photo, \u200e\u2068\ud83d\udcfaVelo Play Premium \n\n\ud83d\udd25No registration or login required, just install the APK and instant..., Reactions: \u2764, \ud83d\ude10, Received, 12/8/2026 at 12:32 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            5799,
+            498,
+            5892
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Design Bro, Muted, 82 new messages, Video, \u200e\u2068Flim is a useful service for those who work in creativity and production, it allows you to ..., Received, 12/8/2026 at 12:32 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            5892,
+            498,
+            5985
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, The Beno Logs, Muted, 8 new messages, Photo, \u200e\u2068Software has never been easier to build. A weekend and a prompt, and something new exists. ..., Reactions: \u2764 3, Received, 12/8/2026 at 12:25 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            5985,
+            498,
+            6078
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Soft Skills, Muted, 30 new messages, Photo, Received, 12/8/2026 at 12:00 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            6078,
+            498,
+            6171
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "God's house, betelgadisademise12@arsiun.edu.et, Received, 12/8/2026 at 11:32 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            6171,
+            498,
+            6264
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Programming & AI Tips \ud83d\udca1, Muted, 4 new messages, Add semantic search to Jellyfin with the .NET AI stack \ud83d\udd25\n\nMicrosoft published a Jellyfin semantic-s..., Received, 12/8/2026 at 11:15 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            6264,
+            498,
+            6357
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, CalIs Announcement \u2122, Muted, 7 new messages, Photo, \u200e\u2068\ud83d\udce6 STEALTHBET UPDATE OFFICIAL SOCIAL MEDIA COMMUNITIES! \ud83c\udf0d\u2705\n\n\ud83d\udda5 Information: StealthBet has..., Received, 12/8/2026 at 10:08 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            6357,
+            498,
+            6450
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Calls Announcer\u2122 \ud83d\ude80\ud83d\ude80\ud83d\ude80, Muted, 7 new messages, Photo, \u200e\u2068\ud83d\udce6 STEALTHBET UPDATE OFFICIAL SOCIAL MEDIA COMMUNITIES! \ud83c\udf0d\u2705\n\n\ud83d\udda5 Information: StealthBet has..., Received, 12/8/2026 at 10:08 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            6450,
+            498,
+            6543
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Programming, data science, ML - free courses by Big Data Specialist, Muted, 35 new messages, Python Tutorial\n\nThis  course teaches how to use Python from the bottom also helps you to create GUI..., Reactions: \u2764, Received, 12/8/2026 at 10:02 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            6543,
+            498,
+            6636
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Group, arsidesk | final year project @arsi r11, Seen, number, 12/8/2026 at 9:44 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            6636,
+            498,
+            6729
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, ANONYMOUS COURSES - \"BEST HACKING COURSES\", Muted, 1 new message, J4rv!s Ai One Month/Year  Free With unlimited token\ud83d\ude31\ud83d\udd25\n\nIp: Anywhere\n\nSteps to Claim:\n1. Go to any ..., Received, 12/8/2026 at 9:03 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            6729,
+            498,
+            6822
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Bot, \ud83c\uddfa\ud83c\udde6YoutubeDL - YouTube Download Bot, Muted, 21 new messages, Photo, \u200e\u2068HStora is a marketplace for accounts and digital goods.\n\nBuy and sell social media accounts..., Received, 12/8/2026 at 8:51 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            6822,
+            498,
+            6915
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Action Movies, Muted, 42 new messages, Jonah Hex @Films_433 (Telegram).mp4, \u200e\u2068English\n\n@Fims_433 @Films_433\u2069, Reactions: \u2764 7, \ud83d\udd25, Received, 12/8/2026 at 7:28 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            6915,
+            498,
+            7008
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Bot, \ud83d\udd25\u0427\u0410\u0422 \u0414\u0416\u0418\u041f\u0418\u0422\u0418 + \u0414\u0418\u041f\u0421\u0418\u041a \u0416\u041f\u0422 \u0421 \u0418\u0418, Muted, 26 new messages, Photo, \u200e\u2068\u2757\ufe0f\u0426\u0423\u041c \u0431\u0430\u043d\u043a\u0440\u043e\u0442. \u0420\u043e\u0441\u0441\u0438\u044f\u043d\u0435 \u043c\u0430\u0441\u0441\u043e\u0432\u043e \u043e\u0442\u043a\u0430\u0437\u044b\u0432\u0430\u044e\u0442\u0441\u044f \u043e\u0442 \u0431\u0440\u0435\u043d\u0434\u043e\u0432\u044b\u0445 \u0432\u0435\u0449\u0435\u0439 \n\n\u042d\u043f\u043e\u0445\u0430 Prada \u0438 Louis Vuitt..., Received, 12/8/2026 at 3:01 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            7008,
+            498,
+            7101
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Bot, The Shadow's Edge Download, Muted, Seen, /start, 12/7/2026 at 11:02 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            7101,
+            498,
+            7194
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Bot, The Edge of the Shadows Download, Muted, Seen, /start, 12/7/2026 at 11:02 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            7194,
+            498,
+            7287
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Bot, Onlymoviefans, Muted, \u25b6\ufe0f Uploading \u25c0\ufe0f, Received, 12/7/2026 at 10:58 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            7287,
+            498,
+            7380
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Muhe Red, Muted, Yeah man, Received, 12/7/2026 at 10:23 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            7380,
+            498,
+            7473
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Sadik Abas, Muted, Seen, arsidesk.pdf, 12/7/2026 at 8:08 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            7473,
+            498,
+            7566
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Ism S, Muted, https://docs.google.com/forms/d/1j7IT60RSxYeyets3JamV0GAsNNdLJ4ttqiGMpf4LmQk/edit, Received, 12/7/2026 at 7:41 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            7566,
+            498,
+            7659
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Telegram APKs for Android, Verified, Muted, 46 new messages, Telegram.apk, \u200e\u206813.4.6 (7421)\n\nDirectly downloadable from telegram.org/android\u2069, Received, 12/7/2026 at 3:14 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            7659,
+            498,
+            7752
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Impression | Money | Life Lesson \ud83d\udcbc, Muted, 206 new messages, Photo, \u200e\u2068If you've never really seen the worst side of poverty, you'll never fully understand how im..., Reactions: \ud83d\ude2d 40, \u2764 21, \ud83d\ude4f 10, \ud83d\udcaf 9, \u2764\u200d\ud83d\udd25, Received, 12/7/2026 at 3:00 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            7752,
+            498,
+            7845
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Midnight Thoughts, Muted, 103 new messages, \ud83e\udd40\u00b0\u2022Never make anyone very special in your life. Because when they change, you don't hate them inste..., Reactions: \ud83d\udcaf 92, \u2764 25, \ud83d\udd25 13, \ud83d\udc4d 9, \u2764\u200d\ud83d\udd25 5, \ud83d\ude01 2, \ud83d\ude22, Received, 12/7/2026 at 2:23 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            7845,
+            498,
+            7938
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Ela Fast Car, Muted, 366 new messages, Contact, Received, 12/7/2026 at 2:10 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            7938,
+            498,
+            8031
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Ahror, PhD, Muted, 49 new messages, Based on what's been happening around the world, better to keep  20-30% of your savings in physical ..., Reactions: \u2764 66, \u270d 27, \ud83d\udcaf 12, \ud83e\udd29 7, \ud83d\udd25 3, Received, 12/7/2026 at 12:06 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            8031,
+            498,
+            8124
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Linkedin Learning, 129 new messages, Prompt Engineering: How to Talk to the AIs.zip, \u200e\u2068\ud83d\udcf1Linkedin Learning\n\ud83d\udcf1Prompt Engineering: How to T..., Reactions: \ud83d\udc4d 9, \u2764 4, Received, 12/7/2026 at 12:02 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            8124,
+            498,
+            8217
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, AWAQI | \u12a0\u12cb\u1242 \u12a2\u1275\u12ee\u1335\u12eb, Muted, 16 new messages, Photo, \u200e\u2068\ud83c\udf93 WEBINAR: Why Tibeb? Building Education 2.0 with AI\n\nEvery Ethiopian student deserves qua..., Reactions: \u2764 4, Received, 12/7/2026 at 11:59 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            8217,
+            498,
+            8310
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Bot, Download IT | YouTube, Instagram, TikTok, VK, Twitter, Facebook, Muted, 18 new messages, \ud83d\udce3 Good news, everyone! Especially for @download_it_bot users!\n\nHey everyone. We haven't written abo..., Received, 12/7/2026 at 10:22 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            8310,
+            498,
+            8403
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Bot, Truecalle X bot, Muted, Draft, 1 new message, \ud83d\ude80 START MINING CRYPTO FOR FREE!\n\nNo graphics card? No problem! \ud83c\udf81 Get your first GPU FREE and start..., Received, 12/7/2026 at 9:10 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            8403,
+            498,
+            8496
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Artificial Intelligence, Muted, 49 new messages, \ud83e\udd16 The Secret to Learning Artificial Intelligence:\n\nIt's not about learning every model.\n\nIt's about..., Reactions: \u2764 10, Received, 12/7/2026 at 12:41 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            8496,
+            498,
+            8589
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Bot, ScholarXIV Bot, Muted, 10 new messages, Photo, Received, 12/5/2026 at 6:20 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            8589,
+            498,
+            8682
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Bot, BlueCards, Muted, 1 new message, \u2728 \u12cd\u12f5 \u12e8Bluecards \u1264\u1270\u1230\u1266\u127d\u1363 \u12604 \u1240\u120b\u120d \u12f0\u1228\u1303\u12ce\u127d \u12d3\u1208\u121d \u12a0\u1240\u134d \u12ad\u134d\u12eb \u12ed\u1348\u133d\u1219!\n\n1. \u12e8Bluecards \u1266\u1275\u1295 \u12ed\u12ad\u1348\u1271\n2. \u12a0\u12ab\u12cd\u1295\u1275\u12ce\u1295 \u1348\u1295\u12f5 \u12eb\u12f5\u122d\u1309 \n3..., Received, 12/5/2026 at 5:34 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            8682,
+            498,
+            8775
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Group, machine learning specialization",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            8775,
+            498,
+            8868
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, SCHOOL OF MARVEL- ASELLA, Muted, Photo, \u200e\u2068\ud83c\udfc6 RED CROSS CUP \u26bd\nLet's Play for Humanity!\n\nDear School of Marvel Community,\n\nTomorrow our..., Reactions: \u2764 30, \ud83c\udfc6 4, Received, 12/5/2026 at 4:23 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            8868,
+            498,
+            8961
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Group, AU IT Department 2025",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            8961,
+            498,
+            9081
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Group, Startups Arsi Un-Relint @2024, Behailu: Dear startups, please patiently wait for the announcement of the competition result. There are sever..., Reactions: \ud83d\udc4d 3, \ud83d\udd25, \ud83d\udc4f, Received, 12/5/2026 at 1:52 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            9081,
+            498,
+            9174
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Bot, Crypto Bot, Muted, 3 new messages, \ud83c\udf84 Winter Festival: we give your fees back as points\n\nEarn \ud83c\udf84 points on \ud83d\udca0 P2P Market, \ud83d\udc2c Exchange a..., Received, 12/5/2026 at 12:50 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            9174,
+            498,
+            9267
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Stanzorl Plus, Muted, 55 new messages, Photo, \u200e\u2068\ud83c\udf81 GIVEAWAY IS LIVE\n\nSee how much I made in 2 weeks using this ai trading bot while I sleep..., Reactions: \u2764, Received, 12/5/2026 at 12:48 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            9267,
+            498,
+            9360
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Bot, GyntriX | ChatGPT 5.5 | Nano Banana 2, Muted, 62 new messages, Video, \u200e\u2068\u0422\u0432\u043e\u044f \u043c\u0443\u043b\u044c\u0442\u044f\u0448\u043d\u0430\u044f \u043a\u043e\u043f\u0438\u044f \u0442\u0430\u043d\u0446\u0443\u0435\u0442 \u0432\u043c\u0435\u0441\u0442\u0435 \u0441 \u0442\u043e\u0431\u043e\u0439! \u2744\ufe0f\ud83d\ude0d \n\n\u041f\u043e\u0432\u0442\u043e\u0440\u0438 \u0442\u0440\u0435\u043d\u0434 \u0441\u043e \u0441\u0432\u043e\u0438\u043c \u0444\u043e\u0442\u043e \u0437\u0430 \u043f\u0430\u0440\u0443 \u043a\u043b..., Received, 12/5/2026 at 11:02 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            9360,
+            498,
+            9453
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Daily LOLs with Aladeen, Muted, 44 new messages, Video, Reactions: \ud83e\udd23 32, \ud83d\udc33 3, Received, 12/5/2026 at 9:02 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            9453,
+            498,
+            9546
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Group, Indie Game Developers, 7 new messages, Rose: Welcome to indie game developers hope that you enjoy, Received, 12/5/2026 at 12:30 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            9546,
+            498,
+            9666
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Group, REAL MADRID, Kuma.: Barsiisaan si qormaata naan jedhaaraa,namni photo kaaftan naaf ergaa., Received, 12/4/2026 at 6:48 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            9666,
+            498,
+            9786
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Programming Books, Muted, 20 new messages, Photo, \u200e\u2068Mastering Financial\nMarkets with Python\n\nAuthor: Sofien Kaabar\nYear: 2026\n\nDownload\u2069, Reactions: \ud83d\udc4d 4, \u2764, Received, 12/4/2026 at 5:57 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            9786,
+            498,
+            9879
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, A2SV | Africa to Silicon Valley, Muted, 7 new messages, We\u2019re going live in just a few minutes! \n\n\u23f0 Join us for Weekly Wins at 5:00 PM EAT | 4:00 PM CAT | 3..., Received, 12/4/2026 at 4:55 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            9879,
+            498,
+            9972
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Bot, Agent \u2022 AI Assistant, Muted, 2 new messages, Video, \u200e\u2068\ud83c\udfac Try Seedance 2.5 \u2014 our most realistic AI video model\n\nDescribe a scene in a few words \u2014 ..., Received, 12/4/2026 at 4:32 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            9972,
+            498,
+            10065
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, CoursLux, ThemeForest, Envato, Codecanyon, Freepik, Adobe, Udemy, Premium Course, Muted, 1 new message, Photo, \u200e\u2068Suno AI Song MP3 Downloader - Unlimited & Free\n\nhttps://play.google.com/store/apps/details?..., Received, 12/4/2026 at 3:40 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            10065,
+            498,
+            10158
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, \u20bfusiness Tips | Thoughts \ud83d\udca1, Muted, 23 new messages, The problem with most people is that they have bad friends, sinful friends.\n\nAll sorts of things - s..., Reactions: \ud83d\udc4d 13, \u2764 6, \ud83d\udcaf 3, \ud83d\udd25 2, Received, 12/4/2026 at 2:39 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            10158,
+            498,
+            10251
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Wallpapers | Motivation, Muted, 494 new messages, Photo, Received, 12/4/2026 at 2:38 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            10251,
+            498,
+            10344
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, IT Beginner, Muted, 18 new messages, Photo, \u200e\u2068Your first Python project needs one real file.\n\nA project-based Python book makes a good ca..., Received, 12/4/2026 at 1:15 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            10344,
+            498,
+            10437
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Psychology, Tested, Muted, 255 new messages, Photo, \u200e\u2068Which cartoon taught you what an apology sounds like?\n\nTry remembering a childhood episode ..., Received, 12/4/2026 at 1:15 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            10437,
+            498,
+            10530
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Technology Review, Muted, 15 new messages, Photo, \u200e\u2068The missing neutrons in the cold fusion story\n\nIn 1989, two chemists reported unexpected he..., Received, 12/4/2026 at 1:13 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            10530,
+            498,
+            10623
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, IT School, Muted, 9 new messages, Photo, \u200e\u2068A deck of cards is a surprisingly good coding project.\n\nShuffle. Deal. Keep one player from..., Received, 12/4/2026 at 12:48 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            10623,
+            498,
+            10716
+          ],
+          "enabled": true,
+          "is_editable": false
+        }
+      ],
+      "editable_elements": [
+        {
+          "name": "Search",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::RpWidget.class Ui::InputField",
+          "control_type": "EditControl",
+          "box": [
+            124,
+            50,
+            482,
+            102
+          ],
+          "enabled": true,
+          "is_editable": true
+        },
+        {
+          "name": "Search",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::RpWidget.class Ui::InputField.class Ui::InputField::Inner",
+          "control_type": "EditControl",
+          "box": [
+            142,
+            62,
+            437,
+            95
+          ],
+          "enabled": true,
+          "is_editable": true
+        }
+      ],
+      "truncated": true
+    },
+    "document": {
+      "app": "telegram",
+      "window_box": null
+    }
+  },
+  "framework_version": "2.0.0",
+  "app": "telegram",
+  "input_backend": "visible mouse + per-character keyboard (PyAutoGUI/Win32)",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.6",
+    "dpi_scale": 1.5,
+    "screen_size": [
+      1920,
+      1200
+    ],
+    "windows_build": 26300
+  },
+  "policy": {
+    "pointer_only": false,
+    "allow_com_write": false,
+    "allow_nonhuman_fallbacks": false,
+    "allow_overwrite": false,
+    "auto_dismiss_dialogs": false
+  },
+  "config": {
+    "dataset_root": "dataset",
+    "typing_interval": 0.035,
+    "wait_timeout": 15.0,
+    "app_search_timeout": 10.0,
+    "app_result_settle_seconds": 0.6,
+    "app_activation_timeout": 1.5,
+    "resolve_timeout": 4.0,
+    "search_budget_s": 3.0,
+    "poll_interval": 0.25,
+    "time_scale": 1.0,
+    "post_action_wait": 0.2,
+    "observe": "full",
+    "snapshot_max_nodes": 250,
+    "snapshot_max_depth": 8,
+    "snapshot_budget_s": 2.5,
+    "state_probe_limit": 60,
+    "search_max_nodes": 1500,
+    "search_max_depth": 12,
+    "scroll_scan_steps": 6,
+    "scroll_scan_amount": -5,
+    "annotate": false,
+    "draw_cursor": false,
+    "capture_screenshots": false,
+    "image_format": "png",
+    "continue_on_error": false,
+    "log_level": "INFO",
+    "names": {},
+    "policy": {
+      "pointer_only": false,
+      "allow_com_write": false,
+      "allow_nonhuman_fallbacks": false,
+      "allow_overwrite": false,
+      "auto_dismiss_dialogs": false
+    }
+  }
+}

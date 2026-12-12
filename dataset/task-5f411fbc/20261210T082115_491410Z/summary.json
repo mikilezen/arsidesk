@@ -1,0 +1,12 @@
+{
+  "goal": "Press Enter in the focused address bar to navigate to chatgpt.com after typing it.",
+  "task_id": "task-5f411fbc",
+  "status": "complete",
+  "steps": 1,
+  "finished_utc": "2026-12-10T08:21:16.547938+00:00",
+  "app": "chrome",
+  "pure_human_like": true,
+  "failed_steps": 0,
+  "fallback_steps": 0,
+  "non_human_steps": 0
+}

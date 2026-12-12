@@ -1,0 +1,12 @@
+{
+  "goal": "Clicking the Close button on the Word window.",
+  "task_id": "task-7ff701a4",
+  "status": "complete",
+  "steps": 1,
+  "finished_utc": "2026-12-10T11:22:24.702697+00:00",
+  "app": "word",
+  "pure_human_like": true,
+  "failed_steps": 0,
+  "fallback_steps": 0,
+  "non_human_steps": 0
+}

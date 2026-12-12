@@ -1,0 +1,12 @@
+{
+  "goal": "Focus the chat search bar in the foreground Telegram window using Ctrl+K via the generic app.",
+  "task_id": "task-13f999c9",
+  "status": "complete",
+  "steps": 1,
+  "finished_utc": "2026-12-11T17:54:23.024734+00:00",
+  "app": "generic",
+  "pure_human_like": true,
+  "failed_steps": 0,
+  "fallback_steps": 0,
+  "non_human_steps": 0
+}

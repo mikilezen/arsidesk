@@ -1,0 +1,12 @@
+{
+  "goal": "Word needs to be launched as requested by the user.",
+  "task_id": "task-8cfdfd63",
+  "status": "complete",
+  "steps": 5,
+  "finished_utc": "2026-12-10T11:19:53.069531+00:00",
+  "app": "word",
+  "pure_human_like": true,
+  "failed_steps": 0,
+  "fallback_steps": 0,
+  "non_human_steps": 0
+}

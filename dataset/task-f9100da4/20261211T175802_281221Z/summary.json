@@ -1,0 +1,14 @@
+{
+  "goal": "Standard open_app failed due to timeout. Directly launching the process is a more robust fallback to open the application.",
+  "task_id": "task-f9100da4",
+  "status": "failed",
+  "steps": 0,
+  "finished_utc": "2026-12-11T17:58:02.481888+00:00",
+  "app": "telegram",
+  "pure_human_like": true,
+  "failed_steps": 0,
+  "fallback_steps": 0,
+  "non_human_steps": 0,
+  "error": "PolicyViolation: Direct process/URI launching is a non-human shortcut and is disabled.  [hint: Pass --allow-fallback-launch (or Policy(allow_nonhuman_fallbacks=True)) to permit it.]",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\omnibook\\Desktop\\New folder (9)\\arsidesk\\packages\\cua\\runner.py\", line 926, in run\n    self.run_actions(task[\"actions\"])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\omnibook\\Desktop\\New folder (9)\\arsidesk\\packages\\cua\\runner.py\", line 857, in run_actions\n    self.execute_action(action)\n    ~~~~~~~~~~~~~~~~~~~^^^^^^^^\n  File \"C:\\Users\\omnibook\\Desktop\\New folder (9)\\arsidesk\\packages\\cua\\runner.py\", line 823, in execute_action\n    spec.handler(self, action)\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"C:\\Users\\omnibook\\Desktop\\New folder (9)\\arsidesk\\packages\\cua\\builtin_actions.py\", line 181, in _launch_process\n    r.launch_process(command=a.get(\"command\"), uri=a.get(\"uri\"), label=a.get(\"label\"))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\omnibook\\Desktop\\New folder (9)\\arsidesk\\packages\\cua\\runner.py\", line 733, in launch_process\n    raise PolicyViolation(\n    ...<2 lines>...\n    )\ncua.errors.PolicyViolation: Direct process/URI launching is a non-human shortcut and is disabled.  [hint: Pass --allow-fallback-launch (or Policy(allow_nonhuman_fallbacks=True)) to permit it.]\n"
+}

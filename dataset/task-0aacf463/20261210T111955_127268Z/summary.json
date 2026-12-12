@@ -1,0 +1,12 @@
+{
+  "goal": "To create and open a new blank document in Microsoft Word as part of launching and setting up the app.",
+  "task_id": "task-0aacf463",
+  "status": "complete",
+  "steps": 1,
+  "finished_utc": "2026-12-10T11:19:58.343678+00:00",
+  "app": "word",
+  "pure_human_like": true,
+  "failed_steps": 0,
+  "fallback_steps": 0,
+  "non_human_steps": 0
+}

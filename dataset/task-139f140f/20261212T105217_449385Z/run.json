@@ -1,0 +1,1627 @@
+{
+  "goal": "Telegram is not currently open and the previous attempt timed out; retrying with a longer timeout.",
+  "task_id": "task-139f140f",
+  "run_id": "20261212T105217_449385Z",
+  "started_utc": "2026-12-12T10:52:17.449385+00:00",
+  "values": {},
+  "initial_screenshot": "0000.png",
+  "initial_observation": {
+    "ui": {
+      "window": {
+        "name": "\u200emiki (129990)",
+        "class": "class MainWindow",
+        "state": "maximized",
+        "box": [
+          0,
+          1,
+          1920,
+          1200
+        ]
+      },
+      "screen_size": [
+        1920,
+        1200
+      ],
+      "open_windows": [
+        {
+          "title": "ArsiDesk",
+          "class": "Chrome_WidgetWin_1",
+          "state": "normal"
+        },
+        {
+          "title": "Click to Do",
+          "class": "IslandWindow",
+          "state": "normal"
+        },
+        {
+          "title": "\u200emiki (129990)",
+          "class": "Qt6121QWindowIcon",
+          "state": "maximized"
+        },
+        {
+          "title": "ArsiDesk",
+          "class": "Chrome_WidgetWin_1",
+          "state": "normal"
+        },
+        {
+          "title": "SettingsPage.tsx - arsidesk - Visual Studio Code",
+          "class": "Chrome_WidgetWin_1",
+          "state": "maximized"
+        },
+        {
+          "title": "interactive-architecture.tsx - arsidesk-web - Visual Studio Code",
+          "class": "Chrome_WidgetWin_1",
+          "state": "maximized"
+        },
+        {
+          "title": "ArsiDesk | AI Agent for Computer Automation - Google Chrome",
+          "class": "Chrome_WidgetWin_1",
+          "state": "maximized"
+        },
+        {
+          "title": "Settings",
+          "class": "Windows.UI.Core.CoreWindow",
+          "state": "normal"
+        },
+        {
+          "title": "Settings",
+          "class": "ApplicationFrameWindow",
+          "state": "maximized"
+        },
+        {
+          "title": "Windows Input Experience",
+          "class": "Windows.UI.Core.CoreWindow",
+          "state": "normal"
+        },
+        {
+          "title": "Claude",
+          "class": "Chrome_WidgetWin_1",
+          "state": "minimized"
+        },
+        {
+          "title": "ArsiDesk",
+          "class": "Chrome_WidgetWin_1",
+          "state": "minimized"
+        },
+        {
+          "title": "Program Manager",
+          "class": "Progman",
+          "state": "normal"
+        }
+      ],
+      "foreground": {
+        "name": "\u200emiki (129990)",
+        "class": "class MainWindow"
+      },
+      "focused": {
+        "name": "Search",
+        "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::RpWidget.class Ui::InputField.class Ui::InputField::Inner",
+        "control_type": "EditControl",
+        "box": [
+          142,
+          63,
+          437,
+          96
+        ]
+      },
+      "elements": [
+        {
+          "name": "System",
+          "automation_id": "MenuBar",
+          "control_type": "MenuBarControl",
+          "box": [
+            0,
+            0,
+            33,
+            33
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "System",
+          "automation_id": "",
+          "control_type": "MenuItemControl",
+          "box": [
+            0,
+            0,
+            33,
+            33
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Minimize",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Restore",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Close",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::Platform::TitleWidget",
+          "control_type": "GroupControl",
+          "box": [
+            0,
+            1,
+            1920,
+            37
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::Platform::TitleWidget.class Ui::RpWidget",
+          "control_type": "GroupControl",
+          "box": [
+            0,
+            1,
+            1920,
+            37
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Minimize",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::Platform::TitleWidget.class Ui::RpWidget.class Ui::IconButton",
+          "control_type": "ButtonControl",
+          "box": [
+            1758,
+            1,
+            1812,
+            37
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Restore",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::Platform::TitleWidget.class Ui::RpWidget.class Ui::IconButton",
+          "control_type": "ButtonControl",
+          "box": [
+            1812,
+            1,
+            1866,
+            37
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Close",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::Platform::TitleWidget.class Ui::RpWidget.class Ui::IconButton",
+          "control_type": "ButtonControl",
+          "box": [
+            1866,
+            1,
+            1920,
+            37
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::Platform::TitleWidget.class Ui::PlainShadow",
+          "control_type": "GroupControl",
+          "box": [
+            0,
+            36,
+            1920,
+            37
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget",
+          "control_type": "GroupControl",
+          "box": [
+            0,
+            37,
+            1920,
+            1200
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget",
+          "control_type": "GroupControl",
+          "box": [
+            0,
+            37,
+            1920,
+            1200
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget",
+          "control_type": "GroupControl",
+          "box": [
+            0,
+            37,
+            108,
+            1200
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Main menu",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::SideBarButton",
+          "control_type": "ButtonControl",
+          "box": [
+            0,
+            37,
+            108,
+            118
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea",
+          "control_type": "GroupControl",
+          "box": [
+            0,
+            118,
+            108,
+            1200
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea.qt_scrollarea_viewport",
+          "control_type": "GroupControl",
+          "box": [
+            0,
+            118,
+            108,
+            1200
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea.qt_scrollarea_viewport.class Ui::VerticalLayout",
+          "control_type": "GroupControl",
+          "box": [
+            0,
+            118,
+            108,
+            906
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Chat Folders",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea.qt_scrollarea_viewport.class Ui::VerticalLayout.class Window::`anonymous namespace'::TabListLayout",
+          "control_type": "ListControl",
+          "box": [
+            0,
+            118,
+            108,
+            813
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "All chats (377 unread chats)",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea.qt_scrollarea_viewport.class Ui::VerticalLayout.class Window::`anonymous namespace'::TabListLayout.class Ui::SideBarButton",
+          "control_type": "ListItemControl",
+          "box": [
+            0,
+            118,
+            108,
+            211
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Personal (2 unread chats)",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea.qt_scrollarea_viewport.class Ui::VerticalLayout.class Window::`anonymous namespace'::TabListLayout.class Ui::SideBarButton",
+          "control_type": "ListItemControl",
+          "box": [
+            0,
+            211,
+            108,
+            304
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "File (14 unread chats)",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea.qt_scrollarea_viewport.class Ui::VerticalLayout.class Window::`anonymous namespace'::TabListLayout.class Ui::SideBarButton",
+          "control_type": "ListItemControl",
+          "box": [
+            0,
+            304,
+            108,
+            397
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channels (306 unread chats)",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea.qt_scrollarea_viewport.class Ui::VerticalLayout.class Window::`anonymous namespace'::TabListLayout.class Ui::SideBarButton",
+          "control_type": "ListItemControl",
+          "box": [
+            0,
+            397,
+            108,
+            490
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Bots (83 unread chats)",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea.qt_scrollarea_viewport.class Ui::VerticalLayout.class Window::`anonymous namespace'::TabListLayout.class Ui::SideBarButton",
+          "control_type": "ListItemControl",
+          "box": [
+            0,
+            490,
+            108,
+            583
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Data science (16 unread chats)",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea.qt_scrollarea_viewport.class Ui::VerticalLayout.class Window::`anonymous namespace'::TabListLayout.class Ui::SideBarButton",
+          "control_type": "ListItemControl",
+          "box": [
+            0,
+            583,
+            108,
+            698
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "\ud83d\udcda DevPack (18 unread chats)",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea.qt_scrollarea_viewport.class Ui::VerticalLayout.class Window::`anonymous namespace'::TabListLayout.class Ui::SideBarButton",
+          "control_type": "ListItemControl",
+          "box": [
+            0,
+            698,
+            108,
+            813
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Edit",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea.qt_scrollarea_viewport.class Ui::VerticalLayout.class Ui::SideBarButton",
+          "control_type": "ButtonControl",
+          "box": [
+            0,
+            813,
+            108,
+            906
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget",
+          "control_type": "GroupControl",
+          "box": [
+            108,
+            37,
+            1920,
+            1200
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class HistoryWidget",
+          "control_type": "GroupControl",
+          "box": [
+            498,
+            37,
+            1920,
+            1200
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget",
+          "control_type": "GroupControl",
+          "box": [
+            108,
+            37,
+            498,
+            1200
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::RpWidget",
+          "control_type": "GroupControl",
+          "box": [
+            108,
+            37,
+            498,
+            118
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Search",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::RpWidget.class Ui::IconButton",
+          "control_type": "ButtonControl",
+          "box": [
+            48,
+            47,
+            108,
+            107
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Search",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::RpWidget.class Ui::InputField",
+          "control_type": "EditControl",
+          "box": [
+            124,
+            51,
+            482,
+            103
+          ],
+          "enabled": true,
+          "is_editable": true
+        },
+        {
+          "name": "Search",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::RpWidget.class Ui::InputField.class Ui::InputField::Inner",
+          "control_type": "EditControl",
+          "box": [
+            142,
+            63,
+            437,
+            96
+          ],
+          "enabled": true,
+          "is_editable": true
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::RpWidget.class Ui::InputField.class Ui::InputField::Inner.qt_scrollarea_viewport",
+          "control_type": "GroupControl",
+          "box": [
+            142,
+            63,
+            437,
+            96
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Cancel search",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::RpWidget.class Ui::CrossButton",
+          "control_type": "ButtonControl",
+          "box": [
+            430,
+            51,
+            482,
+            103
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll",
+          "control_type": "GroupControl",
+          "box": [
+            108,
+            167,
+            498,
+            1200
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout",
+          "control_type": "GroupControl",
+          "box": [
+            108,
+            167,
+            498,
+            5696
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Chats",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListControl",
+          "box": [
+            108,
+            167,
+            498,
+            5696
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Bot, Netflix Store 6.0, Muted, 18 new messages, Photo, \u200e\u2068Make your nickname stand out! \u2728\n\n\ud835\uddef\ud835\uddfc\ud835\uddf9\ud835\uddf1, \ud835\ude2a\ud835\ude35\ud835\ude22\ud835\ude2d\ud835\ude2a\ud835\ude24 or \ud835\udd24\ud835\udd2c\ud835\udd31\ud835\udd25\ud835\udd26\ud835\udd20 \u2014 style your Telegr..., Received, 11/19/2026 at 10:43 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            167,
+            498,
+            260
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Bot, File Store 5.03, Muted, Seen, Picky blinders, 5/20/2025 at 9:54 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            260,
+            498,
+            353
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Bot, Openai Chat GBT, Muted, Seen, /start, 5/31/2023 at 3:12 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            353,
+            498,
+            446
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "0912075069, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            446,
+            498,
+            539
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Alem Tsehay Wesasa, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            539,
+            498,
+            632
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Booruu 02, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            632,
+            498,
+            725
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Kamal Sinqee, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            725,
+            498,
+            818
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Shimelis 03, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            818,
+            498,
+            911
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Yewubdar 03, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            911,
+            498,
+            1004
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, EL SHAMAL \ud83c\uddf0\ud83c\uddfc, 0-0, Received, at 1:38 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            1046,
+            498,
+            1139
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, EL SHAMAL \ud83c\uddf0\ud83c\uddfc, Boss \ud835\udde2\ud835\uddf3 \ud835\uddd7\ud835\uddff\ud835\uddee\ud835\ude04\ud835\ude00 \ud83e\udd85\u2764\ufe0f\n\n\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 \ud83e\udd8d\ud83d\udc9a \ud835\udddb\ud835\uddee\ud835\ude00 \ud835\uddfd\ud835\uddfc\ud835\ude00\ud835\ude01\ud835\uddf2\ud835\uddf1 0:0 & \ud835\uddeb/\ud835\uddeb20:00\n\nhttps://t..., Received, at 1:38 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            1139,
+            498,
+            1232
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, Udemy Bits, Photo, \u200e\u2068#New\nDiploma in Oncology | Udemy\nLearn the basics of cancer, oncologic pathology, treatment..., Received, at 1:06 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            1232,
+            498,
+            1325
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, Research Papers PHD, Photo, \u200e\u2068Daily trading with fresh balances \u2728 0 drawdown limits \u2728 nightly payouts \u2728 seamless MetaTrad..., Received, at 1:01 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            1325,
+            498,
+            1418
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Group, Github Student Developer Pack, \ud835\udd6e\ud835\udd86\ud835\udd95\ud835\udd97\ud835\udd8e\ud835\udd88\ud835\udd94\ud835\udd97\ud835\udd93: \ud83d\udccc\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\u2604\ufe0f\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udccc Table\nQuote \ud83d\udd17AND MANY MORE PRODUCT SUPER CHEAP PRICE IN B0T\n\ud83d\ude33\u2714\ufe0f \u2764..., Received, at 1:00 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            1418,
+            498,
+            1511
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, Midjourney/Nano Banana Prompts NeuroSpark, Photo, \u200e\u2068Prompt\ud83c\udf81\n\nA 3x3 grid collage of nine plush velvet digits, 0 to 8 in order, each in its own ..., Received, at 12:50 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            1511,
+            498,
+            1604
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Group, Github Student Developer Pack, \ud835\udd6e\ud835\udd86\ud835\udd95\ud835\udd97\ud835\udd8e\ud835\udd88\ud835\udd94\ud835\udd97\ud835\udd93: \ud83d\udccc\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\u2604\ufe0f\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udccc Table\nQuote \ud83d\udd17AND MANY MORE PRODUCT SUPER CHEAP PRICE IN B0T\n\ud83d\ude33\u2714\ufe0f \u2764..., Received, at 12:00 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            1604,
+            498,
+            1697
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, Udemy Bits, Photo, \u200e\u2068ASP 11 / CSP 11 Practice Test #2 | Udemy\nASP 11 / CSP 11 Exam Preparation Practice Test, wh..., Reactions: \u2764, Received, at 11:50 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            1697,
+            498,
+            1790
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, Game Dev Learning Platform, New asset\nCannon Smash: 3D Physics Puzzle \u2013 Complete Game Template\n200 pts \u00b7 v1.0.2 \u00b7 OSPF\nOpen on G..., Received, at 11:50 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            1790,
+            498,
+            1883
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, Game Dev Learning Platform, New asset\nHyperCasual Game Engine - Mobile Puzzle Templates Kit\n300 pts \u00b7 v1.0 \u00b7 Ragendom\nOpen on Ga..., Received, at 11:49 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            1883,
+            498,
+            1976
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, UDEMY FREE \ufe0f| Coursevania, Photo, \u200e\u2068Excel for Data Analysts: Top 15 Formulas & XLOOKUP Cases\n\nFREE - 0 Enrolls Left\n\nMaster 15 ..., Reactions: \u2764, Received, at 11:20 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            1976,
+            498,
+            2069
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, Udemy Course, Photo, \u200e\u2068Excel for Data Analysts: Top 15 Formulas & XLOOKUP Cases\n\nFREE - 0 Enrolls Left\n\nMaster 15 ..., Received, at 11:20 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            2069,
+            498,
+            2162
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, UDEMY FREE \ufe0f| Coursevania, Photo, \u200e\u2068AI, Machine Learning & Statistics for Hackers: Beginner\n\nFREE - 0 Enrolls Left\n\nBeginner tr..., Received, at 11:15 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            2162,
+            498,
+            2255
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, Udemy Course, Photo, \u200e\u2068AI, Machine Learning & Statistics for Hackers: Beginner\n\nFREE - 0 Enrolls Left\n\nBeginner tr..., Received, at 11:15 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            2255,
+            498,
+            2348
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, UDEMY FREE \ufe0f| Coursevania, Photo, \u200e\u2068Principal Components Analysis (PCA) for AI/ML: Beginner\n\nFREE - 0 Enrolls Left\n\nBeginner tr..., Received, at 11:15 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            2348,
+            498,
+            2441
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, Udemy Course, Photo, \u200e\u2068Principal Components Analysis (PCA) for AI/ML: Beginner\n\nFREE - 0 Enrolls Left\n\nBeginner tr..., Received, at 11:14 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            2441,
+            498,
+            2534
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Group, Github Student Developer Pack, \ud835\udd6e\ud835\udd86\ud835\udd95\ud835\udd97\ud835\udd8e\ud835\udd88\ud835\udd94\ud835\udd97\ud835\udd93: \ud83d\udccc\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\u2604\ufe0f\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udccc Table\nQuote \ud83d\udd17AND MANY MORE PRODUCT SUPER CHEAP PRICE IN B0T\n\ud83d\ude33\u2714\ufe0f \u2764..., Received, at 11:00 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            2534,
+            498,
+            2627
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, Proxy MTProto, Server: ir.solidaritysafaris.com\nPort: 443\nSecret: dd289040d74a78ece8a23e8d36a3d63d70\n@ProxyMTProto, Received, at 11:00 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            2627,
+            498,
+            2720
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Ism S, Seen, ugr 15480 16, at 10:49 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            2720,
+            498,
+            2813
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Group, Dataset Language Corpus Group, Dataset ET: \ud83d\udcca Today so far\n\n\ud83c\udfa4 33 clips \u00b7 \u2705 0 validations \u00b7 33 pts\n\nKeep it up! Every voice counts \ud83d\udde3\ufe0f, Received, at 10:10 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            2813,
+            498,
+            2906
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Group, Github Student Developer Pack, \ud835\udd6e\ud835\udd86\ud835\udd95\ud835\udd97\ud835\udd8e\ud835\udd88\ud835\udd94\ud835\udd97\ud835\udd93: \ud83d\udccc\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\u2604\ufe0f\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udccc Table\nQuote \ud83d\udd17AND MANY MORE PRODUCT SUPER CHEAP PRICE IN B0T\n\ud83d\ude33\u2714\ufe0f \u2764..., Received, at 10:00 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            2906,
+            498,
+            2999
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Group, Github Student Developer Pack, \ud835\udd6e\ud835\udd86\ud835\udd95\ud835\udd97\ud835\udd8e\ud835\udd88\ud835\udd94\ud835\udd97\ud835\udd93: \ud83d\udccc\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\u2604\ufe0f\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udccc Table\nQuote \ud83d\udd17AND MANY MORE PRODUCT SUPER CHEAP PRICE IN B0T\n\ud83d\ude33\u2714\ufe0f \u2764..., Received, at 9:00 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            2999,
+            498,
+            3092
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Group, Dataset Language Corpus Group, Dataset ET: \ud83c\udfc6 Daily Leaderboard\n\n\ud83e\udd47 @Nao2417 - 7 pts\n\ud83e\udd48 Never give up - 1 pts\n\nTotal points: 8\nTotal clips: 8\nT..., Received, at 8:35 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            3092,
+            498,
+            3185
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Group, Github Student Developer Pack, \ud835\udd6e\ud835\udd86\ud835\udd95\ud835\udd97\ud835\udd8e\ud835\udd88\ud835\udd94\ud835\udd97\ud835\udd93: \ud83d\udccc\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\u2604\ufe0f\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udccc Table\nQuote \ud83d\udd17AND MANY MORE PRODUCT SUPER CHEAP PRICE IN B0T\n\ud83d\ude33\u2714\ufe0f \u2764..., Received, at 8:00 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            3185,
+            498,
+            3278
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, UDEMY FREE \ufe0f| Coursevania, Photo, \u200e\u2068Agile & Scrum Project Management: Master Mock Exams\n\nFREE - 99 Enrolls Left\n\nModern softwar..., Reactions: \u2764, Received, at 7:55 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            3278,
+            498,
+            3371
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, Udemy Course, Photo, \u200e\u2068Agile & Scrum Project Management: Master Mock Exams\n\nFREE - 99 Enrolls Left\n\nModern softwar..., Received, at 7:55 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            3371,
+            498,
+            3464
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, Game Dev Learning Platform, Asset update\nAdventure Creator\n68 pts \u00b7 v1.87.0 \u00b7 ICEBOX Studios\nOpen on GamePackage, Received, at 7:12 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            3464,
+            498,
+            3557
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Group, Github Student Developer Pack, \ud835\udd6e\ud835\udd86\ud835\udd95\ud835\udd97\ud835\udd8e\ud835\udd88\ud835\udd94\ud835\udd97\ud835\udd93: \ud83d\udccc\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\u2604\ufe0f\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udccc Table\nQuote \ud83d\udd17AND MANY MORE PRODUCT SUPER CHEAP PRICE IN B0T\n\ud83d\ude33\u2714\ufe0f \u2764..., Received, at 7:00 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            3557,
+            498,
+            3650
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, UDEMY FREE \ufe0f| Coursevania, Photo, \u200e\u2068Power BI Dashboards: Field Parameters & Drill-Through Filter\n\nFREE - 0 Enrolls Left\n\nBuild ..., Reactions: \u2764, \ud83e\udd29, Received, at 6:25 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            3650,
+            498,
+            3743
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, Udemy Course, Photo, \u200e\u2068Power BI Dashboards: Field Parameters & Drill-Through Filter\n\nFREE - 0 Enrolls Left\n\nBuild ..., Received, at 6:25 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            3743,
+            498,
+            3836
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Group, Github Student Developer Pack, \ud835\udd6e\ud835\udd86\ud835\udd95\ud835\udd97\ud835\udd8e\ud835\udd88\ud835\udd94\ud835\udd97\ud835\udd93: \ud83d\udccc\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\u2604\ufe0f\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udccc Table\nQuote \ud83d\udd17AND MANY MORE PRODUCT SUPER CHEAP PRICE IN B0T\n\ud83d\ude33\u2714\ufe0f \u2764..., Received, at 6:00 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            3836,
+            498,
+            3929
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Group, Github Student Developer Pack, \ud835\udd6e\ud835\udd86\ud835\udd95\ud835\udd97\ud835\udd8e\ud835\udd88\ud835\udd94\ud835\udd97\ud835\udd93: \ud83d\udccc\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\u2604\ufe0f\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udccc Table\nQuote \ud83d\udd17AND MANY MORE PRODUCT SUPER CHEAP PRICE IN B0T\n\ud83d\ude33\u2714\ufe0f \u2764..., Received, at 5:00 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            3929,
+            498,
+            4022
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channel, Kaggle Data Hub, Photo, \u200e\u2068\ud83d\udcca SIIM ACR Pneumothorax Segmentation Data\n\n\ud83d\udce6 3.0 GB  |  \ud83d\udc4d 144  |  \u2b07\ufe0f 10.2K\n\n\ud83d\udce1 @DATASETS..., Received, at 4:57 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            4022,
+            498,
+            4115
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Group, Github Student Developer Pack, \ud835\udd6e\ud835\udd86\ud835\udd95\ud835\udd97\ud835\udd8e\ud835\udd88\ud835\udd94\ud835\udd97\ud835\udd93: \ud83d\udccc\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\u2604\ufe0f\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udccc Table\nQuote \ud83d\udd17AND MANY MORE PRODUCT SUPER CHEAP PRICE IN B0T\n\ud83d\ude33\u2714\ufe0f \u2764..., Received, at 4:00 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            4115,
+            498,
+            4208
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Group, Github Student Developer Pack, \ud835\udd6e\ud835\udd86\ud835\udd95\ud835\udd97\ud835\udd8e\ud835\udd88\ud835\udd94\ud835\udd97\ud835\udd93: \ud83d\udccc\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\u2604\ufe0f\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udccc Table\nQuote \ud83d\udd17AND MANY MORE PRODUCT SUPER CHEAP PRICE IN B0T\n\ud83d\ude33\u2714\ufe0f \u2764..., Received, at 3:00 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            4208,
+            498,
+            4301
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Udemy Bits, Photo, \u200e\u2068UPSC Prelims Indian Polity: 700+ MCQs Practice Tests | Udemy\n6 Timed Mock Tests with Detail..., Received, at 3:00 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            4301,
+            498,
+            4394
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, UDEMY FREE \ufe0f| Coursevania, Photo, \u200e\u2068n8n Flujogramas y Agentes de IA\n\nFREE - 0 Enrolls Left\n\nAutomatizaci\u00f3n de flujos de trabajo..., Received, at 2:29 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            4394,
+            498,
+            4487
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Udemy Course, Photo, \u200e\u2068n8n Flujogramas y Agentes de IA\n\nFREE - 0 Enrolls Left\n\nAutomatizaci\u00f3n de flujos de trabajo..., Received, at 2:29 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            4487,
+            498,
+            4580
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, UDEMY FREE \ufe0f| Coursevania, Photo, \u200e\u2068AI Security Fundamentals: Prompt Injection to Supply Chain\n\nFREE - 0 Enrolls Left\n\nDefend L..., Received, at 2:19 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            4580,
+            498,
+            4673
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Udemy Course, Photo, \u200e\u2068AI Security Fundamentals: Prompt Injection to Supply Chain\n\nFREE - 0 Enrolls Left\n\nDefend L..., Received, at 2:19 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            4673,
+            498,
+            4766
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, UDEMY FREE \ufe0f| Coursevania, Photo, \u200e\u2068Todo sobre Testing y Debugging de Software Desde 0 a Experto\n\nFREE - 100 Enrolls Left\n\nPara..., Received, at 2:15 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            4766,
+            498,
+            4859
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Udemy Course, Photo, \u200e\u2068Todo sobre Testing y Debugging de Software Desde 0 a Experto\n\nFREE - 100 Enrolls Left\n\nPara..., Received, at 2:15 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            4859,
+            498,
+            4952
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Github Top Repositories, \ud83d\udd0d Deep-diving into xtool-org/xtool \u2014 fresh off the trending list.\n\ud83d\udd17 https://github.com/xtool-org/x..., Reactions: \u2764, Received, at 2:14 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            4952,
+            498,
+            5045
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Group, Github Student Developer Pack, \ud835\udd6e\ud835\udd86\ud835\udd95\ud835\udd97\ud835\udd8e\ud835\udd88\ud835\udd94\ud835\udd97\ud835\udd93: \ud83d\udccc\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\u2604\ufe0f\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udccc Table\nQuote \ud83d\udd17AND MANY MORE PRODUCT SUPER CHEAP PRICE IN B0T\n\ud83d\ude33\u2714\ufe0f \u2764..., Received, at 2:00 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            5045,
+            498,
+            5138
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Udemy Bits, Photo, \u200e\u2068#New\nSynonyms & Antonyms: 6 Practice Tests (600 MCQs) | Udemy\n6 full-length Synonyms & Anto..., Received, at 1:44 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            5138,
+            498,
+            5231
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Github Top Repositories, \u26a1 zed-industries/gpui is making waves. Here's the full picture.\n\ud83d\udd17 https://github.com/zed-industries..., Received, at 1:26 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            5231,
+            498,
+            5324
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Group, Github Student Developer Pack, \ud835\udd6e\ud835\udd86\ud835\udd95\ud835\udd97\ud835\udd8e\ud835\udd88\ud835\udd94\ud835\udd97\ud835\udd93: \ud83d\udccc\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\u2604\ufe0f\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udccc Table\nQuote \ud83d\udd17AND MANY MORE PRODUCT SUPER CHEAP PRICE IN B0T\n\ud83d\ude33\u2714\ufe0f \u2764..., Received, at 1:00 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            5324,
+            498,
+            5417
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Plus Messenger official, PlusMessenger updated.\n\nNew in version 13.4.6.0:\n\n\u00b7 News settings: topics, auto-translation, archive..., Reactions: \u2764 380, \ud83d\udc4d 104, \ud83c\udf89 31, \ud83d\udc4e 30, \ud83d\udd25 25, \ud83d\udc4c 23, Received, at 12:39 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            5417,
+            498,
+            5510
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Channel, Github Top Repositories, \ud83d\ude80 Meet XiaomingX/ai-money-maker-handbook: a gem from today's GitHub trending list.\n\ud83d\udd17 https://githu..., Received, at 12:38 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            5510,
+            498,
+            5603
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Group, Github Student Developer Pack, \ud835\udd6e\ud835\udd86\ud835\udd95\ud835\udd97\ud835\udd8e\ud835\udd88\ud835\udd94\ud835\udd97\ud835\udd93: \ud83d\udccc\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\u2604\ufe0f\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udd24\ud83d\udccc Table\nQuote \ud83d\udd17AND MANY MORE PRODUCT SUPER CHEAP PRICE IN B0T\n\ud83d\ude33\u2714\ufe0f \u2764..., Received, at 12:00 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            5603,
+            498,
+            5696
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::ElasticScrollBar",
+          "control_type": "GroupControl",
+          "box": [
+            483,
+            167,
+            498,
+            1200
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Dialogs::Suggestions",
+          "control_type": "GroupControl",
+          "box": [
+            108,
+            118,
+            498,
+            167
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Dialogs::Suggestions.class Ui::PlainShadow",
+          "control_type": "GroupControl",
+          "box": [
+            108,
+            166,
+            498,
+            167
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Dialogs::Suggestions.class Ui::ScrollArea",
+          "control_type": "GroupControl",
+          "box": [
+            108,
+            118,
+            498,
+            167
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Dialogs::Suggestions.class Ui::ScrollArea.qt_scrollarea_viewport",
+          "control_type": "GroupControl",
+          "box": [
+            108,
+            118,
+            498,
+            167
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Dialogs::Suggestions.class Ui::ScrollArea.qt_scrollarea_viewport.class Ui::SettingsSlider",
+          "control_type": "GroupControl",
+          "box": [
+            108,
+            118,
+            1083,
+            167
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Ui::PlainShadow",
+          "control_type": "GroupControl",
+          "box": [
+            498,
+            37,
+            499,
+            1200
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Ui::ResizeArea",
+          "control_type": "GroupControl",
+          "box": [
+            498,
+            37,
+            507,
+            1200
+          ],
+          "enabled": true,
+          "is_editable": false
+        }
+      ],
+      "editable_elements": [
+        {
+          "name": "Search",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::RpWidget.class Ui::InputField",
+          "control_type": "EditControl",
+          "box": [
+            124,
+            51,
+            482,
+            103
+          ],
+          "enabled": true,
+          "is_editable": true
+        },
+        {
+          "name": "Search",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::RpWidget.class Ui::InputField.class Ui::InputField::Inner",
+          "control_type": "EditControl",
+          "box": [
+            142,
+            63,
+            437,
+            96
+          ],
+          "enabled": true,
+          "is_editable": true
+        }
+      ],
+      "truncated": false
+    },
+    "document": {
+      "app": "telegram",
+      "window_box": null
+    }
+  },
+  "framework_version": "2.0.0",
+  "app": "telegram",
+  "input_backend": "visible mouse + per-character keyboard (PyAutoGUI/Win32)",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.6",
+    "dpi_scale": 1.5,
+    "screen_size": [
+      1920,
+      1200
+    ],
+    "windows_build": 26300
+  },
+  "policy": {
+    "pointer_only": false,
+    "allow_com_write": false,
+    "allow_nonhuman_fallbacks": false,
+    "allow_overwrite": false,
+    "auto_dismiss_dialogs": false
+  },
+  "config": {
+    "dataset_root": "dataset",
+    "typing_interval": 0.035,
+    "wait_timeout": 15.0,
+    "app_search_timeout": 10.0,
+    "app_result_settle_seconds": 0.6,
+    "app_activation_timeout": 1.5,
+    "resolve_timeout": 4.0,
+    "search_budget_s": 3.0,
+    "poll_interval": 0.25,
+    "time_scale": 1.0,
+    "post_action_wait": 0.2,
+    "observe": "full",
+    "snapshot_max_nodes": 250,
+    "snapshot_max_depth": 8,
+    "snapshot_budget_s": 2.5,
+    "state_probe_limit": 60,
+    "search_max_nodes": 1500,
+    "search_max_depth": 12,
+    "scroll_scan_steps": 6,
+    "scroll_scan_amount": -5,
+    "annotate": false,
+    "draw_cursor": false,
+    "capture_screenshots": false,
+    "image_format": "png",
+    "continue_on_error": false,
+    "log_level": "INFO",
+    "names": {},
+    "policy": {
+      "pointer_only": false,
+      "allow_com_write": false,
+      "allow_nonhuman_fallbacks": false,
+      "allow_overwrite": false,
+      "auto_dismiss_dialogs": false
+    }
+  }
+}

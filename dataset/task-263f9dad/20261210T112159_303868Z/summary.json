@@ -1,0 +1,12 @@
+{
+  "goal": "Clicking the Close button on the Word window title bar to close the application.",
+  "task_id": "task-263f9dad",
+  "status": "complete",
+  "steps": 1,
+  "finished_utc": "2026-12-10T11:22:05.595061+00:00",
+  "app": "word",
+  "pure_human_like": true,
+  "failed_steps": 0,
+  "fallback_steps": 0,
+  "non_human_steps": 0
+}

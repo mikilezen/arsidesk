@@ -1,0 +1,12 @@
+{
+  "goal": "Word is not currently open or focused. I need to open it to proceed with the task.",
+  "task_id": "task-0c6aaf73",
+  "status": "complete",
+  "steps": 5,
+  "finished_utc": "2026-12-09T18:43:05.074150+00:00",
+  "app": "word",
+  "pure_human_like": true,
+  "failed_steps": 0,
+  "fallback_steps": 0,
+  "non_human_steps": 0
+}

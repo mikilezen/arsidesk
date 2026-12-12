@@ -1,0 +1,12 @@
+{
+  "goal": "The address bar must be focused and clicked before typing the URL for ChatGPT.",
+  "task_id": "task-f6e9f6b3",
+  "status": "complete",
+  "steps": 1,
+  "finished_utc": "2026-12-10T11:44:02.667047+00:00",
+  "app": "chrome",
+  "pure_human_like": true,
+  "failed_steps": 0,
+  "fallback_steps": 0,
+  "non_human_steps": 0
+}

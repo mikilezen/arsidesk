@@ -1,0 +1,12 @@
+{
+  "goal": "Telegram is not open or focused, and previous attempts to launch it failed. The current foreground window is 'miki'.",
+  "task_id": "task-49f46419",
+  "status": "complete",
+  "steps": 1,
+  "finished_utc": "2026-12-10T12:28:46.164169+00:00",
+  "app": "telegram",
+  "pure_human_like": true,
+  "failed_steps": 0,
+  "fallback_steps": 0,
+  "non_human_steps": 0
+}
