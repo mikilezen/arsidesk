@@ -1,0 +1,21 @@
+warning: in the working copy of '.github/workflows/ci.yml', LF will be replaced by CRLF the next time Git touches it
+[1mdiff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml[m
+[1mindex 2913143..fcf24ee 100644[m
+[1m--- a/.github/workflows/ci.yml[m
+[1m+++ b/.github/workflows/ci.yml[m
+[36m@@ -26,7 +26,7 @@[m [mjobs:[m
+           cache: pip[m
+           cache-dependency-path: "**/pyproject.toml"[m
+       - run: python -m pip install --upgrade pip[m
+[31m-      - run: python -m pip install ruff import-linter pytest -e apps/agent -e apps/cloud[m
+[32m+[m[32m      - run: python -m pip install ruff import-linter pytest -e apps/agent -e apps/cloud -e packages/cua[m
+       - run: ruff check .[m
+       - run: lint-imports[m
+       - run: pytest[m
+[36m@@ -52,4 +52,4 @@[m [mjobs:[m
+     timeout-minutes: 10[m
+     steps:[m
+       - uses: actions/checkout@v4[m
+[31m-      - run: docker build -f apps/cloud/Dockerfile -t arsidesk-cloud:ci .[m
+\ No newline at end of file[m
+[32m+[m[32m      - run: docker build -f apps/cloud/Dockerfile -t arsidesk-cloud:ci .[m
