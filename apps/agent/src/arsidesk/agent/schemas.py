@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from enum import Enum
-from typing import Any, Dict, List, Literal, Optional, TypedDict
+from typing import Any, Literal, TypedDict
 
 try:
     from pydantic import BaseModel, Field
@@ -13,11 +13,11 @@ except ImportError:  # pragma: no cover - fallback when pydantic is not installe
             for key, value in data.items():
                 setattr(self, key, value)
 
-        def model_dump(self) -> Dict[str, Any]:
+        def model_dump(self) -> dict[str, Any]:
             return dict(self.__dict__)
 
         @classmethod
-        def model_validate(cls, data: Dict[str, Any]) -> "BaseModel":
+        def model_validate(cls, data: dict[str, Any]) -> BaseModel:
             return cls(**data)
 
     def Field(default: Any = None, default_factory: Any = None, **_kwargs: Any) -> Any:  # type: ignore[misc]
@@ -39,15 +39,15 @@ class ProposedAction(BaseModel):
 
     app: str = "generic"
     operation: str = "checkpoint"
-    target: Optional[Any] = None
-    parameters: Dict[str, Any] = Field(default_factory=dict)
+    target: Any | None = None
+    parameters: dict[str, Any] = Field(default_factory=dict)
     thought: str = ""
     reason: str = ""
     expected_outcome: str = ""
-    source_path: Optional[str] = None
-    destination_path: Optional[str] = None
-    recipient: Optional[str] = None
-    file_path: Optional[str] = None
+    source_path: str | None = None
+    destination_path: str | None = None
+    recipient: str | None = None
+    file_path: str | None = None
     done: bool = False
 
     def signature(self) -> str:
@@ -62,13 +62,13 @@ class ProposedAction(BaseModel):
 class RiskAssessment(BaseModel):
     category: ActionCategory = ActionCategory.CONTROL
     risk_score: float = 0.0
-    signals: List[str] = Field(default_factory=list)
+    signals: list[str] = Field(default_factory=list)
 
 
 class PolicyDecision(BaseModel):
     decision: Literal["allow", "require_approval", "deny"] = "deny"
     reason: str = ""
-    approval_prompt: Optional[str] = None
+    approval_prompt: str | None = None
 
 
 class VerificationResult(BaseModel):
@@ -82,22 +82,22 @@ class AgentState(TypedDict, total=False):
 
     task_id: str
     instruction: str
-    authorized_scope: List[str]
-    plan: List[str]
+    authorized_scope: list[str]
+    plan: list[str]
     short_term_memory: str
-    available_actions: List[Dict[str, Any]]
+    available_actions: list[dict[str, Any]]
     current_step: int
-    observation: Dict[str, Any]
-    observation_id: Optional[str]
-    proposed_action: Optional[Dict[str, Any]]
-    risk: Optional[Dict[str, Any]]
-    policy_decision: Optional[Dict[str, Any]]
-    approval_response: Optional[bool]
-    rejected_signatures: List[str]
-    execution_result: Optional[Dict[str, Any]]
-    verification: Optional[Dict[str, Any]]
-    trace_events: List[Dict[str, Any]]
+    observation: dict[str, Any]
+    observation_id: str | None
+    proposed_action: dict[str, Any] | None
+    risk: dict[str, Any] | None
+    policy_decision: dict[str, Any] | None
+    approval_response: bool | None
+    rejected_signatures: list[str]
+    execution_result: dict[str, Any] | None
+    verification: dict[str, Any] | None
+    trace_events: list[dict[str, Any]]
     status: str
-    error: Optional[str]
+    error: str | None
     iteration: int
     max_iterations: int
