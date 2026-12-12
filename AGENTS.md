@@ -16,7 +16,7 @@ When a responsibility, flow, or requirement is unclear, check these documents. I
 
 - ArsiDesk is a Windows 11 desktop application for carrying out selected computer tasks through visible graphical user interface (GUI) interaction.
 - The desktop application uses Electron. The Python agent runtime is in `apps/agent/`, desktop automation is in `packages/cua/`, and the FastAPI service is in `apps/cloud/`.
-- The supplied system diagram shows LangGraph for agent orchestration, OpenAI and Gemini as model providers, SQLite for local storage, and FastAPI connected to Supabase PostgreSQL for cloud services. Follow [`docs/architecture.md`](docs/architecture.md) for this supplied system design. Do not silently replace these choices.
+- The supplied system diagram shows LangGraph for agent orchestration, OpenAI and Gemini as model providers, SQLite for local storage, and FastAPI for cloud services. Follow [`docs/architecture.md`](docs/architecture.md) for this supplied system design. Do not silently replace these choices.
 - The initial supported desktop applications are Microsoft Word, Excel, PowerPoint, and File Explorer, with other selected applications only where supported.
 - GUI interaction is the main way the agent performs computer operations. Office skills, MCP connections, and direct tools or APIs are supporting methods; they must follow the same permission checks.
 - Users can provide text and voice instructions in English, Amharic, Afaan Oromoo, and Tigrinya. Voice is an input method only; ArsiDesk is not a spoken conversational chatbot.
