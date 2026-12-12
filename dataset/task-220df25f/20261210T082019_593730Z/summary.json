@@ -1,0 +1,12 @@
+{
+  "goal": "To navigate to a URL, I must first focus the address bar.",
+  "task_id": "task-220df25f",
+  "status": "complete",
+  "steps": 1,
+  "finished_utc": "2026-12-10T08:20:20.742280+00:00",
+  "app": "chrome",
+  "pure_human_like": true,
+  "failed_steps": 0,
+  "fallback_steps": 0,
+  "non_human_steps": 0
+}

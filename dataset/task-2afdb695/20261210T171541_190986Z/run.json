@@ -1,0 +1,846 @@
+{
+  "goal": "Previous open_app attempts timed out at 15s. Increasing wait_timeout to 90s to give Telegram sufficient time to start.",
+  "task_id": "task-2afdb695",
+  "run_id": "20261210T171541_190986Z",
+  "started_utc": "2026-12-10T17:15:41.190986+00:00",
+  "values": {},
+  "initial_screenshot": "0000.png",
+  "initial_observation": {
+    "ui": {
+      "window": {
+        "name": "\u200emiki (127261)",
+        "class": "class MainWindow",
+        "state": "maximized",
+        "box": [
+          0,
+          0,
+          1920,
+          1128
+        ]
+      },
+      "screen_size": [
+        1920,
+        1200
+      ],
+      "open_windows": [
+        {
+          "title": "ArsiDesk",
+          "class": "Chrome_WidgetWin_1",
+          "state": "normal"
+        },
+        {
+          "title": "ArsiDesk",
+          "class": "Chrome_WidgetWin_1",
+          "state": "normal"
+        },
+        {
+          "title": "Click to Do",
+          "class": "IslandWindow",
+          "state": "normal"
+        },
+        {
+          "title": "\u200emiki (127261)",
+          "class": "Qt6121QWindowIcon",
+          "state": "maximized"
+        },
+        {
+          "title": "NewTaskPage.tsx - arsidesk - Visual Studio Code",
+          "class": "Chrome_WidgetWin_1",
+          "state": "maximized"
+        },
+        {
+          "title": "ChatGPT - Google Chrome",
+          "class": "Chrome_WidgetWin_1",
+          "state": "maximized"
+        },
+        {
+          "title": "Antigravity",
+          "class": "Chrome_WidgetWin_1",
+          "state": "maximized"
+        },
+        {
+          "title": "Welcome - Visual Studio Code",
+          "class": "Chrome_WidgetWin_1",
+          "state": "maximized"
+        },
+        {
+          "title": "ChatGPT",
+          "class": "Chrome_WidgetWin_1",
+          "state": "maximized"
+        },
+        {
+          "title": "Settings",
+          "class": "Windows.UI.Core.CoreWindow",
+          "state": "normal"
+        },
+        {
+          "title": "Settings",
+          "class": "ApplicationFrameWindow",
+          "state": "maximized"
+        },
+        {
+          "title": "Windows Input Experience",
+          "class": "Windows.UI.Core.CoreWindow",
+          "state": "normal"
+        },
+        {
+          "title": "Spotify Free",
+          "class": "Chrome_WidgetWin_1",
+          "state": "minimized"
+        },
+        {
+          "title": "Friends - Discord",
+          "class": "Chrome_WidgetWin_1",
+          "state": "maximized"
+        },
+        {
+          "title": "ArsiDesk",
+          "class": "Chrome_WidgetWin_1",
+          "state": "minimized"
+        },
+        {
+          "title": "Program Manager",
+          "class": "Progman",
+          "state": "normal"
+        }
+      ],
+      "foreground": {
+        "name": "\u200emiki (127261)",
+        "class": "class MainWindow"
+      },
+      "focused": {
+        "name": "Search",
+        "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::RpWidget.class Ui::InputField.class Ui::InputField::Inner",
+        "control_type": "EditControl",
+        "box": [
+          142,
+          62,
+          437,
+          95
+        ]
+      },
+      "elements": [
+        {
+          "name": "System",
+          "automation_id": "MenuBar",
+          "control_type": "MenuBarControl",
+          "box": [
+            0,
+            0,
+            33,
+            33
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "System",
+          "automation_id": "",
+          "control_type": "MenuItemControl",
+          "box": [
+            0,
+            0,
+            33,
+            33
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Minimize",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Restore",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Close",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::Platform::TitleWidget",
+          "control_type": "GroupControl",
+          "box": [
+            0,
+            0,
+            1920,
+            36
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::Platform::TitleWidget.class Ui::RpWidget",
+          "control_type": "GroupControl",
+          "box": [
+            0,
+            0,
+            1920,
+            36
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Minimize",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::Platform::TitleWidget.class Ui::RpWidget.class Ui::IconButton",
+          "control_type": "ButtonControl",
+          "box": [
+            1758,
+            0,
+            1812,
+            36
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Restore",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::Platform::TitleWidget.class Ui::RpWidget.class Ui::IconButton",
+          "control_type": "ButtonControl",
+          "box": [
+            1812,
+            0,
+            1866,
+            36
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Close",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::Platform::TitleWidget.class Ui::RpWidget.class Ui::IconButton",
+          "control_type": "ButtonControl",
+          "box": [
+            1866,
+            0,
+            1920,
+            36
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::Platform::TitleWidget.class Ui::PlainShadow",
+          "control_type": "GroupControl",
+          "box": [
+            0,
+            35,
+            1920,
+            36
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget",
+          "control_type": "GroupControl",
+          "box": [
+            0,
+            36,
+            1920,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget",
+          "control_type": "GroupControl",
+          "box": [
+            0,
+            36,
+            1920,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget",
+          "control_type": "GroupControl",
+          "box": [
+            0,
+            36,
+            108,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Main menu",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::SideBarButton",
+          "control_type": "ButtonControl",
+          "box": [
+            0,
+            36,
+            108,
+            117
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea",
+          "control_type": "GroupControl",
+          "box": [
+            0,
+            117,
+            108,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea.qt_scrollarea_viewport",
+          "control_type": "GroupControl",
+          "box": [
+            0,
+            117,
+            108,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea.qt_scrollarea_viewport.class Ui::VerticalLayout",
+          "control_type": "GroupControl",
+          "box": [
+            0,
+            117,
+            108,
+            905
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Chat Folders",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea.qt_scrollarea_viewport.class Ui::VerticalLayout.class Window::`anonymous namespace'::TabListLayout",
+          "control_type": "ListControl",
+          "box": [
+            0,
+            117,
+            108,
+            812
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "All chats (379 unread chats)",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea.qt_scrollarea_viewport.class Ui::VerticalLayout.class Window::`anonymous namespace'::TabListLayout.class Ui::SideBarButton",
+          "control_type": "ListItemControl",
+          "box": [
+            0,
+            117,
+            108,
+            210
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Personal (2 unread chats)",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea.qt_scrollarea_viewport.class Ui::VerticalLayout.class Window::`anonymous namespace'::TabListLayout.class Ui::SideBarButton",
+          "control_type": "ListItemControl",
+          "box": [
+            0,
+            210,
+            108,
+            303
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "File (14 unread chats)",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea.qt_scrollarea_viewport.class Ui::VerticalLayout.class Window::`anonymous namespace'::TabListLayout.class Ui::SideBarButton",
+          "control_type": "ListItemControl",
+          "box": [
+            0,
+            303,
+            108,
+            396
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channels (306 unread chats)",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea.qt_scrollarea_viewport.class Ui::VerticalLayout.class Window::`anonymous namespace'::TabListLayout.class Ui::SideBarButton",
+          "control_type": "ListItemControl",
+          "box": [
+            0,
+            396,
+            108,
+            489
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Bots (84 unread chats)",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea.qt_scrollarea_viewport.class Ui::VerticalLayout.class Window::`anonymous namespace'::TabListLayout.class Ui::SideBarButton",
+          "control_type": "ListItemControl",
+          "box": [
+            0,
+            489,
+            108,
+            582
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Data science (16 unread chats)",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea.qt_scrollarea_viewport.class Ui::VerticalLayout.class Window::`anonymous namespace'::TabListLayout.class Ui::SideBarButton",
+          "control_type": "ListItemControl",
+          "box": [
+            0,
+            582,
+            108,
+            697
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "\ud83d\udcda DevPack (16 unread chats)",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea.qt_scrollarea_viewport.class Ui::VerticalLayout.class Window::`anonymous namespace'::TabListLayout.class Ui::SideBarButton",
+          "control_type": "ListItemControl",
+          "box": [
+            0,
+            697,
+            108,
+            812
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Edit",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea.qt_scrollarea_viewport.class Ui::VerticalLayout.class Ui::SideBarButton",
+          "control_type": "ButtonControl",
+          "box": [
+            0,
+            812,
+            108,
+            905
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget",
+          "control_type": "GroupControl",
+          "box": [
+            108,
+            36,
+            1920,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class HistoryWidget",
+          "control_type": "GroupControl",
+          "box": [
+            498,
+            36,
+            1920,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget",
+          "control_type": "GroupControl",
+          "box": [
+            108,
+            36,
+            498,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::RpWidget",
+          "control_type": "GroupControl",
+          "box": [
+            108,
+            36,
+            498,
+            117
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Search",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::RpWidget.class Ui::IconButton",
+          "control_type": "ButtonControl",
+          "box": [
+            48,
+            46,
+            108,
+            106
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Search",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::RpWidget.class Ui::InputField",
+          "control_type": "EditControl",
+          "box": [
+            124,
+            50,
+            482,
+            102
+          ],
+          "enabled": true,
+          "is_editable": true
+        },
+        {
+          "name": "Search",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::RpWidget.class Ui::InputField.class Ui::InputField::Inner",
+          "control_type": "EditControl",
+          "box": [
+            142,
+            62,
+            437,
+            95
+          ],
+          "enabled": true,
+          "is_editable": true
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::RpWidget.class Ui::InputField.class Ui::InputField::Inner.qt_scrollarea_viewport",
+          "control_type": "GroupControl",
+          "box": [
+            142,
+            62,
+            437,
+            95
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Cancel search",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::RpWidget.class Ui::CrossButton",
+          "control_type": "ButtonControl",
+          "box": [
+            430,
+            50,
+            482,
+            102
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Dialogs::Suggestions",
+          "control_type": "GroupControl",
+          "box": [
+            108,
+            117,
+            498,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Dialogs::Suggestions.class Ui::PlainShadow",
+          "control_type": "GroupControl",
+          "box": [
+            108,
+            165,
+            498,
+            166
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Dialogs::Suggestions.class Ui::ScrollArea",
+          "control_type": "GroupControl",
+          "box": [
+            108,
+            117,
+            498,
+            166
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Dialogs::Suggestions.class Ui::ScrollArea.qt_scrollarea_viewport",
+          "control_type": "GroupControl",
+          "box": [
+            108,
+            117,
+            498,
+            166
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Dialogs::Suggestions.class Ui::ScrollArea.qt_scrollarea_viewport.class Ui::SettingsSlider",
+          "control_type": "GroupControl",
+          "box": [
+            108,
+            117,
+            1083,
+            166
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Dialogs::Suggestions.class Ui::ElasticScroll",
+          "control_type": "GroupControl",
+          "box": [
+            108,
+            166,
+            498,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Dialogs::Suggestions.class Ui::ElasticScroll.class Ui::VerticalLayout",
+          "control_type": "GroupControl",
+          "box": [
+            108,
+            166,
+            498,
+            4577
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Dialogs::Suggestions.class Ui::ElasticScroll.class Ui::VerticalLayout.class Ui::SlideWrap<class Dialogs::TopPeersStrip>",
+          "control_type": "GroupControl",
+          "box": [
+            108,
+            166,
+            498,
+            323
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Dialogs::Suggestions.class Ui::ElasticScroll.class Ui::VerticalLayout.class Ui::SlideWrap<class PeerListContent>",
+          "control_type": "GroupControl",
+          "box": [
+            108,
+            323,
+            498,
+            4577
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Dialogs::Suggestions.class Ui::ElasticScroll.class Ui::ElasticScrollBar",
+          "control_type": "GroupControl",
+          "box": [
+            483,
+            166,
+            498,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Ui::PlainShadow",
+          "control_type": "GroupControl",
+          "box": [
+            498,
+            36,
+            499,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Ui::ResizeArea",
+          "control_type": "GroupControl",
+          "box": [
+            498,
+            36,
+            507,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        }
+      ],
+      "editable_elements": [
+        {
+          "name": "Search",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::RpWidget.class Ui::InputField",
+          "control_type": "EditControl",
+          "box": [
+            124,
+            50,
+            482,
+            102
+          ],
+          "enabled": true,
+          "is_editable": true
+        },
+        {
+          "name": "Search",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::RpWidget.class Ui::InputField.class Ui::InputField::Inner",
+          "control_type": "EditControl",
+          "box": [
+            142,
+            62,
+            437,
+            95
+          ],
+          "enabled": true,
+          "is_editable": true
+        }
+      ],
+      "truncated": false
+    },
+    "document": {
+      "app": "telegram",
+      "window_box": null
+    }
+  },
+  "framework_version": "2.0.0",
+  "app": "telegram",
+  "input_backend": "visible mouse + per-character keyboard (PyAutoGUI/Win32)",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.6",
+    "dpi_scale": 1.5,
+    "screen_size": [
+      1920,
+      1200
+    ],
+    "windows_build": 26300
+  },
+  "policy": {
+    "pointer_only": false,
+    "allow_com_write": false,
+    "allow_nonhuman_fallbacks": false,
+    "allow_overwrite": false,
+    "auto_dismiss_dialogs": false
+  },
+  "config": {
+    "dataset_root": "dataset",
+    "typing_interval": 0.035,
+    "wait_timeout": 15.0,
+    "app_search_timeout": 10.0,
+    "app_result_settle_seconds": 0.6,
+    "app_activation_timeout": 1.5,
+    "resolve_timeout": 4.0,
+    "search_budget_s": 3.0,
+    "poll_interval": 0.25,
+    "time_scale": 1.0,
+    "post_action_wait": 0.2,
+    "observe": "full",
+    "snapshot_max_nodes": 250,
+    "snapshot_max_depth": 8,
+    "snapshot_budget_s": 2.5,
+    "state_probe_limit": 60,
+    "search_max_nodes": 1500,
+    "search_max_depth": 12,
+    "scroll_scan_steps": 6,
+    "scroll_scan_amount": -5,
+    "annotate": false,
+    "draw_cursor": false,
+    "capture_screenshots": false,
+    "image_format": "png",
+    "continue_on_error": false,
+    "log_level": "INFO",
+    "names": {},
+    "policy": {
+      "pointer_only": false,
+      "allow_com_write": false,
+      "allow_nonhuman_fallbacks": false,
+      "allow_overwrite": false,
+      "auto_dismiss_dialogs": false
+    }
+  }
+}

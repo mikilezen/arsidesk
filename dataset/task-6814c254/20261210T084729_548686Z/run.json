@@ -1,0 +1,3487 @@
+{
+  "goal": "Telegram app is not open or found in the window list, so I must open it.",
+  "task_id": "task-6814c254",
+  "run_id": "20261210T084729_548686Z",
+  "started_utc": "2026-12-10T08:47:29.548686+00:00",
+  "values": {},
+  "initial_screenshot": "0000.png",
+  "initial_observation": {
+    "ui": {
+      "window": {
+        "name": "\u200emiki (125946)",
+        "class": "class MainWindow",
+        "state": "maximized",
+        "box": [
+          0,
+          0,
+          1920,
+          1128
+        ]
+      },
+      "screen_size": [
+        1920,
+        1200
+      ],
+      "open_windows": [
+        {
+          "title": "ArsiDesk",
+          "class": "Chrome_WidgetWin_1",
+          "state": "normal"
+        },
+        {
+          "title": "ArsiDesk",
+          "class": "Chrome_WidgetWin_1",
+          "state": "normal"
+        },
+        {
+          "title": "Click to Do",
+          "class": "IslandWindow",
+          "state": "normal"
+        },
+        {
+          "title": "\u200emiki (125946)",
+          "class": "Qt6121QWindowIcon",
+          "state": "maximized"
+        },
+        {
+          "title": ".env - arsidesk - Visual Studio Code",
+          "class": "Chrome_WidgetWin_1",
+          "state": "maximized"
+        },
+        {
+          "title": "ArsiDesk",
+          "class": "Chrome_WidgetWin_1",
+          "state": "minimized"
+        },
+        {
+          "title": "API keys | Google AI Studio - Google Chrome",
+          "class": "Chrome_WidgetWin_1",
+          "state": "maximized"
+        },
+        {
+          "title": "Sign in to continue to Google Antigravity - School - Microsoft\u200b Edge",
+          "class": "Chrome_WidgetWin_1",
+          "state": "maximized"
+        },
+        {
+          "title": "Antigravity",
+          "class": "Chrome_WidgetWin_1",
+          "state": "maximized"
+        },
+        {
+          "title": "[Movies_Hislordship on TG] - VLC media player",
+          "class": "Qt5QWindowIcon",
+          "state": "minimized"
+        },
+        {
+          "title": "Templates | 21st - Google Chrome",
+          "class": "Chrome_WidgetWin_1",
+          "state": "minimized"
+        },
+        {
+          "title": "Windows Input Experience",
+          "class": "Windows.UI.Core.CoreWindow",
+          "state": "normal"
+        },
+        {
+          "title": "Program Manager",
+          "class": "Progman",
+          "state": "normal"
+        }
+      ],
+      "foreground": {
+        "name": "\u200emiki (125946)",
+        "class": "class MainWindow"
+      },
+      "focused": {
+        "name": "",
+        "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget",
+        "control_type": "GroupControl",
+        "box": [
+          108,
+          36,
+          498,
+          1128
+        ]
+      },
+      "elements": [
+        {
+          "name": "System",
+          "automation_id": "MenuBar",
+          "control_type": "MenuBarControl",
+          "box": [
+            0,
+            0,
+            33,
+            33
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "System",
+          "automation_id": "",
+          "control_type": "MenuItemControl",
+          "box": [
+            0,
+            0,
+            33,
+            33
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Minimize",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Restore",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Close",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::Platform::TitleWidget",
+          "control_type": "GroupControl",
+          "box": [
+            0,
+            0,
+            1920,
+            36
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::Platform::TitleWidget.class Ui::RpWidget",
+          "control_type": "GroupControl",
+          "box": [
+            0,
+            0,
+            1920,
+            36
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Minimize",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::Platform::TitleWidget.class Ui::RpWidget.class Ui::IconButton",
+          "control_type": "ButtonControl",
+          "box": [
+            1758,
+            0,
+            1812,
+            36
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Restore",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::Platform::TitleWidget.class Ui::RpWidget.class Ui::IconButton",
+          "control_type": "ButtonControl",
+          "box": [
+            1812,
+            0,
+            1866,
+            36
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Close",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::Platform::TitleWidget.class Ui::RpWidget.class Ui::IconButton",
+          "control_type": "ButtonControl",
+          "box": [
+            1866,
+            0,
+            1920,
+            36
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::Platform::TitleWidget.class Ui::PlainShadow",
+          "control_type": "GroupControl",
+          "box": [
+            0,
+            35,
+            1920,
+            36
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget",
+          "control_type": "GroupControl",
+          "box": [
+            0,
+            36,
+            1920,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget",
+          "control_type": "GroupControl",
+          "box": [
+            0,
+            36,
+            1920,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget",
+          "control_type": "GroupControl",
+          "box": [
+            0,
+            36,
+            108,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Main menu",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::SideBarButton",
+          "control_type": "ButtonControl",
+          "box": [
+            0,
+            36,
+            108,
+            117
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea",
+          "control_type": "GroupControl",
+          "box": [
+            0,
+            117,
+            108,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea.qt_scrollarea_viewport",
+          "control_type": "GroupControl",
+          "box": [
+            0,
+            117,
+            108,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea.qt_scrollarea_viewport.class Ui::VerticalLayout",
+          "control_type": "GroupControl",
+          "box": [
+            0,
+            117,
+            108,
+            905
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Chat Folders",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea.qt_scrollarea_viewport.class Ui::VerticalLayout.class Window::`anonymous namespace'::TabListLayout",
+          "control_type": "ListControl",
+          "box": [
+            0,
+            117,
+            108,
+            812
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "All chats (378 unread chats)",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea.qt_scrollarea_viewport.class Ui::VerticalLayout.class Window::`anonymous namespace'::TabListLayout.class Ui::SideBarButton",
+          "control_type": "ListItemControl",
+          "box": [
+            0,
+            117,
+            108,
+            210
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Personal (2 unread chats)",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea.qt_scrollarea_viewport.class Ui::VerticalLayout.class Window::`anonymous namespace'::TabListLayout.class Ui::SideBarButton",
+          "control_type": "ListItemControl",
+          "box": [
+            0,
+            210,
+            108,
+            303
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "File (14 unread chats)",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea.qt_scrollarea_viewport.class Ui::VerticalLayout.class Window::`anonymous namespace'::TabListLayout.class Ui::SideBarButton",
+          "control_type": "ListItemControl",
+          "box": [
+            0,
+            303,
+            108,
+            396
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Channels (304 unread chats)",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea.qt_scrollarea_viewport.class Ui::VerticalLayout.class Window::`anonymous namespace'::TabListLayout.class Ui::SideBarButton",
+          "control_type": "ListItemControl",
+          "box": [
+            0,
+            396,
+            108,
+            489
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Bots (84 unread chats)",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea.qt_scrollarea_viewport.class Ui::VerticalLayout.class Window::`anonymous namespace'::TabListLayout.class Ui::SideBarButton",
+          "control_type": "ListItemControl",
+          "box": [
+            0,
+            489,
+            108,
+            582
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Data science (16 unread chats)",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea.qt_scrollarea_viewport.class Ui::VerticalLayout.class Window::`anonymous namespace'::TabListLayout.class Ui::SideBarButton",
+          "control_type": "ListItemControl",
+          "box": [
+            0,
+            582,
+            108,
+            697
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "\ud83d\udcda DevPack (15 unread chats)",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea.qt_scrollarea_viewport.class Ui::VerticalLayout.class Window::`anonymous namespace'::TabListLayout.class Ui::SideBarButton",
+          "control_type": "ListItemControl",
+          "box": [
+            0,
+            697,
+            108,
+            812
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Edit",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class Ui::RpWidget.class Ui::ScrollArea.qt_scrollarea_viewport.class Ui::VerticalLayout.class Ui::SideBarButton",
+          "control_type": "ButtonControl",
+          "box": [
+            0,
+            812,
+            108,
+            905
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget",
+          "control_type": "GroupControl",
+          "box": [
+            108,
+            36,
+            1920,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class HistoryWidget",
+          "control_type": "GroupControl",
+          "box": [
+            498,
+            36,
+            1920,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget",
+          "control_type": "GroupControl",
+          "box": [
+            108,
+            36,
+            498,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::RpWidget",
+          "control_type": "GroupControl",
+          "box": [
+            108,
+            36,
+            498,
+            117
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Search",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::RpWidget.class Ui::IconButton",
+          "control_type": "ButtonControl",
+          "box": [
+            48,
+            46,
+            108,
+            106
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Search",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::RpWidget.class Ui::InputField",
+          "control_type": "EditControl",
+          "box": [
+            124,
+            50,
+            482,
+            102
+          ],
+          "enabled": true,
+          "is_editable": true
+        },
+        {
+          "name": "Search",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::RpWidget.class Ui::InputField.class Ui::InputField::Inner",
+          "control_type": "EditControl",
+          "box": [
+            142,
+            62,
+            437,
+            95
+          ],
+          "enabled": true,
+          "is_editable": true
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::RpWidget.class Ui::InputField.class Ui::InputField::Inner.qt_scrollarea_viewport",
+          "control_type": "GroupControl",
+          "box": [
+            142,
+            62,
+            437,
+            95
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll",
+          "control_type": "GroupControl",
+          "box": [
+            108,
+            117,
+            498,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout",
+          "control_type": "GroupControl",
+          "box": [
+            108,
+            117,
+            498,
+            29784
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Chats",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListControl",
+          "box": [
+            108,
+            117,
+            498,
+            29784
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Sifen, Muted, \ud83e\udd13, Received, at 10:23 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            117,
+            498,
+            210
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Saved Messages, miki, Online, Video, \u200e\u2068\ud83c\udfac Enjoy the show, miki!\n\n\ud83d\udccc The Matrix (1999) \u2022 720p\n\nNo signup. No ads. Just pure cinema...., Received, yesterday at 10:22 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            210,
+            498,
+            303
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "... -, Muted, Not seen, 87323234 (1).jpg, yesterday at 9:15 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            303,
+            498,
+            396
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Kuma., Muted, Sra., Received, yesterday at 8:04 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            396,
+            498,
+            489
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Yosi, Muted, Seen, NS part 4_created.csv, yesterday at 10:41 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            489,
+            498,
+            582
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Sentayehu\ud83d\udcaa, Muted, Miki system admin anchiga asegebign endat resagn...16062/16, Reactions: \ud83d\udc4d, Received, 12/8/2026 at 8:41 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            582,
+            498,
+            675
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Dd @eba, Muted, abrehamshiferawude12@arsi. 0900780177, Received, 12/8/2026 at 2:48 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            675,
+            498,
+            768
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "\u01b3\u016f\u01b4\u01b4\u00e5\u00e5, Muted, yusufhashimtibeso12@arsiun.edu.et, Received, 12/8/2026 at 2:30 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            768,
+            498,
+            861
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Berhanu Sisay, Muted, Seen, arsides.pdf, \u200e\u2068Group 3 Proposal\u2069, 12/8/2026 at 2:18 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            861,
+            498,
+            954
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Netsi, Muted, Awo gebitolignl gin 100 yikeral, Received, 12/8/2026 at 1:56 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            954,
+            498,
+            1047
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "God's house, betelgadisademise12@arsiun.edu.et, Received, 12/8/2026 at 11:32 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            1047,
+            498,
+            1140
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Muhe Red, Muted, Yeah man, Received, 12/7/2026 at 10:23 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            1140,
+            498,
+            1233
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Sadik Abas, Muted, Seen, arsidesk.pdf, 12/7/2026 at 8:08 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            1233,
+            498,
+            1326
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Ism S, Muted, https://docs.google.com/forms/d/1j7IT60RSxYeyets3JamV0GAsNNdLJ4ttqiGMpf4LmQk/edit, Received, 12/7/2026 at 7:41 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            1326,
+            498,
+            1419
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": ", Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            1419,
+            498,
+            1512
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Mom, Muted, Seen, 20191.docx, 11/29/2026 at 10:07 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            1512,
+            498,
+            1605
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "., Not seen, \u120f\u12e8, 11/29/2026 at 9:45 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            1605,
+            498,
+            1698
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Milki Dorm, Muted, Seen, ppts_simple_notes.pptx, \u200e\u2068updated\u2069, 11/27/2026 at 8:58 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            1698,
+            498,
+            1791
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Firatolin Tefera, Muted, Seen, github.com/mikilezen/saba, Reactions: \ud83d\udc4d, 11/26/2026 at 7:24 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            1791,
+            498,
+            1884
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Zed, Muted, Seen, \ud83d\ude01No it's not me, 11/24/2026 at 7:30 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            1884,
+            498,
+            1977
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Abeba, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            1977,
+            498,
+            2070
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Jo Dorm, Muted, https://www.youtube.com/@ridewithyohy, Received, 11/12/2026 at 10:09 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            2070,
+            498,
+            2163
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Remedan CS, Seen, Alew selamnw, 11/4/2026 at 11:18 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            2163,
+            498,
+            2256
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "yoni, Muted, Not seen, thank you Mr Yonas!, 11/3/2026 at 4:38 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            2256,
+            498,
+            2349
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Gani Tige, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            2349,
+            498,
+            2442
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Behailu, Muted, Seen, Mikiyas zenebe, 10/29/2026 at 8:16 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            2442,
+            498,
+            2535
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Yishak, Muted, Video, Received, 10/28/2026 at 9:05 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            2535,
+            498,
+            2628
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Dechu T, Muted, Seen, Chacha_Arsi_Competition(new).pptx, \u200e\u2068Updated\u2069, 10/28/2026 at 10:38 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            2628,
+            498,
+            2721
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Rebira, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            2721,
+            498,
+            2814
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Shambel, Muted, thanks miko, Received, 10/26/2026 at 8:39 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            2814,
+            498,
+            2907
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "TOLA, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            2907,
+            498,
+            3000
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Dajanee, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            3000,
+            498,
+            3093
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Moti, Muted, Thanks mikisha, Received, 10/11/2026 at 5:41 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            3093,
+            498,
+            3186
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Eva, Muted, Not seen, Naa am not interested, 10/9/2026 at 9:51 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            3186,
+            498,
+            3279
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Lekun, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            3279,
+            498,
+            3372
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Misbha, Muted, isti fixi argi yahona sira aply iyaraku nw project tayikogn nw, Received, 10/6/2026 at 9:06 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            3372,
+            498,
+            3465
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Kebede Aragaw, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            3465,
+            498,
+            3558
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Service Notifications, Telegram Tashale mmd, Verified, Muted, Login code: 38868. Do not give this code to anyone, even if they say they are from Telegram!\n\n\u2757\ufe0fThis..., Received, 9/29/2026 at 6:41 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            3558,
+            498,
+            3651
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Tewahido, Muted, https://t.me/yehulucreative, Received, 9/17/2026 at 9:55 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            3651,
+            498,
+            3744
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Game Manager, Muted, Hello sorry for just entering ur dm\u00a0 i just want ro introduce my service i just want to know maybe y..., Received, 9/16/2026 at 1:15 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            3744,
+            498,
+            3837
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "INSA Talent Center, Seen, but I have not received a response yet could you please help me get the letter??, 9/16/2026 at 9:38 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            3837,
+            498,
+            3930
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Ramila, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            3930,
+            498,
+            4023
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Ashmi_MEUnicorn, Premium, Muted, Hello, Good Day! \ud83d\udc4b\n\nMy name is Ashmi, and I\u2019m part of the Unicorn team within the Meta Earth (ME Pa..., Received, 9/7/2026 at 9:34 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            4023,
+            498,
+            4116
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Miki, Muted, Not seen, Am a 3rd yr and this is my internship time\nDoees the summercampp provide or fill out the internship ..., 9/6/2026 at 1:30 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            4116,
+            498,
+            4209
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Gosa ATTGQ, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            4209,
+            498,
+            4302
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "BlueCards, Premium, Muted, Voice message, Received, 9/2/2026 at 5:44 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            4302,
+            498,
+            4395
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Debele Abera Arsi Univ, Muted, Seen, Arsiun startup, 8/28/2026 at 3:02 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            4395,
+            498,
+            4488
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Inas, Muted, i will check, Received, 8/27/2026 at 3:33 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            4488,
+            498,
+            4581
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Sime, Muted, Seen, Hi sime some website that used for this summer camp that may have security issue that accidentally e..., 8/23/2026 at 10:10 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            4581,
+            498,
+            4674
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "fisa tufa, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            4674,
+            498,
+            4767
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Tekeray Kuli, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            4767,
+            498,
+            4860
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Meron Solomon, Muted, Seen, Photo, Reactions: \ud83d\udc4d, 8/21/2026 at 5:41 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            4860,
+            498,
+            4953
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Ethael, Muted, Robel, Received, 8/21/2026 at 12:57 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            4953,
+            498,
+            5046
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Deleted Account, Deleted Account, Muted, Photo, \u200e\u2068\ud83d\udc0a GMGN \u2014 The Fastest Multi-Chain Meme Trading Terminal \ud83d\udd25\n\n\ud83d\udcca every wallet ranked by 30d P..., Received, 8/20/2026 at 7:49 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            5046,
+            498,
+            5139
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "FisehatsionAA Stephen's, Muted, Seen, eshi, Reactions: \ud83d\udc4d, 8/20/2026 at 8:48 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            5139,
+            498,
+            5232
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Mesfin Dorm, Muted, Seen, aan nw antes, 8/19/2026 at 7:56 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            5232,
+            498,
+            5325
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "ua0d, Muted, Seen, \ud83d\ude4f, 8/19/2026 at 2:25 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            5325,
+            498,
+            5418
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "\u0262\u1d07\u0299\u0280\u1d07\u1d0d\u1d07\ua731\u1d0b\u1d07\u029f, Muted, Seen, mikiyas.pdf, \u200e\u2068mikiyas zenebe\u2069, 8/19/2026 at 2:24 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            5418,
+            498,
+            5511
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "SAMUEL, Muted, Seen, mblock.pdf, 8/19/2026 at 1:37 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            5511,
+            498,
+            5604
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Abreham N., Muted, 8.5, Received, 8/14/2026 at 11:56 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            5604,
+            498,
+            5697
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Nathan Yena leji, Muted, Seen, eshi beka alkerm, 8/6/2026 at 6:51 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            5697,
+            498,
+            5790
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "\ud83d\ude36\u200d\ud83c\udf2b\ufe0f, Muted, Seen, Mikiyas zenebe \nCtc-6581, 8/6/2026 at 3:55 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            5790,
+            498,
+            5883
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Ephrem, Muted, Seen, Photo, 8/2/2026 at 9:01 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            5883,
+            498,
+            5976
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "\u13d2\u13a7\u13f0\u13cb\u13dd\ud83c\udfad, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            5976,
+            498,
+            6069
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Yab, Muted, Seen, i can't attend, 7/22/2026 at 1:55 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            6069,
+            498,
+            6162
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Betisha, Muted, Hy, Received, 7/1/2026 at 7:47 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            6162,
+            498,
+            6255
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Misker, Muted, hi Miki,\nYou applied a job on afrijobs for Agentic AI / Prompt Engineering Lead role right?\nI want y..., Received, 6/27/2026 at 9:54 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            6255,
+            498,
+            6348
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "M\u2764M, Muted, Awo\nHayyee miki\u2764\ud83d\ude4f, Received, 6/26/2026 at 4:20 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            6348,
+            498,
+            6441
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Minase Tilaye, Muted, Thanks we'll review and contact you soon, Received, 6/25/2026 at 10:07 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            6441,
+            498,
+            6534
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "\u271d\ufe0f\u2763\ufe0f, Muted, Tnx abate, Received, 6/23/2026 at 4:54 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            6534,
+            498,
+            6627
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": ". ........, Muted, \ud83d\udc65 Refer & Earn Program\n\n\ud83d\ude80 Invite your friends and earn limitless crypto!\n\ud83c\udf81 You will receive $1.00..., Received, 6/22/2026 at 12:53 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            6627,
+            498,
+            6720
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Tedla1, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            6720,
+            498,
+            6813
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "<\ud83e\udd76/>, Muted, What about a postal code, Received, 6/1/2026 at 5:15 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            6813,
+            498,
+            6906
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Ch Ko, Muted, Endee \n\nLemin mikii?, Received, 5/31/2026 at 4:04 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            6906,
+            498,
+            6999
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "\ud83c\udf10, Muted, Seen, Vvbbn bb, 5/21/2026 at 11:03 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            6999,
+            498,
+            7092
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Eden, Muted, FixBet1.zip, Received, 5/17/2026 at 9:06 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            7092,
+            498,
+            7185
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Qasim, Seen, New Text Document.txt, 5/17/2026 at 11:28 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            7185,
+            498,
+            7278
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Iftu, Muted, hayye eshi, Received, 5/16/2026 at 5:02 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            7278,
+            498,
+            7371
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "KIDUS(bebisha), Muted, Photo, \u200e\u2068\ud83c\udfa4\ud83c\udfa4\ud83c\udfa4\ud83c\udfa4\ud83c\udfa4\ud83c\udfa4\ud83c\udfa4\ud83c\udfa4\ud83c\udfa4\ud83c\udfa4\ud83c\udfa4\ud83c\udfa4\ud83c\udfa4\ud83c\udfa4\n\u00a0 \n\u120d\u12e9 \u12e8\u12a0\u130b\u1354 \u12a5\u1293 \u12e8\u1218\u1238\u129b\u129b \u1218\u122d\u1210\u130d\u1265\u122d \n\n\u12e8\u1264\u1270-\u12ed\u1235\u1200\u1245 \u12a5\u1293\u1275 \u12a5\u1293 \u12a0\u1263\u1276\u127d \u12a8\u12a0\u12eb\u1276\u127b\u127d\u1201 \u130b\u122d \u1260..., Received, 5/16/2026 at 8:07 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            7371,
+            498,
+            7464
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Murad, Muted, Photo, Received, 5/15/2026 at 1:35 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            7464,
+            498,
+            7557
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Deleted Account, Deleted Account, Muted, Seen, Photo, 5/15/2026 at 12:16 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            7557,
+            498,
+            7650
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Sultan Boset, Muted, \"C:\\Program Files\\MySQL\\MySQL Server 9.7\\bin\\mysql.exe\" -u avnadmin --password=AVNS_r7IOHDp-XAaFIz1j..., Received, 5/11/2026 at 2:38 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            7650,
+            498,
+            7743
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Khalid, Muted, Eee, Received, 5/11/2026 at 11:34 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            7743,
+            498,
+            7836
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Menbe M..., Muted, Thxs betm miki, Received, 5/9/2026 at 2:00 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            7836,
+            498,
+            7929
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Deleted Account, Deleted Account, Muted, \u041a\u0430\u043a \u0440\u0430\u0437 \u0434\u0443\u043c\u0430\u043b\u0430 \u043d\u0430\u0447\u0430\u0442\u044c \u0441 \u044d\u0442\u0438\u0445 \u0442\u0435\u0445\u043d\u043e\u043b\u043e\u0433\u0438\u0439, \u0430 \u043a\u0430\u043a \u043f\u043e\u0441\u043e\u0432\u0435\u0442\u043e\u0432\u0430\u043b\u0438 \u0431\u044b \u0438\u0445 \u0438\u0437\u0443\u0447\u0430\u0442\u044c?, Received, 5/8/2026 at 10:08 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            7929,
+            498,
+            8022
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "A A, Muted, Seen, PortsGuard.exe, 5/7/2026 at 10:17 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            8022,
+            498,
+            8115
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Mubarek, Muted, miki ketamachek ye local host step  tsaflng, Received, 5/6/2026 at 10:27 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            8115,
+            498,
+            8208
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Kedir Ahmed, Muted, https://uni.mirchaye.nebe.org.et, Received, 5/1/2026 at 4:12 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            8208,
+            498,
+            8301
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Nardi Adiye, Muted, Seen, eshi, 4/30/2026 at 1:53 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            8301,
+            498,
+            8394
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Abeni Dorm, Muted, Bich, Received, 4/22/2026 at 2:41 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            8394,
+            498,
+            8487
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Aziz, Muted, https://changemakeraward.com/share/id-mo2yd1vhu5xhpx1pff.html?cat=cat_health_advocate, Received, 4/21/2026 at 8:25 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            8487,
+            498,
+            8580
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Hayile Tsehay, Muted, Not seen, adm (2).pdf, 4/20/2026 at 2:31 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            8580,
+            498,
+            8673
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Nakib Jahan, Muted, Seen, Start it please https://www.github.com/megents/megent, 4/8/2026 at 11:35 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            8673,
+            498,
+            8766
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Deleted Account, Deleted Account, Muted, Seen, Bro star https://www.github.com/megents/megent, 4/8/2026 at 11:33 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            8766,
+            498,
+            8859
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Abichi, Muted, Seen, Thanks, 4/6/2026 at 8:58 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            8859,
+            498,
+            8952
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "abenezer, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            8952,
+            498,
+            9045
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "AMS 2, Muted, Seen, github.com/mikilezen, 3/19/2026 at 12:29 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            9045,
+            498,
+            9138
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Bona, Premium, Muted, Seen, Eshi, 3/18/2026 at 8:59 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            9138,
+            498,
+            9231
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Mekidi, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            9231,
+            498,
+            9324
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "fa\u2122, Muted, Yemen class, Received, 2/20/2026 at 8:50 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            9324,
+            498,
+            9417
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Nasi\ud83d\udc51, Muted, Yes submit it by this Wednesday., Received, 2/17/2026 at 5:46 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            9417,
+            498,
+            9510
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Fahmi Kemal, Muted, Seen, And registration, 2/6/2026 at 2:35 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            9510,
+            498,
+            9603
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Deleted Account, Deleted Account, Muted, \u24c2enu menu, Received, 1/31/2026 at 3:21 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            9603,
+            498,
+            9696
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Deleted Account, Deleted Account, Muted, 13 new messages, This message couldn't be displayed on your device due to copyright infringement., Received, 1/28/2026 at 1:29 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            9696,
+            498,
+            9789
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Nafuuu, Muted, Thankuuu, Received, 1/20/2026 at 3:39 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            9789,
+            498,
+            9882
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "\u00b0\u00b0, Muted, Aw\ud83d\ude14, Received, 1/18/2026 at 10:00 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            9882,
+            498,
+            9975
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Bh\u2122, Muted, Seen, nnn.pdf, 1/15/2026 at 5:37 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            9975,
+            498,
+            10068
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "M B, Muted, Amen (3) Enkuan Abro Aderesen, Received, 1/9/2026 at 4:20 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            10068,
+            498,
+            10161
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Roba Bekele, Muted, Seen, assigment 2.zip, 1/5/2026 at 8:10 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            10161,
+            498,
+            10254
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "@ke, Muted, Seen, assigment 2.zip, 1/5/2026 at 7:22 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            10254,
+            498,
+            10347
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Deleted Account, Deleted Account, Muted, Seen, CREATE DATABASE IF NOT EXISTS hotel_db;\nUSE hotel_db;\n\n-- Users Table (Role: 'ADMIN' or 'USER')\nCREA..., 1/4/2026 at 9:57 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            10347,
+            498,
+            10440
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Deleted Account, Deleted Account, Muted, Seen, HotelReservation.zip, 1/4/2026 at 5:14 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            10440,
+            498,
+            10533
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "., Muted, seminarschedule292025.docx, Received, 12/30/2025 at 9:59 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            10533,
+            498,
+            10626
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Eyos, Muted, Seen, Video, 12/29/2025 at 6:49 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            10626,
+            498,
+            10719
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "\ud835\udcd0\ud835\udced, Muted, Seen, https://chatgpt.com/gg/v/692d82d95dc081a09b04371b3f3026c0?token=o403rkwTDXpQL9ItkSNaEA, 12/26/2025 at 8:41 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            10719,
+            498,
+            10812
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Namaaf\u23f3MY AGE APP, Muted, \ud83d\udc4b Sticker, Received, 12/25/2025 at 4:15 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            10812,
+            498,
+            10905
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "M H, Muted, Seen, import java.io.*;\nimport java.net.*;\nimport javax.swing.*;\n\npublic class Server {\n\n    public static..., 12/17/2025 at 6:14 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            10905,
+            498,
+            10998
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Geda, Muted, Seen, Anchi kagegnesh ybekal, 11/28/2025 at 9:24 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            10998,
+            498,
+            11091
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Dana, Muted, Dear Applicant,\nUnfortunately, after careful consideration, we have chosen to proceed with other can..., Received, 11/24/2025 at 11:09 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            11091,
+            498,
+            11184
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Stafrica, Muted, Seen, I\u2019m very interested in the role and happy to share project examples or join an interview whenever co..., 11/5/2025 at 10:22 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            11184,
+            498,
+            11277
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Sultan, Muted, Seen, Mr Sultan this is the conceptual proposal, 10/29/2025 at 10:23 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            11277,
+            498,
+            11370
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "False Dichotomy, Muted, Seen, Chapter 6.ppt, 10/21/2025 at 7:40 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            11370,
+            498,
+            11463
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "\u1243\u1208\u12a0\u1265, Muted, https://t.me/freelance_ethio, Received, 10/21/2025 at 10:01 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            11463,
+            498,
+            11556
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Deleted Account, Deleted Account, Muted, Seen, /start, 10/20/2025 at 12:52 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            11556,
+            498,
+            11649
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Dereje Girma, Muted, import java.awt.*;\n\n/*\n<applet code=\"GroupAnimationApplet.class\" width=\"500\" height=\"300\"></applet>\n..., Received, 10/15/2025 at 8:57 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            11649,
+            498,
+            11742
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "\u0154\u00f8\u2077, Muted, Seen, ```\n import java.applet.Applet;\nimport java.awt.*;\nimport java.util.Random;\n\n/* \n<applet code=\"Group..., 10/15/2025 at 2:41 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            11742,
+            498,
+            11835
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Mom, Muted, miiki gabah ende, Received, 8/30/2025 at 6:30 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            11835,
+            498,
+            11928
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "</\u00f1\u00ebt>, Seen, Not much, 8/27/2025 at 8:20 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            11928,
+            498,
+            12021
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Temesgen Ars, Muted, Event lay esketegegnk deres chgr ylwm gn betebalebt seat megegnt alebk, Received, 8/27/2025 at 9:41 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            12021,
+            498,
+            12114
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Wende, Muted, Not seen, endetnh, 7/28/2025 at 2:02 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            12114,
+            498,
+            12207
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Deleted Account, Deleted Account, Muted, You can send any amount of coin here\n0x08aAeFC016A3DebD55A7AAF6882C8b773642aFea, Received, 7/3/2025 at 11:22 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            12207,
+            498,
+            12300
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Duressa Deksiso, Muted, Seen, I\u2019d be happy to show more details if you\u2019re interested.\nThank you!, 6/23/2025 at 2:22 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            12300,
+            498,
+            12393
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Deleted Account, Deleted Account, Muted, Seen, hi, 6/14/2025 at 3:58 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            12393,
+            498,
+            12486
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "@ \u963f\u535c\u675c\u52d2, Muted, Seen, hayyee, 6/9/2025 at 10:11 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            12486,
+            498,
+            12579
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Deleted Account, Deleted Account, Muted, Seen, Arsi University-2.pdf, 6/2/2025 at 6:24 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            12579,
+            498,
+            12672
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "tsi_____y, Muted, Seen, How was the pitch, 5/31/2025 at 9:38 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            12672,
+            498,
+            12765
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Marcus Ayele, Muted, Thanks, Received, 5/29/2025 at 2:32 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            12765,
+            498,
+            12858
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Melese . D 3, Muted, Seen, Ehen sira, 5/26/2025 at 7:40 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            12858,
+            498,
+            12951
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Loundary, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            12951,
+            498,
+            13044
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Deleted Account, Deleted Account, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            13044,
+            498,
+            13137
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Froomsa Gada b, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            13137,
+            498,
+            13230
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Pheni, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            13230,
+            498,
+            13323
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Belete Habesha, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            13323,
+            498,
+            13416
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Amere SSE, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            13416,
+            498,
+            13509
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Ganiyoo, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            13509,
+            498,
+            13602
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "mekush, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            13602,
+            498,
+            13695
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Wandimagnyi, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            13695,
+            498,
+            13788
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Elias Sulxan, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            13788,
+            498,
+            13881
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Deleted Account, Deleted Account, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            13881,
+            498,
+            13974
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Gabbisaa, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            13974,
+            498,
+            14067
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Caaltuu M, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            14067,
+            498,
+            14160
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Mengistu ACC, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            14160,
+            498,
+            14253
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Chu Mish, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            14253,
+            498,
+            14346
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Wesene2, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            14346,
+            498,
+            14439
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Bekele Research, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            14439,
+            498,
+            14532
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Fikaadu, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            14532,
+            498,
+            14625
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Fayyoo Mm, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            14625,
+            498,
+            14718
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Abrish Sol, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            14718,
+            498,
+            14811
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Dr Mehamed, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            14811,
+            498,
+            14904
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Bajaj Abdo",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            14904,
+            498,
+            14997
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Brhaanuu ISSD, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            14997,
+            498,
+            15090
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Melese, Muted, Seen, 10Q bro, 4/2/2025 at 9:22 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            15090,
+            498,
+            15183
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "saad, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            15183,
+            498,
+            15276
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Marena, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            15276,
+            498,
+            15369
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Bitanya, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            15369,
+            498,
+            15462
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Mohamed Abdo, Muted, Seen, Group 1_LabAssignment.zip, \u200e\u2068Information Technology 2yr  Introduction to IT Lab Assignment\u2069, 3/22/2025 at 10:31 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            15462,
+            498,
+            15555
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Wesene Dada, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            15555,
+            498,
+            15648
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Bele, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            15648,
+            498,
+            15741
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Merga Ambo, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            15741,
+            498,
+            15834
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Gazuye, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            15834,
+            498,
+            15927
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Alamayo ATTGQO, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            15927,
+            498,
+            16020
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Saniya, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            16020,
+            498,
+            16113
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Deleted Account, Deleted Account, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            16113,
+            498,
+            16206
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Deleted Account, Deleted Account, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            16206,
+            498,
+            16299
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Rahima, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            16299,
+            498,
+            16392
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Deleted Account, Deleted Account, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            16392,
+            498,
+            16485
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Deleted Account, Deleted Account, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            16485,
+            498,
+            16578
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Werqu, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            16578,
+            498,
+            16671
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Kira Ayinalem, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            16671,
+            498,
+            16764
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Nahom, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            16764,
+            498,
+            16857
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Mustefa, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            16857,
+            498,
+            16950
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Deleted Account, Deleted Account, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            16950,
+            498,
+            17043
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Alemu Axion, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            17043,
+            498,
+            17136
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Imaway, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            17136,
+            498,
+            17229
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Deleted Account, Deleted Account, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            17229,
+            498,
+            17322
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Deleted Account, Deleted Account, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            17322,
+            498,
+            17415
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Yanetu, Muted, Seen, ayechwalwn \ud83d\udc4d, 1/8/2025 at 10:32 AM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            17415,
+            498,
+            17508
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Wushuu/Nigusuu Baqqalaa, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            17508,
+            498,
+            17601
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Wide Estaf, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            17601,
+            498,
+            17694
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Deleted Account, Deleted Account, Muted, 24/7 Online hot girls \u2764\ufe0f\u200d\ud83d\udd25\ud83d\udd25, Received, 12/31/2024 at 6:09 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            17694,
+            498,
+            17787
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Mikir Bet Ayire, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            17787,
+            498,
+            17880
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Alex, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            17880,
+            498,
+            17973
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Wangari D, Muted, Seen,  In C++, the execution starts from the `main` function. Here's the flow of the code execution:\n\n1. *..., 12/6/2024 at 5:08 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            17973,
+            498,
+            18066
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Temesgen Bakkoo, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            18066,
+            498,
+            18159
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Deleted Account, Deleted Account, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            18159,
+            498,
+            18252
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Deleted Account, Deleted Account, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            18252,
+            498,
+            18345
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Jemu Kibe, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            18345,
+            498,
+            18438
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "., Muted, Seen, ante paw neh, 11/20/2024 at 8:33 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            18438,
+            498,
+            18531
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Chuchiye, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            18531,
+            498,
+            18624
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Kasiye2, Muted, Seen, https://t.me/oxen_land_bot?startapp=166726990, 11/17/2024 at 8:13 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            18624,
+            498,
+            18717
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Hirpasaa, Muted, Not seen, https://t.me/oxen_land_bot?startapp=166726990, 11/17/2024 at 8:13 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            18717,
+            498,
+            18810
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Kasaye Charu, Muted, Seen, https://t.me/oxen_land_bot?startapp=166726990, 11/17/2024 at 7:41 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            18810,
+            498,
+            18903
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Abebe Sori, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            18903,
+            498,
+            18996
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Maru ESE, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            18996,
+            498,
+            19089
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Deleted Account, Deleted Account, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            19089,
+            498,
+            19182
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Deleted Account, Deleted Account, Verified, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            19182,
+            498,
+            19275
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "\u1260\u120b\u12ed \u1295\u130d\u12f5 \u1241\u1325\u1325\u122d, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            19275,
+            498,
+            19368
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Henok, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            19368,
+            498,
+            19461
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Deleted Account, Deleted Account, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            19461,
+            498,
+            19554
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Getnet, Muted",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            19554,
+            498,
+            19647
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Ahmd Ciroo, Muted, Not seen, 4_5801058880410621045.pdf, \u200e\u20684_5801058880410621045.pdf\u2069, 10/16/2024 at 3:29 PM",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::ElasticScroll.class Ui::VerticalLayout.class Dialogs::InnerWidget",
+          "control_type": "ListItemControl",
+          "box": [
+            108,
+            19647,
+            498,
+            19740
+          ],
+          "enabled": true,
+          "is_editable": false
+        }
+      ],
+      "editable_elements": [
+        {
+          "name": "Search",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::RpWidget.class Ui::InputField",
+          "control_type": "EditControl",
+          "box": [
+            124,
+            50,
+            482,
+            102
+          ],
+          "enabled": true,
+          "is_editable": true
+        },
+        {
+          "name": "Search",
+          "automation_id": "class Core::Sandbox.class MainWindow.class Ui::RpWidget.class Ui::RpWidget.class MainWidget.class Dialogs::Widget.class Ui::RpWidget.class Ui::InputField.class Ui::InputField::Inner",
+          "control_type": "EditControl",
+          "box": [
+            142,
+            62,
+            437,
+            95
+          ],
+          "enabled": true,
+          "is_editable": true
+        }
+      ],
+      "truncated": true
+    },
+    "document": {
+      "app": "telegram",
+      "window_box": null
+    }
+  },
+  "framework_version": "2.0.0",
+  "app": "telegram",
+  "input_backend": "visible mouse + per-character keyboard (PyAutoGUI/Win32)",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.6",
+    "dpi_scale": 1.5,
+    "screen_size": [
+      1920,
+      1200
+    ],
+    "windows_build": 26300
+  },
+  "policy": {
+    "pointer_only": false,
+    "allow_com_write": false,
+    "allow_nonhuman_fallbacks": false,
+    "allow_overwrite": false,
+    "auto_dismiss_dialogs": false
+  },
+  "config": {
+    "dataset_root": "dataset",
+    "typing_interval": 0.035,
+    "wait_timeout": 15.0,
+    "app_search_timeout": 10.0,
+    "app_result_settle_seconds": 0.6,
+    "app_activation_timeout": 1.5,
+    "resolve_timeout": 4.0,
+    "search_budget_s": 3.0,
+    "poll_interval": 0.25,
+    "time_scale": 1.0,
+    "post_action_wait": 0.2,
+    "observe": "full",
+    "snapshot_max_nodes": 250,
+    "snapshot_max_depth": 8,
+    "snapshot_budget_s": 2.5,
+    "state_probe_limit": 60,
+    "search_max_nodes": 1500,
+    "search_max_depth": 12,
+    "scroll_scan_steps": 6,
+    "scroll_scan_amount": -5,
+    "annotate": false,
+    "draw_cursor": false,
+    "capture_screenshots": false,
+    "image_format": "png",
+    "continue_on_error": false,
+    "log_level": "INFO",
+    "names": {},
+    "policy": {
+      "pointer_only": false,
+      "allow_com_write": false,
+      "allow_nonhuman_fallbacks": false,
+      "allow_overwrite": false,
+      "auto_dismiss_dialogs": false
+    }
+  }
+}

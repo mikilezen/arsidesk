@@ -1,0 +1,12 @@
+{
+  "goal": "The instruction is to open Word, and no Word window is currently open.",
+  "task_id": "task-0d45503f",
+  "status": "complete",
+  "steps": 5,
+  "finished_utc": "2026-12-10T08:04:00.357758+00:00",
+  "app": "word",
+  "pure_human_like": true,
+  "failed_steps": 0,
+  "fallback_steps": 0,
+  "non_human_steps": 0
+}

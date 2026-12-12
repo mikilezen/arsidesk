@@ -1,0 +1,12 @@
+{
+  "goal": "Allowing more time for the system to stabilize after previous launch failures.",
+  "task_id": "task-8185ae4f",
+  "status": "complete",
+  "steps": 1,
+  "finished_utc": "2026-12-11T17:58:58.227499+00:00",
+  "app": "telegram",
+  "pure_human_like": true,
+  "failed_steps": 0,
+  "fallback_steps": 0,
+  "non_human_steps": 0
+}

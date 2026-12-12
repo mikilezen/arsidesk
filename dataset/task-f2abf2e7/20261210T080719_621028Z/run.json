@@ -1,0 +1,1021 @@
+{
+  "goal": "To access the slide creation and editing tools, the Home tab must be active.",
+  "task_id": "task-f2abf2e7",
+  "run_id": "20261210T080719_621028Z",
+  "started_utc": "2026-12-10T08:07:19.621028+00:00",
+  "values": {},
+  "initial_screenshot": "0000.png",
+  "initial_observation": {
+    "ui": {
+      "window": {
+        "name": "Presentation1 - PowerPoint",
+        "class": "PPTFrameClass",
+        "state": "maximized",
+        "box": [
+          -11,
+          -11,
+          1931,
+          1139
+        ]
+      },
+      "screen_size": [
+        1920,
+        1200
+      ],
+      "open_windows": [
+        {
+          "title": "ArsiDesk",
+          "class": "Chrome_WidgetWin_1",
+          "state": "normal"
+        },
+        {
+          "title": "Click to Do",
+          "class": "IslandWindow",
+          "state": "normal"
+        },
+        {
+          "title": "Presentation1 - PowerPoint",
+          "class": "PPTFrameClass",
+          "state": "maximized"
+        },
+        {
+          "title": "Refactor Main Py For Fast...",
+          "class": "Chrome_WidgetWin_1",
+          "state": "maximized"
+        },
+        {
+          "title": "server.py - arsidesk - Visual Studio Code",
+          "class": "Chrome_WidgetWin_1",
+          "state": "maximized"
+        },
+        {
+          "title": "ArsiDesk",
+          "class": "Chrome_WidgetWin_1",
+          "state": "minimized"
+        },
+        {
+          "title": "React Components, Templates & Themes \u2014 12,000+ Crafted UI | 21st - Google Chrome",
+          "class": "Chrome_WidgetWin_1",
+          "state": "maximized"
+        },
+        {
+          "title": "Templates | 21st - Google Chrome",
+          "class": "Chrome_WidgetWin_1",
+          "state": "maximized"
+        },
+        {
+          "title": "React Components, Templates & Themes \u2014 12,000+ Crafted UI | 21st and 1 more page - School - Microsoft\u200b Edge",
+          "class": "Chrome_WidgetWin_1",
+          "state": "maximized"
+        },
+        {
+          "title": "[Movies_Hislordship on TG] - VLC media player",
+          "class": "Qt5QWindowIcon",
+          "state": "maximized"
+        },
+        {
+          "title": "Windows Input Experience",
+          "class": "Windows.UI.Core.CoreWindow",
+          "state": "normal"
+        },
+        {
+          "title": "Program Manager",
+          "class": "Progman",
+          "state": "normal"
+        }
+      ],
+      "foreground": {
+        "name": "Presentation1 - PowerPoint",
+        "class": "PPTFrameClass"
+      },
+      "focused": {
+        "name": "",
+        "automation_id": "1071",
+        "control_type": "PaneControl",
+        "box": [
+          -11,
+          222,
+          1931,
+          1106
+        ]
+      },
+      "elements": [
+        {
+          "name": "DropShadowTop",
+          "automation_id": "",
+          "control_type": "PaneControl",
+          "box": [
+            0,
+            267,
+            1920,
+            276
+          ],
+          "enabled": false,
+          "is_editable": false
+        },
+        {
+          "name": "MsoDockTop",
+          "automation_id": "",
+          "control_type": "PaneControl",
+          "box": [
+            0,
+            0,
+            1920,
+            267
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Ribbon",
+          "automation_id": "",
+          "control_type": "PaneControl",
+          "box": [
+            0,
+            0,
+            1920,
+            267
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Ribbon",
+          "automation_id": "",
+          "control_type": "PaneControl",
+          "box": [
+            0,
+            0,
+            1920,
+            267
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Quick Access Toolbar",
+          "automation_id": "",
+          "control_type": "ToolBarControl",
+          "box": [
+            63,
+            0,
+            292,
+            72
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Save",
+          "automation_id": "FileSave",
+          "control_type": "ButtonControl",
+          "box": [
+            63,
+            14,
+            105,
+            57
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Undo",
+          "automation_id": "Undo",
+          "control_type": "SplitButtonControl",
+          "box": [
+            106,
+            14,
+            162,
+            57
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Redo",
+          "automation_id": "RedoOrRepeat",
+          "control_type": "ButtonControl",
+          "box": [
+            163,
+            14,
+            205,
+            57
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "From Beginning",
+          "automation_id": "SlideShowFromBeginning",
+          "control_type": "ButtonControl",
+          "box": [
+            206,
+            14,
+            248,
+            57
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Customize Quick Access Toolbar",
+          "automation_id": "",
+          "control_type": "MenuItemControl",
+          "box": [
+            250,
+            13,
+            292,
+            59
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "\u202aPresentation1\u202c  -  PowerPoint",
+          "automation_id": "",
+          "control_type": "TitleBarControl",
+          "box": [
+            293,
+            0,
+            713,
+            72
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Type to search and use the up and down arrow keys to navigate",
+          "automation_id": "TellMeControlAnchor",
+          "control_type": "MenuItemControl",
+          "box": [
+            713,
+            12,
+            1231,
+            60
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Microsoft search",
+          "automation_id": "TellMeTextBoxAutomationId",
+          "control_type": "EditControl",
+          "box": [
+            774,
+            21,
+            1212,
+            53
+          ],
+          "enabled": true,
+          "is_editable": true
+        },
+        {
+          "name": "Miki Zen",
+          "automation_id": "MeControlWidget",
+          "control_type": "MenuItemControl",
+          "box": [
+            1629,
+            0,
+            1704,
+            72
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Minimize",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            1704,
+            0,
+            1776,
+            72
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Restore Down",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            1776,
+            0,
+            1848,
+            72
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Close",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            1848,
+            0,
+            1920,
+            72
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "File Tab",
+          "automation_id": "FileTabButton",
+          "control_type": "ButtonControl",
+          "box": [
+            6,
+            72,
+            87,
+            117
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Ribbon Tabs",
+          "automation_id": "",
+          "control_type": "TabControl",
+          "box": [
+            87,
+            72,
+            1902,
+            117
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Home",
+          "automation_id": "TabHome",
+          "control_type": "TabItemControl",
+          "box": [
+            87,
+            72,
+            170,
+            117
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": true
+        },
+        {
+          "name": "Insert",
+          "automation_id": "TabInsert",
+          "control_type": "TabItemControl",
+          "box": [
+            171,
+            72,
+            251,
+            117
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Draw",
+          "automation_id": "TabDrawInk",
+          "control_type": "TabItemControl",
+          "box": [
+            252,
+            72,
+            325,
+            117
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Design",
+          "automation_id": "TabDesign",
+          "control_type": "TabItemControl",
+          "box": [
+            326,
+            72,
+            416,
+            117
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Transitions",
+          "automation_id": "TabTransitions",
+          "control_type": "TabItemControl",
+          "box": [
+            417,
+            72,
+            541,
+            117
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Animations",
+          "automation_id": "TabAnimations",
+          "control_type": "TabItemControl",
+          "box": [
+            542,
+            72,
+            672,
+            117
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Slide Show",
+          "automation_id": "TabSlideShow",
+          "control_type": "TabItemControl",
+          "box": [
+            673,
+            72,
+            800,
+            117
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Record",
+          "automation_id": "TabRecording",
+          "control_type": "TabItemControl",
+          "box": [
+            801,
+            72,
+            890,
+            117
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Review",
+          "automation_id": "TabReview",
+          "control_type": "TabItemControl",
+          "box": [
+            891,
+            72,
+            981,
+            117
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "View",
+          "automation_id": "TabView",
+          "control_type": "TabItemControl",
+          "box": [
+            982,
+            72,
+            1053,
+            117
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Help",
+          "automation_id": "HelpTab",
+          "control_type": "TabItemControl",
+          "box": [
+            1054,
+            72,
+            1124,
+            117
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "selected": false
+        },
+        {
+          "name": "Drawing Tools",
+          "automation_id": "",
+          "control_type": "GroupControl",
+          "box": [
+            1125,
+            72,
+            1279,
+            117
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Share",
+          "automation_id": "",
+          "control_type": "MenuItemControl",
+          "box": [
+            1797,
+            72,
+            1902,
+            117
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Lower Ribbon",
+          "automation_id": "",
+          "control_type": "PaneControl",
+          "box": [
+            12,
+            117,
+            1866,
+            267
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Home",
+          "automation_id": "",
+          "control_type": "GroupControl",
+          "box": [
+            18,
+            117,
+            1866,
+            267
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Ribbon Display Options",
+          "automation_id": "",
+          "control_type": "MenuItemControl",
+          "box": [
+            1872,
+            231,
+            1902,
+            261
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "MsoDockBottom",
+          "automation_id": "",
+          "control_type": "PaneControl",
+          "box": [
+            0,
+            1095,
+            1920,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Status Bar",
+          "automation_id": "",
+          "control_type": "PaneControl",
+          "box": [
+            0,
+            1095,
+            1920,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Status Bar",
+          "automation_id": "",
+          "control_type": "StatusBarControl",
+          "box": [
+            0,
+            1095,
+            1920,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "View Indicator Slide 1 of 1",
+          "automation_id": "",
+          "control_type": "TextControl",
+          "box": [
+            6,
+            1096,
+            107,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Spell Check No Errors",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            112,
+            1096,
+            159,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Language English (United States)",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            159,
+            1096,
+            337,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Accessibility Checker Accessibility: Good to go",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            337,
+            1096,
+            556,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Notes ",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            1150,
+            1096,
+            1241,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Comments ",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            1246,
+            1096,
+            1372,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Normal",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            1387,
+            1096,
+            1447,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "toggle": "on"
+        },
+        {
+          "name": "Slide Sorter",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            1447,
+            1096,
+            1507,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "toggle": "off"
+        },
+        {
+          "name": "Reading View",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            1507,
+            1096,
+            1567,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "toggle": "off"
+        },
+        {
+          "name": "Slide Show",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            1567,
+            1096,
+            1627,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false,
+          "toggle": "off"
+        },
+        {
+          "name": "Zoom Out",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            1628,
+            1096,
+            1654,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Zoom",
+          "automation_id": "",
+          "control_type": "SliderControl",
+          "box": [
+            1654,
+            1096,
+            1804,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Zoom Out",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            1654,
+            1096,
+            1702,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Position",
+          "automation_id": "",
+          "control_type": "ThumbControl",
+          "box": [
+            1702,
+            1103,
+            1710,
+            1120
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Zoom In",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            1710,
+            1096,
+            1804,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Zoom In",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            1804,
+            1096,
+            1830,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Zoom 70%",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            1830,
+            1096,
+            1884,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Zoom to Fit ",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            1884,
+            1096,
+            1920,
+            1128
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Workspace",
+          "automation_id": "3244",
+          "control_type": "PaneControl",
+          "box": [
+            0,
+            267,
+            1920,
+            1095
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "",
+          "automation_id": "1071",
+          "control_type": "PaneControl",
+          "box": [
+            -11,
+            222,
+            1931,
+            1106
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "System",
+          "automation_id": "MenuBar",
+          "control_type": "MenuBarControl",
+          "box": [
+            0,
+            0,
+            33,
+            33
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "System",
+          "automation_id": "",
+          "control_type": "MenuItemControl",
+          "box": [
+            0,
+            0,
+            33,
+            33
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Minimize",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Restore",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "enabled": true,
+          "is_editable": false
+        },
+        {
+          "name": "Close",
+          "automation_id": "",
+          "control_type": "ButtonControl",
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "enabled": true,
+          "is_editable": false
+        }
+      ],
+      "editable_elements": [
+        {
+          "name": "Microsoft search",
+          "automation_id": "TellMeTextBoxAutomationId",
+          "control_type": "EditControl",
+          "box": [
+            774,
+            21,
+            1212,
+            53
+          ],
+          "enabled": true,
+          "is_editable": true
+        }
+      ],
+      "truncated": false
+    },
+    "document": {
+      "app": "powerpoint",
+      "window_box": [
+        -11,
+        -11,
+        1931,
+        1139
+      ]
+    }
+  },
+  "framework_version": "2.0.0",
+  "app": "powerpoint",
+  "input_backend": "visible mouse + per-character keyboard (PyAutoGUI/Win32)",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.6",
+    "dpi_scale": 1.5,
+    "screen_size": [
+      1920,
+      1200
+    ],
+    "windows_build": 26300
+  },
+  "policy": {
+    "pointer_only": false,
+    "allow_com_write": false,
+    "allow_nonhuman_fallbacks": false,
+    "allow_overwrite": false,
+    "auto_dismiss_dialogs": false
+  },
+  "config": {
+    "dataset_root": "dataset",
+    "typing_interval": 0.035,
+    "wait_timeout": 15.0,
+    "app_search_timeout": 10.0,
+    "app_result_settle_seconds": 0.6,
+    "app_activation_timeout": 1.5,
+    "resolve_timeout": 4.0,
+    "search_budget_s": 3.0,
+    "poll_interval": 0.25,
+    "time_scale": 1.0,
+    "post_action_wait": 0.2,
+    "observe": "full",
+    "snapshot_max_nodes": 250,
+    "snapshot_max_depth": 8,
+    "snapshot_budget_s": 2.5,
+    "state_probe_limit": 60,
+    "search_max_nodes": 1500,
+    "search_max_depth": 12,
+    "scroll_scan_steps": 6,
+    "scroll_scan_amount": -5,
+    "annotate": false,
+    "draw_cursor": false,
+    "capture_screenshots": false,
+    "image_format": "png",
+    "continue_on_error": false,
+    "log_level": "INFO",
+    "names": {},
+    "policy": {
+      "pointer_only": false,
+      "allow_com_write": false,
+      "allow_nonhuman_fallbacks": false,
+      "allow_overwrite": false,
+      "auto_dismiss_dialogs": false
+    }
+  }
+}

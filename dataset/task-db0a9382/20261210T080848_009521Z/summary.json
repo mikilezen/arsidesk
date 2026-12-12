@@ -1,0 +1,12 @@
+{
+  "goal": "Focus was lost to the ArsiDesk window after the previous click. Restoring focus to PowerPoint is required before I can interact with the slide content.",
+  "task_id": "task-db0a9382",
+  "status": "complete",
+  "steps": 0,
+  "finished_utc": "2026-12-10T08:08:48.122819+00:00",
+  "app": "powerpoint",
+  "pure_human_like": true,
+  "failed_steps": 0,
+  "fallback_steps": 0,
+  "non_human_steps": 0
+}

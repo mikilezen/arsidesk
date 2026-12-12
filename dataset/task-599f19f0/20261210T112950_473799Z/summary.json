@@ -1,0 +1,14 @@
+{
+  "goal": "Telegram needs to be opened to search for saved messages.",
+  "task_id": "task-599f19f0",
+  "status": "failed",
+  "steps": 5,
+  "finished_utc": "2026-12-10T11:30:07.936396+00:00",
+  "app": "telegram",
+  "pure_human_like": true,
+  "failed_steps": 0,
+  "fallback_steps": 0,
+  "non_human_steps": 0,
+  "error": "WindowNotFound: Could not open Telegram: start_menu: Telegram did not open within 15s.  [hint: Raise wait_timeout, or run --dump-ui to check the window class/title in this app's WindowSpec.] | direct: blocked (shared open timeout expired)  [hint: Check the Start button / search names with --dump-ui, or allow --allow-fallback-launch.]",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\omnibook\\Desktop\\New folder (9)\\arsidesk\\packages\\cua\\runner.py\", line 926, in run\n    self.run_actions(task[\"actions\"])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\omnibook\\Desktop\\New folder (9)\\arsidesk\\packages\\cua\\runner.py\", line 857, in run_actions\n    self.execute_action(action)\n    ~~~~~~~~~~~~~~~~~~~^^^^^^^^\n  File \"C:\\Users\\omnibook\\Desktop\\New folder (9)\\arsidesk\\packages\\cua\\runner.py\", line 823, in execute_action\n    spec.handler(self, action)\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"C:\\Users\\omnibook\\Desktop\\New folder (9)\\arsidesk\\packages\\cua\\builtin_actions.py\", line 155, in _open_app\n    r.open_app(adapter, strategies=a.get(\"strategies\"), timeout=a.get(\"timeout\"))\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\omnibook\\Desktop\\New folder (9)\\arsidesk\\packages\\cua\\runner.py\", line 788, in open_app\n    raise WindowNotFound(\n    ...<2 lines>...\n    )\ncua.errors.WindowNotFound: Could not open Telegram: start_menu: Telegram did not open within 15s.  [hint: Raise wait_timeout, or run --dump-ui to check the window class/title in this app's WindowSpec.] | direct: blocked (shared open timeout expired)  [hint: Check the Start button / search names with --dump-ui, or allow --allow-fallback-launch.]\n"
+}

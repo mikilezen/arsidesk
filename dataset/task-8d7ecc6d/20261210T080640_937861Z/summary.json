@@ -1,0 +1,12 @@
+{
+  "goal": "PowerPoint is not currently running or focused. We need to open it to start creating the presentation.",
+  "task_id": "task-8d7ecc6d",
+  "status": "complete",
+  "steps": 5,
+  "finished_utc": "2026-12-10T08:06:45.202154+00:00",
+  "app": "powerpoint",
+  "pure_human_like": true,
+  "failed_steps": 0,
+  "fallback_steps": 0,
+  "non_human_steps": 0
+}

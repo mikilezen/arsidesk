@@ -1,0 +1,12 @@
+{
+  "goal": "Navigating to Microsoft Copilot is required to ask the query about ArsiDesk.",
+  "task_id": "task-b2fb8d3b",
+  "status": "complete",
+  "steps": 1,
+  "finished_utc": "2026-12-10T11:52:33.761991+00:00",
+  "app": "chrome",
+  "pure_human_like": true,
+  "failed_steps": 0,
+  "fallback_steps": 0,
+  "non_human_steps": 0
+}

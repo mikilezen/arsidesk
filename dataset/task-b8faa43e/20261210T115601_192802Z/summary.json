@@ -1,0 +1,12 @@
+{
+  "goal": "Copilot is already open (maximized) but not in the foreground. Using 'generic' app with the window title 'Copilot' to focus it correctly.",
+  "task_id": "task-b8faa43e",
+  "status": "complete",
+  "steps": 0,
+  "finished_utc": "2026-12-10T11:56:01.300268+00:00",
+  "app": "generic",
+  "pure_human_like": true,
+  "failed_steps": 0,
+  "fallback_steps": 0,
+  "non_human_steps": 0
+}
