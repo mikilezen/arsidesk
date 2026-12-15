@@ -1601,6 +1601,28 @@ button {
   gap: 8px;
 }
 
+.btn-toast-remove {
+  height: 28px;
+  width: auto;
+  padding: 0 10px;
+  border-radius: 6px;
+  background: var(--accent-primary);
+  border: 1px solid var(--accent-primary);
+  color: #ffffff;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 120ms ease;
+}
+
+.btn-toast-remove:hover {
+  opacity: 0.9;
+}
+
 .provider-model-chips {
   display: flex;
   flex-wrap: wrap;

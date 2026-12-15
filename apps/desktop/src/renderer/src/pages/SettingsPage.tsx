@@ -476,7 +476,7 @@ export function SettingsPage({
             </button>
             <button
               type="button"
-              className="btn-primary"
+              className="btn-toast-remove"
               onClick={async () => {
                 const target = confirmRemoveProvider;
                 setConfirmRemoveProvider(null);
