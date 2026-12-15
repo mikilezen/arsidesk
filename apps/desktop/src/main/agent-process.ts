@@ -5,6 +5,19 @@ import fs from 'node:fs';
 import http from 'node:http';
 import net from 'node:net';
 import path from 'node:path';
+import {
+  getAgentProviderEnv,
+  getAgentProvidersPayload,
+  installProvider,
+  listProviders,
+  removeProvider,
+  testProviderConnection,
+  upsertProvider,
+  type ProviderConfigPublic,
+  type ProviderTestInput,
+  type ProviderTestResult,
+  type UpsertProviderInput,
+} from './provider-config';
 
 export interface AgentConnectionInfo {
   baseUrl: string;
@@ -100,8 +113,44 @@ function isTrustedSender(senderUrl: string): boolean {
   );
 }
 
+async function syncProvidersToAgent(): Promise<void> {
+  if (!connectionInfo) return;
+  const body = JSON.stringify({ providers: getAgentProvidersPayload() });
+  const targetUrl = new URL(`${connectionInfo.baseUrl}/providers/config`);
+  await new Promise<void>((resolve) => {
+    const req = http.request(
+      targetUrl,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Content-Length': Buffer.byteLength(body),
+          Authorization: `Bearer ${connectionInfo?.token ?? ''}`,
+        },
+      },
+      (res) => {
+        res.resume();
+        resolve();
+      }
+    );
+    req.on('error', () => resolve());
+    req.setTimeout(2_000, () => {
+      req.destroy();
+      resolve();
+    });
+    req.write(body);
+    req.end();
+  });
+}
+
 export function registerAgentIpc(): void {
   ipcMain.removeHandler('agent:get-connection');
+  ipcMain.removeHandler('providers:list');
+  ipcMain.removeHandler('providers:install');
+  ipcMain.removeHandler('providers:upsert');
+  ipcMain.removeHandler('providers:remove');
+  ipcMain.removeHandler('providers:test');
+
   ipcMain.handle('agent:get-connection', async (event): Promise<AgentConnectionInfo | null> => {
     const senderUrl = event.senderFrame?.url ?? '';
     if (!isTrustedSender(senderUrl)) {
@@ -115,6 +164,58 @@ export function registerAgentIpc(): void {
     }
     return null;
   });
+
+  ipcMain.handle('providers:list', async (event): Promise<ProviderConfigPublic[]> => {
+    const senderUrl = event.senderFrame?.url ?? '';
+    if (!isTrustedSender(senderUrl)) {
+      throw new Error('Untrusted renderer origin.');
+    }
+    return listProviders();
+  });
+
+  ipcMain.handle('providers:install', async (event, id: string): Promise<ProviderConfigPublic[]> => {
+    const senderUrl = event.senderFrame?.url ?? '';
+    if (!isTrustedSender(senderUrl)) {
+      throw new Error('Untrusted renderer origin.');
+    }
+    const updated = installProvider(id);
+    await syncProvidersToAgent();
+    return updated;
+  });
+
+  ipcMain.handle(
+    'providers:upsert',
+    async (event, input: UpsertProviderInput): Promise<ProviderConfigPublic[]> => {
+      const senderUrl = event.senderFrame?.url ?? '';
+      if (!isTrustedSender(senderUrl)) {
+        throw new Error('Untrusted renderer origin.');
+      }
+      const updated = upsertProvider(input);
+      await syncProvidersToAgent();
+      return updated;
+    }
+  );
+
+  ipcMain.handle('providers:remove', async (event, id: string): Promise<ProviderConfigPublic[]> => {
+    const senderUrl = event.senderFrame?.url ?? '';
+    if (!isTrustedSender(senderUrl)) {
+      throw new Error('Untrusted renderer origin.');
+    }
+    const updated = removeProvider(id);
+    await syncProvidersToAgent();
+    return updated;
+  });
+
+  ipcMain.handle(
+    'providers:test',
+    async (event, input: ProviderTestInput): Promise<ProviderTestResult> => {
+      const senderUrl = event.senderFrame?.url ?? '';
+      if (!isTrustedSender(senderUrl)) {
+        throw new Error('Untrusted renderer origin.');
+      }
+      return testProviderConnection(input);
+    }
+  );
 }
 
 export async function startAgentProcess(): Promise<AgentConnectionInfo> {
@@ -140,6 +241,7 @@ export async function startAgentProcess(): Promise<AgentConnectionInfo> {
 
     const env: NodeJS.ProcessEnv = {
       ...process.env,
+      ...getAgentProviderEnv(),
       ARSIDESK_AGENT_HOST: AGENT_HOST,
       ARSIDESK_AGENT_PORT: String(port),
       ARSIDESK_AGENT_TOKEN: token,
