@@ -7,6 +7,7 @@ import type {
 } from '../types';
 import {
   AppToolBadge,
+  ArsiDeskLogo,
   ArsiDeskLogolight,
   IconArrowUp,
   IconCheck,
@@ -386,7 +387,11 @@ export function NewTaskPage({
                     aria-haspopup="menu"
                     title="Select model"
                   >
-                    <ProviderIcon provider={activeModel.provider} size={13} />
+                    {settings.model ? (
+                      <ProviderIcon provider={activeModel.provider} size={13} />
+                    ) : (
+                      <ArsiDeskLogo size={14} />
+                    )}
                     <span>{activeModel.id}</span>
                     <IconChevronDown size={11} />
                   </button>
