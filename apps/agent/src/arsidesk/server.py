@@ -203,7 +203,7 @@ _PROVIDER_METADATA: dict[str, dict[str, Any]] = {
         "name": "Gemini",
         "description": "Google Gemini models (pre-installed).",
         "installedByDefault": True,
-        "defaultModels": [],
+        "defaultModels": ["gemini-4-hydrogen", "gemini-3.5-flash"],
     },
     "anthropic": {
         "name": "Anthropic",

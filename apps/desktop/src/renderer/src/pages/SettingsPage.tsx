@@ -35,7 +35,7 @@ const FALLBACK_PROVIDERS: ProviderCatalogEntry[] = [
     name: 'Gemini',
     description: 'Google Gemini models (pre-installed).',
     installedByDefault: true,
-    models: [],
+    models: ['gemini-4-hydrogen', 'gemini-3.5-flash'],
     configured: false,
   },
   {
