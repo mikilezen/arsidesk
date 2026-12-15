@@ -31,7 +31,9 @@ apps/desktop/dist
 *.db
 *.sqlite
 *.sqlite3
+trace/
 traces/
+dataset/
 screenshots/
 .arsidesk/
 

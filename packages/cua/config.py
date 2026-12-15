@@ -37,7 +37,7 @@ class Policy:
 
 @dataclass
 class RunnerConfig:
-    dataset_root: Path = Path("dataset")
+    dataset_root: Path = Path("trace")
     typing_interval: float = 0.035
     wait_timeout: float = 15.0        # maximum app/window launch wait
     app_search_timeout: float = 10.0  # maximum wait for a Start search result
@@ -79,10 +79,17 @@ class RunnerConfig:
                 merged.append(name)
         return merged
 
+    @property
+    def trace_root(self) -> Path:
+        return self.dataset_root
+
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> RunnerConfig:
         known = {f.name for f in fields(cls)}
-        kwargs = {k: v for k, v in data.items() if k in known and k != "policy"}
+        normalized = dict(data)
+        if "trace_root" in normalized and "dataset_root" not in normalized:
+            normalized["dataset_root"] = normalized["trace_root"]
+        kwargs = {k: v for k, v in normalized.items() if k in known and k != "policy"}
         policy_known = {f.name for f in fields(Policy)}
         policy = Policy(**{k: v for k, v in dict(data.get("policy", {})).items() if k in policy_known})
         return cls(policy=policy, **kwargs)

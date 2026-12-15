@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import sys
 import uuid
 from pathlib import Path
@@ -10,7 +11,11 @@ from typing import Any
 from arsidesk.agent.schemas import ProposedAction
 
 
-def _load_cua_bridge(dataset_root: str = "dataset") -> Any:
+def _default_trace_root() -> str:
+    return os.getenv("ARSIDESK_TRACE_DIR", "").strip() or "trace"
+
+
+def _load_cua_bridge(trace_root: str | None = None) -> Any:
     """Import ACIPToolBridge and Runner from packages/cua without violating agent boundaries."""
     repo_root = Path(__file__).resolve().parents[5]
     packages_dir = repo_root / "packages"
@@ -21,7 +26,7 @@ def _load_cua_bridge(dataset_root: str = "dataset") -> Any:
     from cua.runner import Runner
 
     config = RunnerConfig(
-        dataset_root=Path(dataset_root),
+        dataset_root=Path(trace_root or _default_trace_root()),
         capture_screenshots=False,
         annotate=False,
         draw_cursor=False,
@@ -34,14 +39,20 @@ def _load_cua_bridge(dataset_root: str = "dataset") -> Any:
 class ToolRouter:
     """Routes authorized actions and observation requests to ACIPToolBridge."""
 
-    def __init__(self, bridge: Any | None = None, *, dataset_root: str = "dataset") -> None:
+    def __init__(
+        self,
+        bridge: Any | None = None,
+        *,
+        trace_root: str | None = None,
+        dataset_root: str | None = None,
+    ) -> None:
         self._bridge = bridge
-        self._dataset_root = dataset_root
+        self._trace_root = trace_root or dataset_root or _default_trace_root()
 
     @property
     def bridge(self) -> Any:
         if self._bridge is None:
-            self._bridge = _load_cua_bridge(self._dataset_root)
+            self._bridge = _load_cua_bridge(self._trace_root)
         return self._bridge
 
     def describe(self) -> dict[str, Any]:

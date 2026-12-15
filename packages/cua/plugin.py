@@ -516,12 +516,18 @@ class ComputerUsePlugin:
         return json.dumps(self.handle(request), ensure_ascii=True, separators=(",", ":"))
 
 
-def create_default_plugin(*, dataset_root: str | None = None, default_app: str = "generic") -> ComputerUsePlugin:
+def create_default_plugin(
+    *,
+    trace_root: str | None = None,
+    dataset_root: str | None = None,
+    default_app: str = "generic",
+) -> ComputerUsePlugin:
     """Build a local plugin instance with the standard runner and trace folder."""
     from pathlib import Path
 
     from .config import RunnerConfig
     from .runner import Runner
 
-    config = RunnerConfig(dataset_root=Path(dataset_root) if dataset_root else Path.cwd() / "dataset")
+    resolved_root = trace_root or dataset_root
+    config = RunnerConfig(dataset_root=Path(resolved_root) if resolved_root else Path.cwd() / "trace")
     return ComputerUsePlugin(ACIPToolBridge(Runner(config=config, default_app=default_app)))
