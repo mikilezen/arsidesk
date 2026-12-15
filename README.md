@@ -18,7 +18,11 @@
 > **Status: Public Beta.** ArsiDesk is open source and under active development. Some features are still being improved and may change. Try it on test files first.
  
 ArsiDesk completes tasks on your Windows computer from a plain-language instruction. It opens applications, clicks, types, and works across them while you watch. It checks permissions before every sensitive action and verifies each result.
- 
+
+## Demo
+
+![ArsiDesk desktop demo](assets/demo/arsidesk-demo.png)
+
 ## Example tasks
  
 - Create a formatted Word report
