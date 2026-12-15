@@ -1,4 +1,4 @@
-import { BrowserWindow, Menu, screen } from 'electron';
+import { app, BrowserWindow, Menu, screen } from 'electron';
 import path from 'node:path';
 import { type ActiveTaskInfo, registerWindowIpc } from './ipc/window';
 
@@ -7,11 +7,12 @@ const MINI_HEIGHT = 112;
 const MINI_MAX_HEIGHT = 240;
 const MINI_RESIZE_DURATION_MS = 120;
 const MINI_MARGIN = 20;
-const APP_ICON_PATH = path.join(__dirname, '../../../../assets/brand/arsidesk.ico');
+const APP_ICON_PATH = app.isPackaged
+  ? path.join(process.resourcesPath, 'arsidesk.ico')
+  : path.join(__dirname, '../../../../assets/brand/arsidesk.ico');
 
 let mainWindowRef: BrowserWindow | null = null;
 let miniDeskWindowRef: BrowserWindow | null = null;
-let screenBorderWindowRef: BrowserWindow | null = null;
 let miniResizeTimer: NodeJS.Timeout | null = null;
 let miniAnchorX = 0;
 let miniAnchorBottomY = 0;
@@ -94,64 +95,21 @@ function createMiniDeskWindow(): BrowserWindow {
   return miniWindow;
 }
 
-function setScreenBorderActive(active: boolean): void {
-  if (!active) {
-    if (screenBorderWindowRef && !screenBorderWindowRef.isDestroyed()) {
-      screenBorderWindowRef.hide();
-    }
-    return;
+export function focusMainWindow(): void {
+  if (!mainWindowRef || mainWindowRef.isDestroyed()) return;
+  if (mainWindowRef.isMinimized()) {
+    mainWindowRef.restore();
   }
-
-  if (screenBorderWindowRef && !screenBorderWindowRef.isDestroyed()) {
-    screenBorderWindowRef.showInactive();
-    return;
-  }
-
-  const { bounds } = screen.getPrimaryDisplay();
-  const overlay = new BrowserWindow({
-    x: bounds.x,
-    y: bounds.y,
-    width: bounds.width,
-    height: bounds.height,
-    show: false,
-    frame: false,
-    transparent: true,
-    backgroundColor: '#00000000',
-    alwaysOnTop: true,
-    skipTaskbar: true,
-    focusable: false,
-    hasShadow: false,
-    resizable: false,
-    movable: false,
-    enableLargerThanScreen: true,
-    webPreferences: {
-      preload: path.join(__dirname, '../preload/index.js'),
-      contextIsolation: true,
-      nodeIntegration: false,
-    },
-  });
-
-  overlay.setIgnoreMouseEvents(true, { forward: true });
-  overlay.setAlwaysOnTop(true, 'screen-saver');
-
-  overlay.once('ready-to-show', () => {
-    if (!overlay.isDestroyed()) {
-      overlay.showInactive();
-    }
-  });
-
-  overlay.on('closed', () => {
-    screenBorderWindowRef = null;
-  });
-
-  void overlay.loadFile(path.join(__dirname, '../renderer/index.html'), {
-    hash: 'screen-border',
-  });
-
-  screenBorderWindowRef = overlay;
+  mainWindowRef.show();
+  mainWindowRef.focus();
 }
 
 export function createMainWindow(): BrowserWindow {
+  if (mainWindowRef && !mainWindowRef.isDestroyed()) {
+    focusMainWindow();
+    return mainWindowRef;
+  }
+
   Menu.setApplicationMenu(null);
 
   const mainWindow = new BrowserWindow({
@@ -211,9 +169,6 @@ export function createMainWindow(): BrowserWindow {
       }
     },
     getActiveTask: () => activeTaskRef,
-    onSetScreenBorder: (active: boolean) => {
-      setScreenBorderActive(active);
-    },
     onResizeMiniDesk: (requestedHeight: number) => {
       if (!miniDeskWindowRef || miniDeskWindowRef.isDestroyed()) return;
       const targetHeight = Math.round(
@@ -263,9 +218,6 @@ export function createMainWindow(): BrowserWindow {
   mainWindow.on('closed', () => {
     if (miniDeskWindowRef && !miniDeskWindowRef.isDestroyed()) {
       miniDeskWindowRef.close();
-    }
-    if (screenBorderWindowRef && !screenBorderWindowRef.isDestroyed()) {
-      screenBorderWindowRef.close();
     }
     mainWindowRef = null;
   });
