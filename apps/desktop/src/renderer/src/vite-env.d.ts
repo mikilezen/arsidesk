@@ -24,10 +24,53 @@ interface ArsiDeskAgentApi {
   getConnection: () => Promise<{ baseUrl: string; token: string } | null>;
 }
 
+export type ProviderKind =
+  | 'openai'
+  | 'gemini'
+  | 'anthropic'
+  | 'groq'
+  | 'openrouter'
+  | 'openai-compatible';
+
+export interface ElectronProviderConfig {
+  id: string;
+  label: string;
+  kind: ProviderKind;
+  installed: boolean;
+  baseUrl?: string;
+  models: string[];
+  hasApiKey: boolean;
+  apiKeyPreview?: string;
+}
+
+export interface UpsertProviderInput {
+  id: string;
+  label?: string;
+  kind?: ProviderKind;
+  installed?: boolean;
+  baseUrl?: string;
+  models?: string[];
+  apiKey?: string;
+  clearApiKey?: boolean;
+}
+
+interface ArsiDeskProvidersApi {
+  list: () => Promise<ElectronProviderConfig[]>;
+  install: (id: string) => Promise<ElectronProviderConfig[]>;
+  upsert: (input: UpsertProviderInput) => Promise<ElectronProviderConfig[]>;
+  remove: (id: string) => Promise<ElectronProviderConfig[]>;
+  test: (input: {
+    id: string;
+    apiKey?: string;
+    baseUrl?: string;
+  }) => Promise<{ ok: boolean; message: string }>;
+}
+
 declare global {
   interface Window {
     arsideskWindow?: ArsiDeskWindowApi;
     arsideskAgent?: ArsiDeskAgentApi;
+    arsideskProviders?: ArsiDeskProvidersApi;
   }
 }
 
