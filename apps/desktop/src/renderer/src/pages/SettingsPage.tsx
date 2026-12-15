@@ -1,27 +1,144 @@
+import { useMemo, useState } from 'react';
 import type {
   AppSettings,
   ProviderCatalogEntry,
+  ProviderKeyStatus,
   SupportedLanguage,
   ThemeMode,
 } from '../types';
-import { ProviderIcon } from '../components/Icons';
+import { IconPlus, ProviderIcon } from '../components/Icons';
 
 interface SettingsPageProps {
   settings: AppSettings;
   onUpdateSettings: (patch: Partial<AppSettings>) => void;
   providerCatalog: ProviderCatalogEntry[];
+  providerKeyStatus: Record<string, ProviderKeyStatus>;
+  onSetProviderKey: (providerId: string, apiKey: string) => Promise<void>;
 }
 
 const LANGUAGES: SupportedLanguage[] = ['English', 'Amharic', 'Afaan Oromoo', 'Tigrinya'];
+
+const FALLBACK_PROVIDERS: ProviderCatalogEntry[] = [
+  {
+    id: 'gemini',
+    name: 'Gemini',
+    description: 'Google Gemini models (pre-installed).',
+    installedByDefault: true,
+    models: ['gemini-4-hydrogen', 'gemini-3.5-flash'],
+    configured: false,
+  },
+  {
+    id: 'anthropic',
+    name: 'Anthropic',
+    description: 'Anthropic Claude models.',
+    installedByDefault: false,
+    models: [],
+    configured: false,
+  },
+  {
+    id: 'openai',
+    name: 'OpenAI',
+    description: 'OpenAI GPT and reasoning models.',
+    installedByDefault: false,
+    models: [],
+    configured: false,
+  },
+  {
+    id: 'groq',
+    name: 'Groq',
+    description: 'Ultra-fast inference via Groq Cloud.',
+    installedByDefault: false,
+    models: [],
+    configured: false,
+  },
+  {
+    id: 'openrouter',
+    name: 'OpenRouter',
+    description: 'Unified gateway to multiple model providers.',
+    installedByDefault: false,
+    models: [],
+    configured: false,
+  },
+];
 
 export function SettingsPage({
   settings,
   onUpdateSettings,
   providerCatalog,
+  providerKeyStatus,
+  onSetProviderKey,
 }: SettingsPageProps) {
-  const activeProviderEntry = providerCatalog.find(
-    (p) => p.id.toLowerCase() === settings.provider.toLowerCase()
+  const [keyDrafts, setKeyDrafts] = useState<Record<string, string>>({});
+  const [savingProvider, setSavingProvider] = useState<string | null>(null);
+
+  const providers = providerCatalog.length > 0 ? providerCatalog : FALLBACK_PROVIDERS;
+  const installedIds = useMemo(() => {
+    const list = settings.installedProviders;
+    if (list && list.length > 0) return list.map((id) => id.toLowerCase());
+    return providers.filter((p) => p.installedByDefault).map((p) => p.id.toLowerCase());
+  }, [settings.installedProviders, providers]);
+
+  const installedProviders = providers.filter((p) =>
+    installedIds.includes(p.id.toLowerCase())
   );
+
+  const activeProviderEntry =
+    installedProviders.find(
+      (p) => p.id.toLowerCase() === settings.provider.toLowerCase()
+    ) ?? installedProviders[0];
+  const activeModels = (activeProviderEntry?.models ?? []).slice(0, 10);
+
+  const handleToggleInstall = (entry: ProviderCatalogEntry) => {
+    const id = entry.id.toLowerCase();
+    const isInstalled = installedIds.includes(id);
+    if (isInstalled) {
+      if (installedIds.length <= 1) return;
+      const nextInstalled = installedIds.filter((item) => item !== id);
+      const nextProvider =
+        settings.provider.toLowerCase() === id
+          ? (nextInstalled[0] ?? 'gemini')
+          : settings.provider;
+      const nextEntry = providers.find((p) => p.id.toLowerCase() === nextProvider);
+      const nextModels = nextEntry?.models ?? [];
+      onUpdateSettings({
+        installedProviders: nextInstalled,
+        provider: nextProvider,
+        model:
+          settings.provider.toLowerCase() === id
+            ? (nextModels[0] ?? '')
+            : settings.model,
+      });
+    } else {
+      const nextInstalled = [...installedIds, id];
+      onUpdateSettings({
+        installedProviders: nextInstalled,
+        provider: entry.id,
+        model: entry.models[0] ?? settings.model ?? '',
+      });
+    }
+  };
+
+  const handleSaveKey = async (providerId: string) => {
+    const draft = (keyDrafts[providerId] ?? '').trim();
+    if (!draft) return;
+    setSavingProvider(providerId);
+    try {
+      await onSetProviderKey(providerId, draft);
+      setKeyDrafts((prev) => ({ ...prev, [providerId]: '' }));
+    } finally {
+      setSavingProvider(null);
+    }
+  };
+
+  const handleClearKey = async (providerId: string) => {
+    setSavingProvider(providerId);
+    try {
+      await onSetProviderKey(providerId, '');
+      setKeyDrafts((prev) => ({ ...prev, [providerId]: '' }));
+    } finally {
+      setSavingProvider(null);
+    }
+  };
   return (
     <div className="panel-body">
       <div className="panel-scroll">
@@ -84,11 +201,11 @@ export function SettingsPage({
               <div>
                 <div className="settings-label">Language model provider</div>
                 <div className="settings-desc">
-                  Provider used by the task planner.
+                  Active installed provider used by the task planner.
                 </div>
               </div>
               <div className="segmented-control" role="group" aria-label="Model provider">
-                {providerCatalog.map((entry) => (
+                {installedProviders.map((entry) => (
                   <button
                     key={entry.id}
                     type="button"
@@ -104,34 +221,129 @@ export function SettingsPage({
                     }
                   >
                     <ProviderIcon provider={entry.id} size={13} />
-                    <span>{entry.id}</span>
+                    <span>{entry.name || entry.id}</span>
                   </button>
                 ))}
               </div>
             </div>
 
-            {activeProviderEntry && activeProviderEntry.models.length > 0 && (
+            {activeProviderEntry && (
               <div className="settings-row">
                 <div>
                   <div className="settings-label">Model</div>
                   <div className="settings-desc">
-                    Selected model for {activeProviderEntry.id} (used directly with no fallback).
+                    Top frontier models from {activeProviderEntry.name || activeProviderEntry.id} API.
                   </div>
                 </div>
-                <select
-                  className="select-input"
-                  aria-label="Model"
-                  value={settings.model || activeProviderEntry.models[0]}
-                  onChange={(e) => onUpdateSettings({ model: e.target.value })}
-                >
-                  {activeProviderEntry.models.map((modelId) => (
-                    <option key={modelId} value={modelId}>
-                      {modelId}
-                    </option>
-                  ))}
-                </select>
+                {activeModels.length > 0 ? (
+                  <select
+                    className="select-input"
+                    aria-label="Model"
+                    value={settings.model || activeModels[0]}
+                    onChange={(e) => onUpdateSettings({ model: e.target.value })}
+                  >
+                    {activeModels.map((modelId) => (
+                      <option key={modelId} value={modelId}>
+                        {modelId}
+                      </option>
+                    ))}
+                  </select>
+                ) : (
+                  <span className="settings-desc">Save an API key below to load models.</span>
+                )}
               </div>
             )}
+          </div>
+
+          <h2 className="section-heading">Provider Library &amp; API Keys</h2>
+          <div className="settings-group">
+            {providers.map((entry) => {
+              const isInstalled = installedIds.includes(entry.id.toLowerCase());
+              const keyStatus = providerKeyStatus[entry.id];
+              const isConfigured = keyStatus?.configured ?? entry.configured;
+              const isSaving = savingProvider === entry.id;
+
+              return (
+                <div key={entry.id} className="provider-library-item">
+                  <div className="settings-row" style={{ borderBottom: 'none' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                      <ProviderIcon provider={entry.id} size={16} />
+                      <div>
+                        <div className="settings-label" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                          <span>{entry.name || entry.id}</span>
+                          {isInstalled && (
+                            <span className="provider-badge">Added</span>
+                          )}
+                          {isConfigured && (
+                            <span className="provider-badge configured">
+                              Key saved{keyStatus?.masked ? ` (${keyStatus.masked})` : ''}
+                            </span>
+                          )}
+                        </div>
+                        <div className="settings-desc">
+                          {entry.description || `${entry.id} provider`}
+                        </div>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      className={isInstalled ? 'btn-secondary' : 'btn-primary'}
+                      disabled={isInstalled && installedIds.length <= 1}
+                      onClick={() => handleToggleInstall(entry)}
+                      title={isInstalled ? `Remove ${entry.name || entry.id}` : `Add ${entry.name || entry.id}`}
+                      aria-label={isInstalled ? `Remove ${entry.name || entry.id}` : `Add ${entry.name || entry.id}`}
+                    >
+                      {isInstalled ? 'Remove' : <IconPlus size={14} />}
+                    </button>
+                  </div>
+
+                  {isInstalled && (
+                    <div className="provider-library-body">
+                      <div className="provider-field-row">
+                        <input
+                          type="password"
+                          className="settings-text-input"
+                          placeholder={
+                            isConfigured
+                              ? `Update ${entry.name || entry.id} API key...`
+                              : `Enter ${entry.name || entry.id} API key...`
+                          }
+                          value={keyDrafts[entry.id] ?? ''}
+                          onChange={(e) =>
+                            setKeyDrafts((prev) => ({ ...prev, [entry.id]: e.target.value }))
+                          }
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' && (keyDrafts[entry.id] ?? '').trim()) {
+                              e.preventDefault();
+                              void handleSaveKey(entry.id);
+                            }
+                          }}
+                          aria-label={`${entry.name || entry.id} API key`}
+                        />
+                        <button
+                          type="button"
+                          className="btn-primary"
+                          disabled={isSaving || !(keyDrafts[entry.id] ?? '').trim()}
+                          onClick={() => void handleSaveKey(entry.id)}
+                        >
+                          {isSaving ? 'Saving...' : 'Save key'}
+                        </button>
+                        {isConfigured && (
+                          <button
+                            type="button"
+                            className="btn-secondary"
+                            disabled={isSaving}
+                            onClick={() => void handleClearKey(entry.id)}
+                          >
+                            Clear
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
 
           <h2 className="section-heading">Policy &amp; Safety</h2>
