@@ -24,9 +24,19 @@ from arsidesk.agent.planner import TaskPlanner
 from arsidesk.agent.schemas import AgentState, PolicyDecision, ProposedAction
 from arsidesk.executor.executor import ActionExecutor
 from arsidesk.executor.tool_router import ToolRouter
+from arsidesk.llm.gemini import GeminiProvider
+from arsidesk.llm.groq import GroqProvider
+from arsidesk.llm.openai import OpenAIProvider
+from arsidesk.llm.openrouter import OpenRouterProvider
 from arsidesk.llm.router import LLMRouter
 from arsidesk.memory.short_term import ShortTermMemory
 from arsidesk.policy.engine import PolicyConfig, PolicyEngine
+from arsidesk.storage.secrets import (
+    delete_provider_api_key,
+    get_provider_api_key,
+    mask_secret_hint,
+    set_provider_api_key,
+)
 
 logger = logging.getLogger(__name__)
 _bearer_scheme = HTTPBearer(auto_error=False)
@@ -125,6 +135,105 @@ class TaskCreateRequest(BaseModel):
             _validate_clean_text(item, field_name="list item", max_length=512)
             for item in items
         ]
+
+
+class ProviderConfigItem(BaseModel):
+    """Runtime provider configuration pushed from Electron system storage."""
+
+    id: str = Field(..., min_length=1, max_length=32)
+    label: str | None = Field(default=None, max_length=64)
+    kind: str = Field(default="openai-compatible", max_length=32)
+    api_key: str | None = Field(default=None, max_length=512)
+    base_url: str | None = Field(default=None, max_length=512)
+    models: list[str] = Field(default_factory=list, max_length=50)
+    enabled: bool = True
+
+    @field_validator("id")
+    @classmethod
+    def validate_id(cls, v: str) -> str:
+        cleaned = v.strip().casefold()
+        if not _PROVIDER_RE.fullmatch(cleaned):
+            raise ValueError("Invalid provider id.")
+        return cleaned
+
+    @field_validator("models")
+    @classmethod
+    def validate_models(cls, items: list[str]) -> list[str]:
+        out: list[str] = []
+        for item in items:
+            cleaned = item.strip()
+            if not cleaned or not _MODEL_RE.fullmatch(cleaned):
+                raise ValueError(f"Invalid model identifier: {item!r}")
+            out.append(cleaned)
+        return out
+
+
+class ProviderConfigUpdateRequest(BaseModel):
+    """Batch update of provider configurations from Electron."""
+
+    providers: list[ProviderConfigItem] = Field(default_factory=list, max_length=50)
+
+
+def _validate_base_url_value(v: str | None) -> str | None:
+    if v is None:
+        return None
+    if _CONTROL_CHARS_RE.search(v):
+        raise ValueError("base_url contains disallowed control characters.")
+    cleaned = v.strip()
+    if not cleaned:
+        return None
+    if not cleaned.startswith(("http://", "https://")):
+        raise ValueError("base_url must start with http:// or https://.")
+    return cleaned
+
+
+class ProviderSingleConfigRequest(BaseModel):
+    """Update configuration for a single provider."""
+
+    api_key: str | None = Field(default=None, max_length=512)
+    clear_api_key: bool = False
+    base_url: str | None = Field(default=None, max_length=512)
+    models: list[str] | None = Field(default=None, max_length=50)
+    label: str | None = Field(default=None, max_length=64)
+    kind: str | None = Field(default=None, max_length=32)
+    enabled: bool | None = None
+
+    @field_validator("base_url")
+    @classmethod
+    def validate_base_url(cls, v: str | None) -> str | None:
+        return _validate_base_url_value(v)
+
+    @field_validator("models")
+    @classmethod
+    def validate_models(cls, items: list[str] | None) -> list[str] | None:
+        if items is None:
+            return None
+        out: list[str] = []
+        for item in items:
+            cleaned = item.strip()
+            if not cleaned or not _MODEL_RE.fullmatch(cleaned):
+                raise ValueError(f"Invalid model identifier: {item!r}")
+            out.append(cleaned)
+        return out
+
+    @field_validator("label")
+    @classmethod
+    def validate_label(cls, v: str | None) -> str | None:
+        if v is None:
+            return None
+        return _validate_clean_text(v, field_name="label", max_length=64)
+
+
+class ProviderTestRequest(BaseModel):
+    """Optional overrides when testing a provider connection."""
+
+    api_key: str | None = Field(default=None, max_length=512)
+    base_url: str | None = Field(default=None, max_length=512)
+
+    @field_validator("base_url")
+    @classmethod
+    def validate_base_url(cls, v: str | None) -> str | None:
+        return _validate_base_url_value(v)
 
 
 class ApprovalRequest(BaseModel):
@@ -238,10 +347,212 @@ def _load_provider_catalog() -> list[dict[str, Any]]:
     return catalog
 
 
+def _load_initial_runtime_providers() -> dict[str, dict[str, Any]]:
+    raw_config = os.getenv("ARSIDESK_PROVIDERS_CONFIG_JSON", "").strip()
+    if raw_config:
+        try:
+            parsed = json.loads(raw_config)
+            if isinstance(parsed, list):
+                store: dict[str, dict[str, Any]] = {}
+                for item in parsed:
+                    if not isinstance(item, dict) or not item.get("id"):
+                        continue
+                    pid = str(item["id"]).strip().casefold()
+                    store[pid] = {
+                        "id": pid,
+                        "label": item.get("label") or pid,
+                        "kind": str(item.get("kind") or "openai-compatible").casefold(),
+                        "api_key": item.get("api_key") or None,
+                        "base_url": item.get("base_url") or None,
+                        "models": list(item.get("models") or []),
+                        "enabled": bool(item.get("enabled", True)),
+                    }
+                if store:
+                    return store
+        except json.JSONDecodeError:
+            logger.warning("Ignoring invalid ARSIDESK_PROVIDERS_CONFIG_JSON.")
+
+    store = {}
+    for item in _load_provider_catalog():
+        pid = str(item["id"]).strip().casefold()
+        env_key = _PROVIDER_ENV_KEYS.get(pid, "")
+        store[pid] = {
+            "id": pid,
+            "label": pid,
+            "kind": pid,
+            "api_key": os.getenv(env_key) if env_key else None,
+            "base_url": None,
+            "models": list(item.get("models") or []),
+            "enabled": True,
+        }
+    return store
+
+
+def _is_masked_secret(value: str | None) -> bool:
+    return bool(value and ("\u2022" in value or "••••" in value))
+
+
+def _resolve_provider_api_key(
+    provider_id: str,
+    entry: dict[str, Any] | None = None,
+) -> str | None:
+    if entry:
+        runtime_key = entry.get("api_key")
+        if isinstance(runtime_key, str) and runtime_key.strip():
+            return runtime_key.strip()
+    stored_key = get_provider_api_key(provider_id)
+    if stored_key:
+        return stored_key
+    env_var = _PROVIDER_ENV_KEYS.get(provider_id, "")
+    if env_var:
+        env_val = os.getenv(env_var, "").strip()
+        if env_val:
+            return env_val
+    return None
+
+
+def _public_provider_catalog(store: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
+    catalog: list[dict[str, Any]] = []
+    for entry in store.values():
+        pid = entry["id"]
+        effective_key = _resolve_provider_api_key(pid, entry)
+        has_key = bool(effective_key)
+        has_local_url = bool(entry.get("base_url")) and entry.get("kind") == "openai-compatible"
+        catalog.append(
+            {
+                "id": pid,
+                "label": entry.get("label") or pid,
+                "kind": entry.get("kind") or pid,
+                "installed": bool(entry.get("enabled", True)),
+                "base_url": entry.get("base_url"),
+                "models": list(entry.get("models") or []),
+                "configured": has_key or has_local_url,
+                "api_key_hint": mask_secret_hint(effective_key) if effective_key else None,
+            }
+        )
+    return catalog
+
+
+def _test_provider_connection(
+    provider_id: str,
+    *,
+    kind: str,
+    api_key: str | None,
+    base_url: str | None,
+) -> tuple[bool, str]:
+    try:
+        if kind in {"openai", "openai-compatible"}:
+            from openai import OpenAI
+
+            kwargs: dict[str, Any] = {
+                "api_key": api_key or "not-needed",
+                "timeout": 10.0,
+            }
+            if base_url:
+                kwargs["base_url"] = base_url
+            client = OpenAI(**kwargs)
+            client.models.list()
+            return True, f"Connected to {provider_id} successfully."
+        if kind == "gemini":
+            from google import genai
+
+            client = genai.Client(api_key=api_key)
+            next(iter(client.models.list()), None)
+            return True, f"Connected to {provider_id} successfully."
+        if kind == "anthropic":
+            import httpx
+
+            if base_url:
+                trimmed = base_url.rstrip("/")
+                models_url = (
+                    f"{trimmed}/models" if trimmed.endswith("/v1") else f"{trimmed}/v1/models"
+                )
+            else:
+                models_url = "https://api.anthropic.com/v1/models"
+            with httpx.Client(timeout=10.0) as client:
+                resp = client.get(
+                    models_url,
+                    headers={
+                        "x-api-key": api_key or "",
+                        "anthropic-version": "2023-06-01",
+                    },
+                )
+                resp.raise_for_status()
+            return True, f"Connected to {provider_id} successfully."
+        if kind == "groq":
+            from groq import Groq
+
+            client = Groq(api_key=api_key, timeout=10.0)
+            client.models.list()
+            return True, f"Connected to {provider_id} successfully."
+        if kind == "openrouter":
+            import httpx
+
+            with httpx.Client(timeout=10.0) as client:
+                resp = client.get(
+                    "https://openrouter.ai/api/v1/models",
+                    headers={"Authorization": f"Bearer {api_key}"},
+                )
+                resp.raise_for_status()
+            return True, f"Connected to {provider_id} successfully."
+        return False, f"Unsupported provider kind: {kind}"
+    except Exception as exc:  # noqa: BLE001
+        return False, f"Connection test failed for {provider_id}: {type(exc).__name__}"
+
+
+def _build_router_from_store(
+    store: dict[str, dict[str, Any]],
+    *,
+    default_provider: str | None = None,
+    selected_model: str | None = None,
+) -> LLMRouter:
+    router = LLMRouter.with_defaults(default_provider=default_provider)
+    for pid, entry in store.items():
+        if not entry.get("enabled", True):
+            continue
+        kind = str(entry.get("kind") or pid).casefold()
+        api_key = _resolve_provider_api_key(pid, entry)
+        base_url = entry.get("base_url") or None
+        models = list(entry.get("models") or [])
+        model_for_provider = (
+            selected_model
+            if selected_model and default_provider and pid == default_provider.casefold()
+            else (models[0] if models else None)
+        )
+        if kind == "openai" or kind == "openai-compatible":
+            router.register(
+                pid,
+                OpenAIProvider(
+                    model=model_for_provider,
+                    api_key=api_key,
+                    base_url=base_url,
+                ),
+            )
+        elif kind == "gemini":
+            router.register(pid, GeminiProvider(model=model_for_provider, api_key=api_key))
+        elif kind == "anthropic":
+            from arsidesk.llm.anthropic import AnthropicProvider
+
+            router.register(
+                pid,
+                AnthropicProvider(
+                    model=model_for_provider,
+                    api_key=api_key,
+                    base_url=base_url,
+                ),
+            )
+        elif kind == "groq":
+            router.register(pid, GroqProvider(model=model_for_provider, api_key=api_key))
+        elif kind == "openrouter":
+            router.register(pid, OpenRouterProvider(model=model_for_provider, api_key=api_key))
+    return router
+
+
 def _run_task_worker(
     record: _TaskRecord,
     request: TaskCreateRequest,
     short_term_memory: ShortTermMemory,
+    runtime_providers: dict[str, dict[str, Any]] | None = None,
 ) -> None:
     try:
         with record.lock:
@@ -254,7 +565,14 @@ def _run_task_worker(
         active_provider = (
             request.provider or os.getenv("ARSIDESK_LLM_PROVIDER", "")
         ).strip().casefold() or None
-        router = LLMRouter.with_defaults(default_provider=active_provider)
+        if runtime_providers is not None:
+            router = _build_router_from_store(
+                runtime_providers,
+                default_provider=active_provider,
+                selected_model=request.model,
+            )
+        else:
+            router = LLMRouter.with_defaults(default_provider=active_provider)
         router.get()
 
         if request.model:
@@ -390,6 +708,8 @@ def create_app(
 
     tasks: dict[str, _TaskRecord] = {}
     tasks_lock = threading.Lock()
+    providers_lock = threading.Lock()
+    runtime_providers = _load_initial_runtime_providers()
     short_term_memory = ShortTermMemory(max_items=10)
 
     def require_auth(
@@ -412,7 +732,170 @@ def create_app(
 
     @app.get("/providers", dependencies=[Depends(require_auth)])
     def list_providers() -> dict[str, Any]:
-        return {"providers": _load_provider_catalog()}
+        with providers_lock:
+            return {"providers": _public_provider_catalog(runtime_providers)}
+
+    @app.post("/providers/config", dependencies=[Depends(require_auth)])
+    def update_providers_config(payload: ProviderConfigUpdateRequest) -> dict[str, Any]:
+        with providers_lock:
+            updated_store: dict[str, dict[str, Any]] = {}
+            for item in payload.providers:
+                updated_store[item.id] = {
+                    "id": item.id,
+                    "label": item.label or item.id,
+                    "kind": item.kind.casefold(),
+                    "api_key": item.api_key or None,
+                    "base_url": item.base_url or None,
+                    "models": list(item.models),
+                    "enabled": item.enabled,
+                }
+                env_key = _PROVIDER_ENV_KEYS.get(item.id)
+                if env_key:
+                    if item.enabled and item.api_key:
+                        os.environ[env_key] = item.api_key
+                    else:
+                        os.environ.pop(env_key, None)
+            runtime_providers.clear()
+            runtime_providers.update(updated_store)
+            return {"providers": _public_provider_catalog(runtime_providers)}
+
+    @app.post("/providers/{provider_id}/config", dependencies=[Depends(require_auth)])
+    def update_single_provider_config(
+        payload: ProviderSingleConfigRequest,
+        provider_id: str = Path(..., min_length=1, max_length=32),
+    ) -> dict[str, Any]:
+        pid = provider_id.strip().casefold()
+        if not _PROVIDER_RE.fullmatch(pid):
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                detail="Invalid provider id.",
+            )
+        if payload.api_key is not None:
+            if _CONTROL_CHARS_RE.search(payload.api_key):
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    detail="api_key contains disallowed control characters.",
+                )
+            if _is_masked_secret(payload.api_key):
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    detail="Please enter a full API key, not a masked placeholder.",
+                )
+
+        with providers_lock:
+            existing = runtime_providers.get(pid)
+            if (
+                existing is not None
+                and "base_url" in payload.model_fields_set
+                and not payload.clear_api_key
+            ):
+                old_base_url = (existing.get("base_url") or "").strip() or None
+                new_base_url = (payload.base_url or "").strip() or None
+                if new_base_url != old_base_url and not (
+                    payload.api_key and payload.api_key.strip()
+                ):
+                    raise HTTPException(
+                        status_code=status.HTTP_400_BAD_REQUEST,
+                        detail="Changing base_url requires re-entering api_key.",
+                    )
+
+            if existing is None:
+                default_kind = pid if pid in _PROVIDER_DEFAULT_MODELS else "openai-compatible"
+                entry: dict[str, Any] = {
+                    "id": pid,
+                    "label": payload.label or pid,
+                    "kind": (payload.kind or default_kind).casefold(),
+                    "api_key": None,
+                    "base_url": None,
+                    "models": list(_PROVIDER_DEFAULT_MODELS.get(pid, [])),
+                    "enabled": True,
+                }
+                runtime_providers[pid] = entry
+            else:
+                entry = existing
+
+            if payload.label is not None:
+                entry["label"] = payload.label
+            if payload.kind is not None:
+                entry["kind"] = payload.kind.strip().casefold()
+            if "base_url" in payload.model_fields_set:
+                entry["base_url"] = payload.base_url
+            if payload.models is not None:
+                entry["models"] = list(payload.models)
+            if payload.enabled is not None:
+                entry["enabled"] = payload.enabled
+
+            if payload.clear_api_key:
+                delete_provider_api_key(pid)
+                entry["api_key"] = None
+                env_key = _PROVIDER_ENV_KEYS.get(pid)
+                if env_key:
+                    os.environ.pop(env_key, None)
+            elif payload.api_key is not None and payload.api_key.strip():
+                cleaned_key = payload.api_key.strip()
+                set_provider_api_key(pid, cleaned_key)
+                entry["api_key"] = cleaned_key
+                env_key = _PROVIDER_ENV_KEYS.get(pid)
+                if env_key:
+                    os.environ[env_key] = cleaned_key
+
+            return {"providers": _public_provider_catalog(runtime_providers)}
+
+    @app.post("/providers/{provider_id}/test", dependencies=[Depends(require_auth)])
+    def test_provider_connection(
+        provider_id: str = Path(..., min_length=1, max_length=32),
+        payload: ProviderTestRequest | None = None,
+    ) -> dict[str, Any]:
+        pid = provider_id.strip().casefold()
+        if not _PROVIDER_RE.fullmatch(pid):
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                detail="Invalid provider id.",
+            )
+        if payload and payload.api_key is not None:
+            if _CONTROL_CHARS_RE.search(payload.api_key):
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    detail="api_key contains disallowed control characters.",
+                )
+            if _is_masked_secret(payload.api_key):
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    detail="Please enter a full API key, not a masked placeholder.",
+                )
+
+        with providers_lock:
+            entry = runtime_providers.get(pid)
+            if entry is None and pid not in _PROVIDER_DEFAULT_MODELS:
+                raise HTTPException(
+                    status_code=status.HTTP_404_NOT_FOUND,
+                    detail=f"Unknown provider: {pid}",
+                )
+            kind = str((entry or {}).get("kind") or pid).casefold()
+            effective_base_url = (
+                payload.base_url
+                if payload and payload.base_url
+                else (entry or {}).get("base_url")
+            )
+            effective_key = (
+                payload.api_key.strip()
+                if payload and payload.api_key and payload.api_key.strip()
+                else _resolve_provider_api_key(pid, entry)
+            )
+
+        if not effective_key and not (kind == "openai-compatible" and effective_base_url):
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=f"No API key configured for provider '{pid}'.",
+            )
+
+        ok, message = _test_provider_connection(
+            pid,
+            kind=kind,
+            api_key=effective_key,
+            base_url=effective_base_url,
+        )
+        return {"ok": ok, "message": message}
 
     @app.get("/memory/short-term", dependencies=[Depends(require_auth)])
     def get_short_term_memory() -> dict[str, Any]:
@@ -440,8 +923,15 @@ def create_app(
         dependencies=[Depends(require_auth)],
     )
     def create_task(payload: TaskCreateRequest) -> TaskStatusResponse:
+        with providers_lock:
+            providers_snapshot = {k: dict(v) for k, v in runtime_providers.items()}
+
         if payload.provider is not None:
-            router = LLMRouter.with_defaults(default_provider=payload.provider)
+            router = _build_router_from_store(
+                providers_snapshot,
+                default_provider=payload.provider,
+                selected_model=payload.model,
+            )
             try:
                 router.get(payload.provider)
             except KeyError as exc:
@@ -457,7 +947,7 @@ def create_app(
 
         worker = threading.Thread(
             target=_run_task_worker,
-            args=(record, payload, short_term_memory),
+            args=(record, payload, short_term_memory, providers_snapshot),
             daemon=True,
         )
         worker.start()
