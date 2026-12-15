@@ -6,7 +6,7 @@ import type {
   SupportedLanguage,
   ThemeMode,
 } from '../types';
-import { IconCheck, IconChevronDown, IconPlus, ProviderIcon } from '../components/Icons';
+import { IconCheck, IconChevronDown, IconPlus, IconTrash, ProviderIcon } from '../components/Icons';
 
 interface SettingsPageProps {
   settings: AppSettings;
@@ -72,6 +72,7 @@ export function SettingsPage({
 }: SettingsPageProps) {
   const [keyDrafts, setKeyDrafts] = useState<Record<string, string>>({});
   const [savingProvider, setSavingProvider] = useState<string | null>(null);
+  const [confirmRemoveProvider, setConfirmRemoveProvider] = useState<ProviderCatalogEntry | null>(null);
   const [moreOpen, setMoreOpen] = useState(false);
   const moreWrapRef = useRef<HTMLDivElement>(null);
 
@@ -360,7 +361,17 @@ export function SettingsPage({
                           <span className="provider-badge">Added</span>
                           {isConfigured && (
                             <span className="provider-badge configured">
-                              Key saved{keyStatus?.masked ? ` (${keyStatus.masked})` : ''}
+                              <span>Key saved{keyStatus?.masked ? ` (${keyStatus.masked})` : ''}</span>
+                              <button
+                                type="button"
+                                className="provider-badge-delete"
+                                disabled={isSaving}
+                                onClick={() => void handleClearKey(entry.id)}
+                                title={`Delete ${entry.name || entry.id} API key`}
+                                aria-label={`Delete ${entry.name || entry.id} API key`}
+                              >
+                                <IconTrash size={11} />
+                              </button>
                             </span>
                           )}
                         </div>
@@ -373,7 +384,13 @@ export function SettingsPage({
                       type="button"
                       className="btn-secondary"
                       disabled={installedIds.length <= 1}
-                      onClick={() => handleToggleInstall(entry)}
+                      onClick={() => {
+                        if (isConfigured) {
+                          setConfirmRemoveProvider(entry);
+                        } else {
+                          handleToggleInstall(entry);
+                        }
+                      }}
                       title={`Remove ${entry.name || entry.id}`}
                       aria-label={`Remove ${entry.name || entry.id}`}
                     >
@@ -413,16 +430,6 @@ export function SettingsPage({
                       >
                         <IconCheck size={14} />
                       </button>
-                      {isConfigured && (
-                        <button
-                          type="button"
-                          className="btn-secondary"
-                          disabled={isSaving}
-                          onClick={() => void handleClearKey(entry.id)}
-                        >
-                          Clear
-                        </button>
-                      )}
                     </div>
                   </div>
                 </div>
@@ -452,6 +459,36 @@ export function SettingsPage({
           </div>
         </div>
       </div>
+
+      {confirmRemoveProvider && (
+        <div className="settings-confirm-toast" role="alertdialog" aria-label="Confirm remove provider">
+          <div className="settings-confirm-toast-text">
+            Are you sure you want to remove{' '}
+            <strong>{confirmRemoveProvider.name || confirmRemoveProvider.id}</strong> and delete its saved API key?
+          </div>
+          <div className="settings-confirm-toast-actions">
+            <button
+              type="button"
+              className="btn-secondary"
+              onClick={() => setConfirmRemoveProvider(null)}
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              className="btn-primary"
+              onClick={async () => {
+                const target = confirmRemoveProvider;
+                setConfirmRemoveProvider(null);
+                await handleClearKey(target.id);
+                handleToggleInstall(target);
+              }}
+            >
+              Remove
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
