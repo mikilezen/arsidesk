@@ -249,6 +249,14 @@ export function IconCheck({ size = 13, className }: IconProps) {
   );
 }
 
+export function IconPlus({ size = 14, className }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 16 16" fill="none" className={className} aria-hidden="true">
+      <path d="M8 3.25V12.75M3.25 8H12.75" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 export function IconMic({ size = 13, className }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 16 16" fill="none" className={className} aria-hidden="true">
@@ -299,6 +307,32 @@ export function IconGroq({ size = 14, className }: IconProps) {
   );
 }
 
+export function IconAnthropic({ size = 14, className }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 48 48" fill="none" className={className} aria-hidden="true">
+      <rect width="48" height="48" rx="8" fill="#D97757" />
+      <path
+        d="M27.4 12H32.2L40.5 36H35.5L33.8 30.8H25.8L24.1 36H19.1L27.4 12ZM27.1 26.8H32.5L29.8 18.2L27.1 26.8ZM15.2 12H20L12.5 36H7.5L15.2 12Z"
+        fill="#FFFFFF"
+      />
+    </svg>
+  );
+}
+
+export function IconOpenRouter({ size = 14, className }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 48 48" fill="none" className={className} aria-hidden="true">
+      <rect width="48" height="48" rx="8" fill="#09090A" />
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M20.5 11H24.5C32.2 11 37.8 16.2 37.8 23.6C37.8 27.6 36.1 30.9 33.4 33.1L40.5 39.2C41.4 40 40.8 41.5 39.6 41.5H31.8C31.1 41.5 30.4 41.2 29.9 40.7L24.6 35.8H20.5C12.5 35.8 7 30.4 7 23.4C7 16.4 12.5 11 20.5 11ZM20.5 17.5C16.9 17.5 14.3 19.9 14.3 23.4C14.3 26.9 16.9 29.3 20.5 29.3H24.2C27.8 29.3 30.4 26.9 30.4 23.4C30.4 19.9 27.8 17.5 24.2 17.5H20.5Z"
+        fill="#D4FF00"
+      />
+    </svg>
+  );
+}
+
 export function ProviderIcon({
   provider,
   size = 14,
@@ -311,6 +345,8 @@ export function ProviderIcon({
   const key = provider.toLowerCase();
   if (key === 'openai') return <IconOpenAI size={size} className={className} />;
   if (key === 'groq') return <IconGroq size={size} className={className} />;
+  if (key === 'anthropic') return <IconAnthropic size={size} className={className} />;
+  if (key === 'openrouter') return <IconOpenRouter size={size} className={className} />;
   return <IconGemini size={size} className={className} />;
 }
 
