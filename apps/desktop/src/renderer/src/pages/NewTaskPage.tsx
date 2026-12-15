@@ -144,26 +144,61 @@ export function NewTaskPage({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const footerRef = useRef<HTMLDivElement>(null);
   const [openMenu, setOpenMenu] = useState<'permission' | 'model' | null>(null);
+  const [modelSearch, setModelSearch] = useState('');
   const approvalMode: ApprovalMode = settings.approvalMode ?? 'ask';
   const activeApproval =
     APPROVAL_OPTIONS.find((opt) => opt.id === approvalMode) ?? APPROVAL_OPTIONS[0];
-  const modelOptions = useMemo(
-    () =>
-      providerCatalog.flatMap((entry) =>
-        entry.models.map((modelId) => ({ id: modelId, provider: entry.id }))
-      ),
-    [providerCatalog]
-  );
+  const installedProviderIds = useMemo(() => {
+    if (settings.installedProviders && settings.installedProviders.length > 0) {
+      return settings.installedProviders.map((id) => id.toLowerCase());
+    }
+    const defaults = providerCatalog
+      .filter((p) => p.installedByDefault)
+      .map((p) => p.id.toLowerCase());
+    return defaults.length > 0 ? defaults : ['gemini'];
+  }, [settings.installedProviders, providerCatalog]);
+
+  const modelOptions = useMemo(() => {
+    const options: Array<{ id: string; provider: string }> = [];
+    const seen = new Set<string>();
+    for (const entry of providerCatalog) {
+      if (!installedProviderIds.includes(entry.id.toLowerCase())) continue;
+      for (const modelId of entry.models) {
+        const trimmed = modelId.trim();
+        const key = `${entry.id.toLowerCase()}:${trimmed}`;
+        if (trimmed && !seen.has(key)) {
+          seen.add(key);
+          options.push({ id: trimmed, provider: entry.id });
+        }
+      }
+    }
+    return options;
+  }, [providerCatalog, installedProviderIds]);
+
+  const filteredModelOptions = useMemo(() => {
+    const query = modelSearch.trim().toLowerCase();
+    if (!query) return modelOptions.slice(0, 10);
+    return modelOptions
+      .filter(
+        (opt) =>
+          opt.id.toLowerCase().includes(query) ||
+          opt.provider.toLowerCase().includes(query)
+      )
+      .slice(0, 10);
+  }, [modelOptions, modelSearch]);
+
   const activeModel =
     modelOptions.find(
       (opt) =>
         opt.id === settings.model &&
         opt.provider.toLowerCase() === settings.provider.toLowerCase()
     ) ??
-    modelOptions.find((opt) => opt.id === settings.model) ??
+    (settings.model
+      ? { id: settings.model, provider: settings.provider || installedProviderIds[0] || 'gemini' }
+      : undefined) ??
     modelOptions[0] ?? {
-      id: settings.model || 'Select model',
-      provider: settings.provider || 'gemini',
+      id: 'Select model',
+      provider: settings.provider || installedProviderIds[0] || 'gemini',
     };
 
   useEffect(() => {
@@ -332,7 +367,8 @@ export function NewTaskPage({
                             </span>
                           </button>
                         );
-                      })}
+                      })
+                      )}
                     </div>
                   )}
                 </div> */}
@@ -361,7 +397,25 @@ export function NewTaskPage({
                       role="menu"
                       aria-label="Select model"
                     >
-                      {modelOptions.map((modelOption) => {
+                      <div className="model-popover-search-wrap">
+                        <input
+                          type="text"
+                          className="model-popover-search"
+                          placeholder="Search available models..."
+                          value={modelSearch}
+                          onChange={(e) => setModelSearch(e.target.value)}
+                          autoFocus
+                        />
+                      </div>
+
+                      {filteredModelOptions.length === 0 ? (
+                        <div className="composer-popover-header">
+                          {modelOptions.length === 0
+                            ? 'Save an API key in Settings to load models.'
+                            : 'No matching models found.'}
+                        </div>
+                      ) : (
+                        filteredModelOptions.map((modelOption) => {
                         const isSelected =
                           activeModel.id === modelOption.id &&
                           activeModel.provider.toLowerCase() === modelOption.provider.toLowerCase();
@@ -389,7 +443,8 @@ export function NewTaskPage({
                             </span>
                           </button>
                         );
-                      })}
+                      })
+                      )}
                     </div>
                   )}
                 </div>
