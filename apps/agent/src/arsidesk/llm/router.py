@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 
+from arsidesk.llm.anthropic import AnthropicProvider
 from arsidesk.llm.base import LLMProvider
 from arsidesk.llm.gemini import GeminiProvider
 from arsidesk.llm.groq import GroqProvider
@@ -29,8 +30,9 @@ class LLMRouter:
         """Create a router pre-registered with OpenAI, Gemini, and Groq providers."""
         return cls(
             providers={
-                "openai": OpenAIProvider(),
                 "gemini": GeminiProvider(),
+                "anthropic": AnthropicProvider(),
+                "openai": OpenAIProvider(),
                 "groq": GroqProvider(),
                 "openrouter": OpenRouterProvider(),
             },

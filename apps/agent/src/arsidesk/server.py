@@ -191,47 +191,205 @@ class _TaskRecord:
 
 
 _PROVIDER_ENV_KEYS = {
-    "groq": "GROQ_API_KEY",
     "gemini": "GEMINI_API_KEY",
+    "anthropic": "ANTHROPIC_API_KEY",
     "openai": "OPENAI_API_KEY",
+    "groq": "GROQ_API_KEY",
     "openrouter": "OPENROUTER_API_KEY",
 }
 
-_PROVIDER_DEFAULT_MODELS = {
-    "groq": ["qwen/qwen3.8-27b", "llama-3.3-70b-versatile", "llama-3.1-8b-instant"],
-    "gemini": ["gemini-4-hydrogen", "gemini-3.5-flash-lite", "gemini-3.5-flash"],
-    "openai": ["gpt-4.1-mini", "gpt-4.1"],
-    "openrouter": [
-        "meta/muse-ember-1.1:free",
-        "meta/muse-ember",
-        "meta/muse-spark-open",
-    ],
+_PROVIDER_METADATA: dict[str, dict[str, Any]] = {
+    "gemini": {
+        "name": "Gemini",
+        "description": "Google Gemini models (pre-installed).",
+        "installedByDefault": True,
+        "defaultModels": ["gemini-4-hydrogen", "gemini-3.5-flash"],
+    },
+    "anthropic": {
+        "name": "Anthropic",
+        "description": "Anthropic Claude models.",
+        "installedByDefault": False,
+        "defaultModels": [],
+    },
+    "openai": {
+        "name": "OpenAI",
+        "description": "OpenAI GPT and reasoning models.",
+        "installedByDefault": False,
+        "defaultModels": [],
+    },
+    "groq": {
+        "name": "Groq",
+        "description": "Ultra-fast inference via Groq Cloud.",
+        "installedByDefault": False,
+        "defaultModels": [],
+    },
+    "openrouter": {
+        "name": "OpenRouter",
+        "description": "Unified gateway to multiple model providers.",
+        "installedByDefault": False,
+        "defaultModels": [],
+    },
 }
 
 
-def _load_provider_catalog() -> list[dict[str, Any]]:
-    raw_json = os.getenv("ARSIDESK_PROVIDERS_JSON", "").strip()
-    if raw_json:
-        try:
-            parsed = json.loads(raw_json)
-            if isinstance(parsed, list):
-                return parsed
-        except json.JSONDecodeError:
-            logger.warning("Ignoring invalid ARSIDESK_PROVIDERS_JSON.")
+class ProviderKeysUpdateRequest(BaseModel):
+    """Runtime API key updates pushed from the desktop secure store."""
 
+    keys: dict[str, str] = Field(default_factory=dict)
+
+
+_UTILITY_MODEL_TOKENS = (
+    "embedding",
+    "embed",
+    "whisper",
+    "tts",
+    "dall-e",
+    "moderation",
+    "transcribe",
+    "aqa",
+    "imagen",
+    "veo",
+    "lyria",
+)
+
+
+def _rank_frontier_models(items: list[tuple[str, int]]) -> list[str]:
+    """Sort models so frontier chat/reasoning models appear first, newest created first."""
+    def sort_key(entry: tuple[str, int]) -> tuple[int, int, str]:
+        model_id, created = entry
+        lower = model_id.lower()
+        is_utility = 1 if any(tok in lower for tok in _UTILITY_MODEL_TOKENS) else 0
+        return (is_utility, -created, lower)
+
+    return [model_id for model_id, _ in sorted(items, key=sort_key)]
+
+
+def _fetch_provider_models(provider_id: str) -> list[str]:
+    meta = _PROVIDER_METADATA.get(provider_id)
+    if meta is None:
+        return []
+    defaults = list(meta["defaultModels"])
+    env_key = _PROVIDER_ENV_KEYS.get(provider_id, "")
+    api_key = os.getenv(env_key, "").strip() if env_key else ""
+    if not api_key and provider_id != "openrouter":
+        return defaults
+
+    try:
+        fetched: list[str] = []
+        if provider_id == "gemini":
+            from google import genai
+
+            client = genai.Client(api_key=api_key)
+            raw_items: list[tuple[str, int]] = []
+            for item in client.models.list():
+                methods = getattr(item, "supported_actions", None) or getattr(
+                    item, "supported_generation_methods", None
+                ) or []
+                if not methods or "generateContent" in methods:
+                    name = str(getattr(item, "name", "")).removeprefix("models/").strip()
+                    if name:
+                        raw_items.append((name, 0))
+            fetched = _rank_frontier_models(raw_items)
+        elif provider_id == "anthropic":
+            try:
+                from anthropic import Anthropic
+
+                client = Anthropic(api_key=api_key, timeout=8.0)
+                page = client.models.list()
+                raw_items = [
+                    (str(getattr(item, "id", "")).strip(), 0)
+                    for item in getattr(page, "data", page)
+                    if getattr(item, "id", None)
+                ]
+                fetched = _rank_frontier_models(raw_items)
+            except ImportError:
+                import httpx
+
+                resp = httpx.get(
+                    "https://api.anthropic.com/v1/models",
+                    headers={
+                        "x-api-key": api_key,
+                        "anthropic-version": "2023-06-01",
+                    },
+                    timeout=8.0,
+                )
+                resp.raise_for_status()
+                raw_items = [
+                    (str(item.get("id", "")).strip(), 0)
+                    for item in resp.json().get("data", [])
+                    if item.get("id")
+                ]
+                fetched = _rank_frontier_models(raw_items)
+        elif provider_id == "openai":
+            from openai import OpenAI
+
+            client = OpenAI(api_key=api_key, timeout=8.0)
+            page = client.models.list()
+            raw_items = [
+                (
+                    str(getattr(item, "id", "")).strip(),
+                    int(getattr(item, "created", 0) or 0),
+                )
+                for item in getattr(page, "data", page)
+                if getattr(item, "id", None)
+            ]
+            fetched = _rank_frontier_models(raw_items)
+        elif provider_id == "groq":
+            from groq import Groq
+
+            client = Groq(api_key=api_key, timeout=8.0)
+            page = client.models.list()
+            raw_items = [
+                (
+                    str(getattr(item, "id", "")).strip(),
+                    int(getattr(item, "created", 0) or 0),
+                )
+                for item in getattr(page, "data", page)
+                if getattr(item, "id", None)
+            ]
+            fetched = _rank_frontier_models(raw_items)
+        elif provider_id == "openrouter":
+            from openai import OpenAI
+
+            client = OpenAI(
+                base_url="https://openrouter.ai/api/v1",
+                api_key=api_key or "openrouter-public",
+                timeout=8.0,
+            )
+            page = client.models.list()
+            raw_items = [
+                (
+                    str(getattr(item, "id", "")).strip(),
+                    int(getattr(item, "created", 0) or 0),
+                )
+                for item in getattr(page, "data", page)
+                if getattr(item, "id", None)
+            ]
+            fetched = _rank_frontier_models(raw_items)
+
+        merged: list[str] = []
+        seen: set[str] = set()
+        for model_id in [*defaults, *fetched]:
+            if model_id and model_id not in seen:
+                seen.add(model_id)
+                merged.append(model_id)
+        return merged
+    except Exception as exc:
+        logger.warning("Failed to fetch live models for %s: %s", provider_id, exc)
+        return defaults
+
+
+def _load_provider_catalog() -> list[dict[str, Any]]:
     catalog: list[dict[str, Any]] = []
-    for provider_id, default_models in _PROVIDER_DEFAULT_MODELS.items():
-        env_models = os.getenv(f"ARSIDESK_{provider_id.upper()}_MODELS", "").strip()
-        models = (
-            [m.strip() for m in env_models.split(",") if m.strip()]
-            if env_models
-            else list(default_models)
-        )
+    for provider_id, meta in _PROVIDER_METADATA.items():
         env_key = _PROVIDER_ENV_KEYS.get(provider_id, "")
         catalog.append(
             {
                 "id": provider_id,
-                "models": models,
+                "name": meta["name"],
+                "description": meta["description"],
+                "installedByDefault": bool(meta["installedByDefault"]),
+                "models": list(meta["defaultModels"]),
                 "configured": bool(env_key and os.getenv(env_key)),
             }
         )
@@ -413,6 +571,30 @@ def create_app(
     @app.get("/providers", dependencies=[Depends(require_auth)])
     def list_providers() -> dict[str, Any]:
         return {"providers": _load_provider_catalog()}
+
+    @app.post("/providers/keys", dependencies=[Depends(require_auth)])
+    def update_provider_keys(payload: ProviderKeysUpdateRequest) -> dict[str, Any]:
+        for raw_provider, raw_key in payload.keys.items():
+            provider_id = raw_provider.strip().casefold()
+            env_key = _PROVIDER_ENV_KEYS.get(provider_id)
+            if not env_key:
+                continue
+            cleaned = raw_key.strip()
+            if cleaned:
+                os.environ[env_key] = cleaned
+            else:
+                os.environ.pop(env_key, None)
+        return {"providers": _load_provider_catalog()}
+
+    @app.get("/providers/{provider_id}/models", dependencies=[Depends(require_auth)])
+    def list_provider_models(provider_id: str) -> dict[str, Any]:
+        key = provider_id.strip().casefold()
+        if key not in _PROVIDER_METADATA:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail=f"Unknown provider {provider_id!r}.",
+            )
+        return {"provider": key, "models": _fetch_provider_models(key)}
 
     @app.get("/memory/short-term", dependencies=[Depends(require_auth)])
     def get_short_term_memory() -> dict[str, Any]:
