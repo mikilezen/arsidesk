@@ -1,5 +1,6 @@
-"""LLM provider interfaces and router for OpenAI, Gemini, and Groq."""
+"""LLM provider interfaces and router for OpenAI, Gemini, Anthropic, Groq, and OpenRouter."""
 
+from arsidesk.llm.anthropic import AnthropicProvider
 from arsidesk.llm.base import (
     PROPOSED_ACTION_JSON_SCHEMA,
     LLMProvider,
@@ -14,6 +15,7 @@ from arsidesk.llm.router import LLMRouter
 
 __all__ = [
     "PROPOSED_ACTION_JSON_SCHEMA",
+    "AnthropicProvider",
     "GeminiProvider",
     "GroqProvider",
     "LLMProvider",
