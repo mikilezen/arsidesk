@@ -8,6 +8,12 @@ import type {
 } from '../types';
 import { IconCheck, IconChevronDown, IconPlus, IconTrash, ProviderIcon } from '../components/Icons';
 
+interface ProviderKeyTestResult {
+  valid: boolean;
+  message: string;
+  models?: string[];
+}
+
 interface SettingsPageProps {
   settings: AppSettings;
   onUpdateSettings: (patch: Partial<AppSettings>) => void;
@@ -15,6 +21,10 @@ interface SettingsPageProps {
   providerKeyStatus: Record<string, ProviderKeyStatus>;
   providerModelErrors?: Record<string, string | null>;
   onSetProviderKey: (providerId: string, apiKey: string) => Promise<void>;
+  onTestProviderKey: (
+    providerId: string,
+    draftKey?: string
+  ) => Promise<ProviderKeyTestResult>;
 }
 
 const LANGUAGES: SupportedLanguage[] = ['English', 'Amharic', 'Afaan Oromoo', 'Tigrinya'];
@@ -69,9 +79,12 @@ export function SettingsPage({
   providerKeyStatus,
   providerModelErrors,
   onSetProviderKey,
+  onTestProviderKey,
 }: SettingsPageProps) {
   const [keyDrafts, setKeyDrafts] = useState<Record<string, string>>({});
   const [savingProvider, setSavingProvider] = useState<string | null>(null);
+  const [testingProvider, setTestingProvider] = useState<string | null>(null);
+  const [testResults, setTestResults] = useState<Record<string, ProviderKeyTestResult | undefined>>({});
   const [confirmRemoveProvider, setConfirmRemoveProvider] = useState<ProviderCatalogEntry | null>(null);
   const [moreOpen, setMoreOpen] = useState(false);
   const moreWrapRef = useRef<HTMLDivElement>(null);
@@ -161,8 +174,24 @@ export function SettingsPage({
     try {
       await onSetProviderKey(providerId, '');
       setKeyDrafts((prev) => ({ ...prev, [providerId]: '' }));
+      setTestResults((prev) => ({ ...prev, [providerId]: undefined }));
     } finally {
       setSavingProvider(null);
+    }
+  };
+
+  const handleTestKey = async (providerId: string) => {
+    setTestingProvider(providerId);
+    try {
+      const result = await onTestProviderKey(providerId, keyDrafts[providerId]);
+      setTestResults((prev) => ({ ...prev, [providerId]: result }));
+    } catch {
+      setTestResults((prev) => ({
+        ...prev,
+        [providerId]: { valid: false, message: 'Failed to check API key' },
+      }));
+    } finally {
+      setTestingProvider(null);
     }
   };
   return (
@@ -349,6 +378,9 @@ export function SettingsPage({
               const keyStatus = providerKeyStatus[entry.id];
               const isConfigured = keyStatus?.configured ?? entry.configured;
               const isSaving = savingProvider === entry.id;
+              const isTesting = testingProvider === entry.id;
+              const hasDraft = Boolean((keyDrafts[entry.id] ?? '').trim());
+              const testResult = testResults[entry.id];
 
               return (
                 <div key={entry.id} className="provider-library-item">
@@ -422,14 +454,33 @@ export function SettingsPage({
                       />
                       <button
                         type="button"
+                        className="btn-secondary"
+                        disabled={isTesting || (!hasDraft && !isConfigured)}
+                        onClick={() => void handleTestKey(entry.id)}
+                      >
+                        {isTesting ? 'Testing...' : 'Test API Key'}
+                      </button>
+                      <button
+                        type="button"
                         className="btn-primary"
-                        disabled={isSaving || !(keyDrafts[entry.id] ?? '').trim()}
+                        disabled={isSaving || !hasDraft}
                         onClick={() => void handleSaveKey(entry.id)}
                         title={isSaving ? 'Saving...' : 'Save key'}
                         aria-label={isSaving ? 'Saving...' : 'Save key'}
                       >
                         <IconCheck size={14} />
                       </button>
+                    </div>
+                    <div
+                      className={`provider-test-status ${
+                        testResult ? (testResult.valid ? 'valid' : 'invalid') : ''
+                      }`}
+                    >
+                      {isTesting
+                        ? 'Checking API key...'
+                        : testResult
+                          ? testResult.message
+                          : 'Not tested'}
                     </div>
                   </div>
                 </div>

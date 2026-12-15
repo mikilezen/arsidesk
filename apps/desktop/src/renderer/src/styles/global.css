@@ -1623,6 +1623,20 @@ button {
   opacity: 0.9;
 }
 
+.provider-test-status {
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--text-muted);
+}
+
+.provider-test-status.valid {
+  color: var(--accent-link);
+}
+
+.provider-test-status.invalid {
+  color: var(--status-failed-text);
+}
+
 .provider-model-chips {
   display: flex;
   flex-wrap: wrap;

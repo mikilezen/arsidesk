@@ -632,6 +632,55 @@ export function App() {
                     );
                   }
                 }}
+                onTestProviderKey={async (providerId, draftKey) => {
+                  const conn = await window.arsideskAgent?.getConnection();
+                  if (!conn) {
+                    return { valid: false, message: 'Agent server is not connected' };
+                  }
+                  const resp = await fetch(
+                    `${conn.baseUrl}/providers/${encodeURIComponent(providerId)}/check`,
+                    {
+                      method: 'POST',
+                      headers: {
+                        'Content-Type': 'application/json',
+                        Authorization: `Bearer ${conn.token}`,
+                      },
+                      body: JSON.stringify({
+                        api_key: draftKey?.trim() ? draftKey.trim() : undefined,
+                        model: settings.model || undefined,
+                      }),
+                    }
+                  );
+                  if (!resp.ok) {
+                    return { valid: false, message: `HTTP ${resp.status}` };
+                  }
+                  const data = (await resp.json()) as {
+                    valid: boolean;
+                    message: string;
+                    models?: string[];
+                  };
+                  if (data.valid && Array.isArray(data.models)) {
+                    const validModels = data.models;
+                    setProviderModelErrors((prev) => ({ ...prev, [providerId]: null }));
+                    setProviderCatalog((prev) =>
+                      prev.map((item) =>
+                        item.id === providerId ? { ...item, models: validModels } : item
+                      )
+                    );
+                    if (validModels.length > 0) {
+                      const preferred =
+                        validModels.find((m) => m.toLowerCase().includes('hydrogen')) ??
+                        validModels[0];
+                      setSettings((prev) =>
+                        prev.provider.toLowerCase() === providerId.toLowerCase() &&
+                        (!prev.model || !validModels.includes(prev.model))
+                          ? { ...prev, model: preferred }
+                          : prev
+                      );
+                    }
+                  }
+                  return data;
+                }}
               />
             )}
           </main>
