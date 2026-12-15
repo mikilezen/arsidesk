@@ -21,7 +21,7 @@ ArsiDesk completes tasks on your Windows computer from a plain-language instruct
 
 ## Demo
 
-![ArsiDesk desktop demo](assets/demo/arsidesk-demo.png)
+![ArsiDesk desktop demo](assets/demo/arsidesk-demo.gif)
 
 ## Example tasks
  
