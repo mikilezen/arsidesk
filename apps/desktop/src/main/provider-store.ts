@@ -57,7 +57,8 @@ async function decryptRecord(record: StoredKeyRecord | undefined): Promise<strin
       return '';
     }
     try {
-      return await safeStorage.decryptStringAsync(Buffer.from(record.value, 'base64'));
+      const decrypted = await safeStorage.decryptStringAsync(Buffer.from(record.value, 'base64'));
+      return typeof decrypted === 'string' ? decrypted : String((decrypted as { plainText?: string })?.plainText ?? '');
     } catch {
       return '';
     }
