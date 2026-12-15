@@ -13,6 +13,7 @@ interface SettingsPageProps {
   onUpdateSettings: (patch: Partial<AppSettings>) => void;
   providerCatalog: ProviderCatalogEntry[];
   providerKeyStatus: Record<string, ProviderKeyStatus>;
+  providerModelErrors?: Record<string, string | null>;
   onSetProviderKey: (providerId: string, apiKey: string) => Promise<void>;
 }
 
@@ -24,7 +25,7 @@ const FALLBACK_PROVIDERS: ProviderCatalogEntry[] = [
     name: 'Gemini',
     description: 'Google Gemini models (pre-installed).',
     installedByDefault: true,
-    models: ['gemini-4-hydrogen', 'gemini-3.5-flash'],
+    models: [],
     configured: false,
   },
   {
@@ -66,6 +67,7 @@ export function SettingsPage({
   onUpdateSettings,
   providerCatalog,
   providerKeyStatus,
+  providerModelErrors,
   onSetProviderKey,
 }: SettingsPageProps) {
   const [keyDrafts, setKeyDrafts] = useState<Record<string, string>>({});
@@ -272,7 +274,11 @@ export function SettingsPage({
                     ))}
                   </select>
                 ) : (
-                  <span className="settings-desc">Save an API key below to load models.</span>
+                  <span className="settings-desc">
+                    {providerModelErrors?.[activeProviderEntry.id]
+                      ? `Failed to load models: ${providerModelErrors[activeProviderEntry.id]}`
+                      : 'Save an API key below to load models.'}
+                  </span>
                 )}
               </div>
             )}

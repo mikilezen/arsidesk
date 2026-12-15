@@ -145,7 +145,7 @@ const DEFAULT_SETTINGS: AppSettings = {
   theme: 'dark',
   language: 'English',
   provider: 'gemini',
-  model: 'gemini-4-hydrogen',
+  model: '',
   installedProviders: ['gemini'],
   customModels: {},
   allowReplaceDelete: false,
@@ -190,6 +190,7 @@ export function App() {
   const [workspacePath, setWorkspacePath] = useState<string | null>(loadWorkspacePath);
   const [providerCatalog, setProviderCatalog] = useState<ProviderCatalogEntry[]>([]);
   const [providerKeyStatus, setProviderKeyStatus] = useState<Record<string, ProviderKeyStatus>>({});
+  const [providerModelErrors, setProviderModelErrors] = useState<Record<string, string | null>>({});
 
   const currentNav = navHistory[navIndex] ?? { page: 'new-task', traceId: null };
   const activePage = currentNav.page;
@@ -278,20 +279,35 @@ export function App() {
           };
         });
 
-        // Fetch live model lists for configured providers
+        // Fetch live model lists for configured providers (and public openrouter)
         for (const entry of catalog) {
-          if (entry.configured) {
+          if (entry.configured || entry.id === 'openrouter') {
             void fetch(`${conn.baseUrl}/providers/${encodeURIComponent(entry.id)}/models`, {
               headers: { Authorization: `Bearer ${conn.token}` },
             })
               .then((r) => (r.ok ? r.json() : null))
-              .then((payload: { models?: string[] } | null) => {
-                if (cancelled || !payload?.models) return;
+              .then((payload: { models?: string[]; error?: string | null } | null) => {
+                if (cancelled || !payload) return;
+                const fetchedModels = payload.models ?? [];
+                setProviderModelErrors((prevErr) => ({
+                  ...prevErr,
+                  [entry.id]: payload.error ?? null,
+                }));
                 setProviderCatalog((prevCat) =>
                   prevCat.map((item) =>
-                    item.id === entry.id ? { ...item, models: payload.models ?? item.models } : item
+                    item.id === entry.id ? { ...item, models: fetchedModels } : item
                   )
                 );
+                if (fetchedModels.length > 0) {
+                  setSettings((prev) => {
+                    if (prev.provider.toLowerCase() !== entry.id.toLowerCase()) return prev;
+                    if (prev.model && fetchedModels.includes(prev.model)) return prev;
+                    const preferred =
+                      fetchedModels.find((m) => m.toLowerCase().includes('hydrogen')) ??
+                      fetchedModels[0];
+                    return { ...prev, model: preferred };
+                  });
+                }
               })
               .catch(() => {});
           }
@@ -563,6 +579,7 @@ export function App() {
                 onUpdateSettings={handleUpdateSettings}
                 providerCatalog={providerCatalog}
                 providerKeyStatus={providerKeyStatus}
+                providerModelErrors={providerModelErrors}
                 onSetProviderKey={async (providerId, apiKey) => {
                   if (!window.arsideskAgent?.setProviderKey) return;
                   const nextStatus = await window.arsideskAgent.setProviderKey(providerId, apiKey);
@@ -572,7 +589,7 @@ export function App() {
                       item.id === providerId ? { ...item, configured: nextStatus.configured } : item
                     )
                   );
-                  if (nextStatus.configured) {
+                  if (nextStatus.configured || providerId === 'openrouter') {
                     const conn = await window.arsideskAgent.getConnection();
                     if (conn) {
                       const resp = await fetch(
@@ -580,18 +597,39 @@ export function App() {
                         { headers: { Authorization: `Bearer ${conn.token}` } }
                       );
                       if (resp.ok) {
-                        const data = (await resp.json()) as { models?: string[] };
-                        if (data.models) {
-                          setProviderCatalog((prev) =>
-                            prev.map((item) =>
-                              item.id === providerId
-                                ? { ...item, models: data.models ?? item.models }
-                                : item
-                            )
+                        const data = (await resp.json()) as {
+                          models?: string[];
+                          error?: string | null;
+                        };
+                        const fetchedModels = data.models ?? [];
+                        setProviderModelErrors((prev) => ({
+                          ...prev,
+                          [providerId]: data.error ?? null,
+                        }));
+                        setProviderCatalog((prev) =>
+                          prev.map((item) =>
+                            item.id === providerId ? { ...item, models: fetchedModels } : item
+                          )
+                        );
+                        if (fetchedModels.length > 0) {
+                          const preferred =
+                            fetchedModels.find((m) => m.toLowerCase().includes('hydrogen')) ??
+                            fetchedModels[0];
+                          setSettings((prev) =>
+                            prev.provider.toLowerCase() === providerId.toLowerCase()
+                              ? { ...prev, model: preferred }
+                              : prev
                           );
                         }
                       }
                     }
+                  } else {
+                    setProviderModelErrors((prev) => ({ ...prev, [providerId]: null }));
+                    setProviderCatalog((prev) =>
+                      prev.map((item) =>
+                        item.id === providerId ? { ...item, models: [] } : item
+                      )
+                    );
                   }
                 }}
               />
