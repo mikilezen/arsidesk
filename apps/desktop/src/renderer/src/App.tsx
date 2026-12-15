@@ -143,8 +143,8 @@ const WORKSPACE_STORAGE_KEY = 'arsidesk:workspace';
 const DEFAULT_SETTINGS: AppSettings = {
   theme: 'dark',
   language: 'English',
-  provider: '',
-  model: '',
+  provider: 'gemini',
+  model: 'gemini-3.5-flash',
   allowReplaceDelete: false,
   approvalMode: 'ask',
 };
@@ -196,8 +196,23 @@ export function App() {
 
   const searchInputRef = useRef<HTMLInputElement>(null);
 
+  const prevThemeRef = useRef(settings.theme);
+
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', settings.theme);
+    const root = document.documentElement;
+    const themeChanged = prevThemeRef.current !== settings.theme;
+    prevThemeRef.current = settings.theme;
+
+    if (themeChanged) {
+      root.classList.add('theme-switching');
+    }
+    root.setAttribute('data-theme', settings.theme);
+    if (themeChanged) {
+      void root.offsetHeight;
+      requestAnimationFrame(() => {
+        root.classList.remove('theme-switching');
+      });
+    }
     try {
       localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settings));
     } catch {
@@ -219,12 +234,75 @@ export function App() {
     return () => window.removeEventListener('storage', handleStorage);
   }, []);
 
+  const mapElectronProviders = (
+    list: Array<{
+      id: string;
+      label: string;
+      kind: 'openai' | 'gemini' | 'anthropic' | 'groq' | 'openrouter' | 'openai-compatible';
+      installed: boolean;
+      baseUrl?: string;
+      models: string[];
+      hasApiKey: boolean;
+      apiKeyPreview?: string;
+    }>
+  ): ProviderCatalogEntry[] =>
+    list.map((p) => ({
+      id: p.id,
+      label: p.label,
+      kind: p.kind,
+      installed: p.installed,
+      baseUrl: p.baseUrl,
+      models: p.models,
+      configured: p.hasApiKey || (p.kind === 'openai-compatible' && Boolean(p.baseUrl)),
+      apiKeyPreview: p.apiKeyPreview,
+    }));
+
+  const applyCatalogToState = (catalog: ProviderCatalogEntry[]) => {
+    setProviderCatalog(catalog);
+    const selectable = catalog.filter((p) => p.installed !== false);
+    if (selectable.length === 0) return;
+    setSettings((prev) => {
+      const currentProvider = selectable.find(
+        (entry) => entry.id.toLowerCase() === prev.provider.toLowerCase()
+      );
+      if (currentProvider) {
+        if (
+          currentProvider.models.length > 0 &&
+          (!prev.model || !currentProvider.models.includes(prev.model))
+        ) {
+          return { ...prev, model: currentProvider.models[0] };
+        }
+        return prev;
+      }
+      const preferred =
+        selectable.find((p) => p.id.toLowerCase() === 'gemini') ??
+        selectable.find((p) => p.configured) ??
+        selectable[0];
+      return {
+        ...prev,
+        provider: preferred.id,
+        model: preferred.models[0] || '',
+      };
+    });
+  };
+
   useEffect(() => {
-    if (!window.arsideskAgent) return;
     let cancelled = false;
     let timer: ReturnType<typeof setTimeout> | null = null;
 
     const loadProviders = async (attempts = 0) => {
+      if (window.arsideskProviders) {
+        try {
+          const list = await window.arsideskProviders.list();
+          if (!cancelled && list.length > 0) {
+            applyCatalogToState(mapElectronProviders(list));
+            return;
+          }
+        } catch {
+          // Fall through to agent endpoint
+        }
+      }
+      if (!window.arsideskAgent) return;
       try {
         const conn = await window.arsideskAgent?.getConnection();
         if (!conn) {
@@ -240,24 +318,7 @@ export function App() {
         const data = (await resp.json()) as { providers?: ProviderCatalogEntry[] };
         const catalog = data.providers ?? [];
         if (cancelled || catalog.length === 0) return;
-        setProviderCatalog(catalog);
-        setSettings((prev) => {
-          const allModels = catalog.flatMap((p) =>
-            p.models.map((m) => ({ provider: p.id, model: m }))
-          );
-          const hasCurrent = allModels.some(
-            (entry) =>
-              entry.provider.toLowerCase() === prev.provider.toLowerCase() &&
-              entry.model === prev.model
-          );
-          if (hasCurrent) return prev;
-          const preferred = catalog.find((p) => p.configured && p.models.length > 0) ?? catalog[0];
-          return {
-            ...prev,
-            provider: preferred.id,
-            model: preferred.models[0] ?? '',
-          };
-        });
+        applyCatalogToState(catalog);
       } catch {
         if (!cancelled && attempts < 20) {
           timer = setTimeout(() => void loadProviders(attempts + 1), 500);
@@ -524,6 +585,7 @@ export function App() {
                 settings={settings}
                 onUpdateSettings={handleUpdateSettings}
                 providerCatalog={providerCatalog}
+                onProvidersUpdated={(list) => applyCatalogToState(mapElectronProviders(list))}
               />
             )}
           </main>
