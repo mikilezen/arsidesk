@@ -1630,7 +1630,11 @@ button {
 }
 
 .provider-test-status.valid {
-  color: var(--accent-link);
+  color: #4cc38a;
+}
+
+[data-theme='light'] .provider-test-status.valid {
+  color: #1a7f4b;
 }
 
 .provider-test-status.invalid {
