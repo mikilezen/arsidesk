@@ -48,12 +48,12 @@ if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 $AgentPkg = Join-Path $RepoRoot 'apps\agent'
 $CuaPkg = Join-Path $RepoRoot 'packages\cua'
-& $PythonExe -m pip install --no-cache-dir --no-build-isolation --no-warn-script-location $CuaPkg $AgentPkg
+& $PythonExe -m pip install --no-cache-dir --no-build-isolation --no-warn-script-location $CuaPkg $AgentPkg groq openai google-genai uiautomation comtypes pyautogui python-dotenv
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 Write-Host 'Copying agent source package...'
 Copy-Item -Recurse -Force (Join-Path $RepoRoot 'apps\agent\src\*') $AgentOutDir
 
 Write-Host "Verifying bundled import..."
-& $PythonExe -c "import arsidesk.main, cua; print('Bundle OK')"
+& $PythonExe -c "import arsidesk.main, cua, groq, openai; from google import genai; print('Bundle OK')"
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
