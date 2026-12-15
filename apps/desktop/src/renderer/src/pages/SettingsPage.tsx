@@ -6,7 +6,7 @@ import type {
   SupportedLanguage,
   ThemeMode,
 } from '../types';
-import { IconChevronDown, IconPlus, ProviderIcon } from '../components/Icons';
+import { IconCheck, IconChevronDown, IconPlus, ProviderIcon } from '../components/Icons';
 
 interface SettingsPageProps {
   settings: AppSettings;
@@ -402,8 +402,10 @@ export function SettingsPage({
                         className="btn-primary"
                         disabled={isSaving || !(keyDrafts[entry.id] ?? '').trim()}
                         onClick={() => void handleSaveKey(entry.id)}
+                        title={isSaving ? 'Saving...' : 'Save key'}
+                        aria-label={isSaving ? 'Saving...' : 'Save key'}
                       >
-                        {isSaving ? 'Saving...' : 'Save key'}
+                        <IconCheck size={14} />
                       </button>
                       {isConfigured && (
                         <button
