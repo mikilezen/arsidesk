@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import hmac
-import json
 import logging
 import os
 import re
@@ -383,7 +382,7 @@ def _fetch_provider_models(provider_id: str) -> tuple[list[str], str | None]:
                 seen.add(model_id)
                 merged.append(model_id)
         return merged, None
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         logger.warning("Failed to fetch live models for %s: %s", provider_id, exc)
         return defaults, str(exc)
 
@@ -651,7 +650,7 @@ def create_app(
         try:
             async with httpx.AsyncClient(timeout=10.0) as client:
                 response = await client.get(url, headers=headers, params=params)
-        except Exception as exc:
+        except (httpx.HTTPError, OSError) as exc:
             return {"valid": False, "message": f"Connection failed: {exc}"}
 
         if response.status_code == 401 or (key_id == "gemini" and response.status_code == 400):
