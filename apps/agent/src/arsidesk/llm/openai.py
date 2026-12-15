@@ -22,11 +22,15 @@ class OpenAIProvider(LLMProvider):
         self,
         *,
         model: str | None = None,
+        api_key: str | None = None,
+        base_url: str | None = None,
         client: Any | None = None,
         temperature: float = 0.2,
         timeout: float | None = None,
     ) -> None:
         self.model = model or os.getenv("ARSIDESK_OPENAI_MODEL", "gpt-4.1-mini")
+        self._api_key = api_key
+        self._base_url = base_url
         self._client = client
         self.temperature = temperature
         self.timeout = timeout if timeout is not None else float(os.getenv("ARSIDESK_LLM_TIMEOUT", "30"))
@@ -36,7 +40,12 @@ class OpenAIProvider(LLMProvider):
         if self._client is None:
             from openai import OpenAI
 
-            self._client = OpenAI(timeout=self.timeout)
+            kwargs: dict[str, Any] = {"timeout": self.timeout}
+            if self._api_key:
+                kwargs["api_key"] = self._api_key
+            if self._base_url:
+                kwargs["base_url"] = self._base_url
+            self._client = OpenAI(**kwargs)
         return self._client
 
     def propose_action(
