@@ -52,10 +52,23 @@ export interface ExamplePrompt {
 
 export type ApprovalMode = 'ask' | 'approve-for-me' | 'full-access';
 
+export type ProviderKind =
+  | 'openai'
+  | 'gemini'
+  | 'anthropic'
+  | 'groq'
+  | 'openrouter'
+  | 'openai-compatible';
+
 export interface ProviderCatalogEntry {
   id: string;
+  label?: string;
+  kind?: ProviderKind;
+  installed?: boolean;
+  baseUrl?: string;
   models: string[];
   configured: boolean;
+  apiKeyPreview?: string;
 }
 
 export interface AppSettings {
