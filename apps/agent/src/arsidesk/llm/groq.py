@@ -22,6 +22,7 @@ class GroqProvider(LLMProvider):
         self,
         *,
         model: str | None = None,
+        api_key: str | None = None,
         client: Any | None = None,
         temperature: float = 0.6,
         max_completion_tokens: int | None = None,
@@ -30,6 +31,7 @@ class GroqProvider(LLMProvider):
         timeout: float | None = None,
     ) -> None:
         self.model = model or os.getenv("ARSIDESK_GROQ_MODEL", "qwen/qwen3.8-27b")
+        self._api_key = api_key
         self._client = client
         self.temperature = temperature
         self.max_completion_tokens = (
@@ -46,7 +48,10 @@ class GroqProvider(LLMProvider):
         if self._client is None:
             from groq import Groq
 
-            self._client = Groq(timeout=self.timeout)
+            kwargs: dict[str, Any] = {"timeout": self.timeout}
+            if self._api_key:
+                kwargs["api_key"] = self._api_key
+            self._client = Groq(**kwargs)
         return self._client
 
     def propose_action(
