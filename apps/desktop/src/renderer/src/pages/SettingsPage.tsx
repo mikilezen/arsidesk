@@ -86,18 +86,26 @@ export function SettingsPage({
   const [testingProvider, setTestingProvider] = useState<string | null>(null);
   const [testResults, setTestResults] = useState<Record<string, ProviderKeyTestResult | undefined>>({});
   const [confirmRemoveProvider, setConfirmRemoveProvider] = useState<ProviderCatalogEntry | null>(null);
+  const [providerMenuOpen, setProviderMenuOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
+  const providerWrapRef = useRef<HTMLDivElement>(null);
   const moreWrapRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!moreOpen) return;
+    if (!moreOpen && !providerMenuOpen) return;
     const onMouseDown = (e: MouseEvent) => {
       if (moreWrapRef.current && !moreWrapRef.current.contains(e.target as Node)) {
         setMoreOpen(false);
       }
+      if (providerWrapRef.current && !providerWrapRef.current.contains(e.target as Node)) {
+        setProviderMenuOpen(false);
+      }
     };
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMoreOpen(false);
+      if (e.key === 'Escape') {
+        setMoreOpen(false);
+        setProviderMenuOpen(false);
+      }
     };
     window.addEventListener('mousedown', onMouseDown);
     window.addEventListener('keydown', onKeyDown);
@@ -105,7 +113,7 @@ export function SettingsPage({
       window.removeEventListener('mousedown', onMouseDown);
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [moreOpen]);
+  }, [moreOpen, providerMenuOpen]);
 
   const providers = providerCatalog.length > 0 ? providerCatalog : FALLBACK_PROVIDERS;
   const installedIds = useMemo(() => {
@@ -259,27 +267,58 @@ export function SettingsPage({
                   Active installed provider used by the task planner.
                 </div>
               </div>
-              <select
-                className="select-input"
-                aria-label="Language model provider"
-                value={activeProviderEntry?.id ?? settings.provider}
-                onChange={(e) => {
-                  const nextId = e.target.value;
-                  const nextEntry = installedProviders.find(
-                    (p) => p.id.toLowerCase() === nextId.toLowerCase()
-                  );
-                  onUpdateSettings({
-                    provider: nextEntry?.id ?? nextId,
-                    model: nextEntry?.models[0] ?? '',
-                  });
-                }}
-              >
-                {installedProviders.map((entry) => (
-                  <option key={entry.id} value={entry.id}>
-                    {entry.name || entry.id}
-                  </option>
-                ))}
-              </select>
+              <div className="provider-select-wrap" ref={providerWrapRef}>
+                <button
+                  type="button"
+                  className="composer-picker-btn"
+                  onClick={() => setProviderMenuOpen((prev) => !prev)}
+                  aria-expanded={providerMenuOpen}
+                  aria-haspopup="menu"
+                  aria-label="Language model provider"
+                >
+                  <ProviderIcon provider={activeProviderEntry?.id ?? settings.provider} size={13} />
+                  <span>{activeProviderEntry?.name || activeProviderEntry?.id || settings.provider}</span>
+                  <IconChevronDown size={11} />
+                </button>
+
+                {providerMenuOpen && (
+                  <div
+                    className="provider-select-menu"
+                    role="menu"
+                    aria-label="Language model provider"
+                  >
+                    {installedProviders.map((entry) => {
+                      const isSelected =
+                        (activeProviderEntry?.id ?? settings.provider).toLowerCase() ===
+                        entry.id.toLowerCase();
+                      return (
+                        <button
+                          key={entry.id}
+                          type="button"
+                          role="menuitemradio"
+                          aria-checked={isSelected}
+                          className={`composer-popover-item compact ${isSelected ? 'selected' : ''}`}
+                          onClick={() => {
+                            onUpdateSettings({
+                              provider: entry.id,
+                              model: entry.models[0] ?? '',
+                            });
+                            setProviderMenuOpen(false);
+                          }}
+                        >
+                          <span className="model-option-left">
+                            <ProviderIcon provider={entry.id} size={13} />
+                            <span className="composer-popover-title">{entry.name || entry.id}</span>
+                          </span>
+                          <span className="composer-popover-check">
+                            {isSelected && <IconCheck size={12} />}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
             </div>
 
             {activeProviderEntry && (
