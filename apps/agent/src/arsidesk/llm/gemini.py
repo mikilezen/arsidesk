@@ -24,12 +24,14 @@ class GeminiProvider(LLMProvider):
         self,
         *,
         model: str | None = None,
+        api_key: str | None = None,
         client: Any | None = None,
         temperature: float = 0.2,
         max_retries: int | None = None,
         retry_delay: float = 1.0,
     ) -> None:
         self.model = model or os.getenv("ARSIDESK_GEMINI_MODEL", "gemini-4-hydrogen")
+        self._api_key = api_key
         self._client = client
         self.temperature = temperature
         self.max_retries = (
@@ -44,7 +46,10 @@ class GeminiProvider(LLMProvider):
         if self._client is None:
             from google import genai
 
-            self._client = genai.Client()
+            kwargs: dict[str, Any] = {}
+            if self._api_key:
+                kwargs["api_key"] = self._api_key
+            self._client = genai.Client(**kwargs)
         return self._client
 
     def propose_action(
