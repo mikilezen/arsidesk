@@ -149,9 +149,11 @@ export function NewTaskPage({
     APPROVAL_OPTIONS.find((opt) => opt.id === approvalMode) ?? APPROVAL_OPTIONS[0];
   const modelOptions = useMemo(
     () =>
-      providerCatalog.flatMap((entry) =>
-        entry.models.map((modelId) => ({ id: modelId, provider: entry.id }))
-      ),
+      providerCatalog
+        .filter((entry) => entry.installed !== false)
+        .flatMap((entry) =>
+          entry.models.map((modelId) => ({ id: modelId, provider: entry.id }))
+        ),
     [providerCatalog]
   );
   const activeModel =
