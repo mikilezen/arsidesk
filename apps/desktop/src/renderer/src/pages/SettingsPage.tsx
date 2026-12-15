@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type {
   AppSettings,
   ProviderCatalogEntry,
@@ -6,7 +6,7 @@ import type {
   SupportedLanguage,
   ThemeMode,
 } from '../types';
-import { IconPlus, ProviderIcon } from '../components/Icons';
+import { IconChevronDown, IconPlus, ProviderIcon } from '../components/Icons';
 
 interface SettingsPageProps {
   settings: AppSettings;
@@ -70,6 +70,26 @@ export function SettingsPage({
 }: SettingsPageProps) {
   const [keyDrafts, setKeyDrafts] = useState<Record<string, string>>({});
   const [savingProvider, setSavingProvider] = useState<string | null>(null);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const moreWrapRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!moreOpen) return;
+    const onMouseDown = (e: MouseEvent) => {
+      if (moreWrapRef.current && !moreWrapRef.current.contains(e.target as Node)) {
+        setMoreOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMoreOpen(false);
+    };
+    window.addEventListener('mousedown', onMouseDown);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('mousedown', onMouseDown);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [moreOpen]);
 
   const providers = providerCatalog.length > 0 ? providerCatalog : FALLBACK_PROVIDERS;
   const installedIds = useMemo(() => {
@@ -80,6 +100,9 @@ export function SettingsPage({
 
   const installedProviders = providers.filter((p) =>
     installedIds.includes(p.id.toLowerCase())
+  );
+  const availableMoreProviders = providers.filter(
+    (p) => !installedIds.includes(p.id.toLowerCase())
   );
 
   const activeProviderEntry =
@@ -255,10 +278,67 @@ export function SettingsPage({
             )}
           </div>
 
-          <h2 className="section-heading">Provider Library &amp; API Keys</h2>
+          <div className="provider-section-header">
+            <h2 className="section-heading" style={{ margin: 0 }}>
+              Provider Library &amp; API Keys
+            </h2>
+            {availableMoreProviders.length > 0 && (
+              <div className="provider-more-wrap" ref={moreWrapRef}>
+                <button
+                  type="button"
+                  className="btn-secondary"
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
+                  onClick={() => setMoreOpen((prev) => !prev)}
+                  aria-expanded={moreOpen}
+                  aria-haspopup="menu"
+                >
+                  <IconPlus size={13} />
+                  <span>More</span>
+                  <IconChevronDown size={11} />
+                </button>
+
+                {moreOpen && (
+                  <div
+                    className="provider-more-menu"
+                    role="menu"
+                    aria-label="Add provider"
+                  >
+                    {availableMoreProviders.map((entry) => {
+                      const keyStatus = providerKeyStatus[entry.id];
+                      const isConfigured = keyStatus?.configured ?? entry.configured;
+                      return (
+                        <button
+                          key={entry.id}
+                          type="button"
+                          role="menuitem"
+                          className="provider-more-item"
+                          onClick={() => {
+                            handleToggleInstall(entry);
+                            setMoreOpen(false);
+                          }}
+                        >
+                          <ProviderIcon provider={entry.id} size={15} />
+                          <span className="provider-more-item-text">
+                            <span className="settings-label">
+                              {entry.name || entry.id}
+                              {isConfigured ? ' · Key saved' : ''}
+                            </span>
+                            <span className="settings-desc" style={{ marginTop: 0 }}>
+                              {entry.description || `${entry.id} provider`}
+                            </span>
+                          </span>
+                          <IconPlus size={13} />
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+
           <div className="settings-group">
-            {providers.map((entry) => {
-              const isInstalled = installedIds.includes(entry.id.toLowerCase());
+            {installedProviders.map((entry) => {
               const keyStatus = providerKeyStatus[entry.id];
               const isConfigured = keyStatus?.configured ?? entry.configured;
               const isSaving = savingProvider === entry.id;
@@ -271,9 +351,7 @@ export function SettingsPage({
                       <div>
                         <div className="settings-label" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                           <span>{entry.name || entry.id}</span>
-                          {isInstalled && (
-                            <span className="provider-badge">Added</span>
-                          )}
+                          <span className="provider-badge">Added</span>
                           {isConfigured && (
                             <span className="provider-badge configured">
                               Key saved{keyStatus?.masked ? ` (${keyStatus.masked})` : ''}
@@ -287,60 +365,58 @@ export function SettingsPage({
                     </div>
                     <button
                       type="button"
-                      className={isInstalled ? 'btn-secondary' : 'btn-primary'}
-                      disabled={isInstalled && installedIds.length <= 1}
+                      className="btn-secondary"
+                      disabled={installedIds.length <= 1}
                       onClick={() => handleToggleInstall(entry)}
-                      title={isInstalled ? `Remove ${entry.name || entry.id}` : `Add ${entry.name || entry.id}`}
-                      aria-label={isInstalled ? `Remove ${entry.name || entry.id}` : `Add ${entry.name || entry.id}`}
+                      title={`Remove ${entry.name || entry.id}`}
+                      aria-label={`Remove ${entry.name || entry.id}`}
                     >
-                      {isInstalled ? 'Remove' : <IconPlus size={14} />}
+                      Remove
                     </button>
                   </div>
 
-                  {isInstalled && (
-                    <div className="provider-library-body">
-                      <div className="provider-field-row">
-                        <input
-                          type="password"
-                          className="settings-text-input"
-                          placeholder={
-                            isConfigured
-                              ? `Update ${entry.name || entry.id} API key...`
-                              : `Enter ${entry.name || entry.id} API key...`
+                  <div className="provider-library-body">
+                    <div className="provider-field-row">
+                      <input
+                        type="password"
+                        className="settings-text-input"
+                        placeholder={
+                          isConfigured
+                            ? `Update ${entry.name || entry.id} API key...`
+                            : `Enter ${entry.name || entry.id} API key...`
+                        }
+                        value={keyDrafts[entry.id] ?? ''}
+                        onChange={(e) =>
+                          setKeyDrafts((prev) => ({ ...prev, [entry.id]: e.target.value }))
+                        }
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' && (keyDrafts[entry.id] ?? '').trim()) {
+                            e.preventDefault();
+                            void handleSaveKey(entry.id);
                           }
-                          value={keyDrafts[entry.id] ?? ''}
-                          onChange={(e) =>
-                            setKeyDrafts((prev) => ({ ...prev, [entry.id]: e.target.value }))
-                          }
-                          onKeyDown={(e) => {
-                            if (e.key === 'Enter' && (keyDrafts[entry.id] ?? '').trim()) {
-                              e.preventDefault();
-                              void handleSaveKey(entry.id);
-                            }
-                          }}
-                          aria-label={`${entry.name || entry.id} API key`}
-                        />
+                        }}
+                        aria-label={`${entry.name || entry.id} API key`}
+                      />
+                      <button
+                        type="button"
+                        className="btn-primary"
+                        disabled={isSaving || !(keyDrafts[entry.id] ?? '').trim()}
+                        onClick={() => void handleSaveKey(entry.id)}
+                      >
+                        {isSaving ? 'Saving...' : 'Save key'}
+                      </button>
+                      {isConfigured && (
                         <button
                           type="button"
-                          className="btn-primary"
-                          disabled={isSaving || !(keyDrafts[entry.id] ?? '').trim()}
-                          onClick={() => void handleSaveKey(entry.id)}
+                          className="btn-secondary"
+                          disabled={isSaving}
+                          onClick={() => void handleClearKey(entry.id)}
                         >
-                          {isSaving ? 'Saving...' : 'Save key'}
+                          Clear
                         </button>
-                        {isConfigured && (
-                          <button
-                            type="button"
-                            className="btn-secondary"
-                            disabled={isSaving}
-                            onClick={() => void handleClearKey(entry.id)}
-                          >
-                            Clear
-                          </button>
-                        )}
-                      </div>
+                      )}
                     </div>
-                  )}
+                  </div>
                 </div>
               );
             })}
