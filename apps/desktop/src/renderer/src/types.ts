@@ -54,8 +54,16 @@ export type ApprovalMode = 'ask' | 'approve-for-me' | 'full-access';
 
 export interface ProviderCatalogEntry {
   id: string;
+  name?: string;
+  description?: string;
+  installedByDefault?: boolean;
   models: string[];
   configured: boolean;
+}
+
+export interface ProviderKeyStatus {
+  configured: boolean;
+  masked: string;
 }
 
 export interface AppSettings {
@@ -63,6 +71,8 @@ export interface AppSettings {
   language: SupportedLanguage;
   provider: string;
   model?: string;
+  installedProviders?: string[];
+  customModels?: Record<string, string[]>;
   allowReplaceDelete: boolean;
   approvalMode?: ApprovalMode;
 }

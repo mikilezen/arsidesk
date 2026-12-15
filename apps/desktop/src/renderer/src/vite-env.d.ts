@@ -22,6 +22,13 @@ interface ArsiDeskWindowApi {
 
 interface ArsiDeskAgentApi {
   getConnection: () => Promise<{ baseUrl: string; token: string } | null>;
+  getProviderKeyStatus: () => Promise<
+    Record<string, { configured: boolean; masked: string }>
+  >;
+  setProviderKey: (
+    providerId: string,
+    apiKey: string
+  ) => Promise<{ configured: boolean; masked: string }>;
 }
 
 declare global {

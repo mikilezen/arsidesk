@@ -19,6 +19,7 @@ import type {
   HistoryItem,
   PageId,
   ProviderCatalogEntry,
+  ProviderKeyStatus,
   TaskStatus,
   TraceItem,
   TraceStep,
@@ -143,8 +144,10 @@ const WORKSPACE_STORAGE_KEY = 'arsidesk:workspace';
 const DEFAULT_SETTINGS: AppSettings = {
   theme: 'dark',
   language: 'English',
-  provider: '',
-  model: '',
+  provider: 'gemini',
+  model: 'gemini-4-hydrogen',
+  installedProviders: ['gemini'],
+  customModels: {},
   allowReplaceDelete: false,
   approvalMode: 'ask',
 };
@@ -186,6 +189,7 @@ export function App() {
   const [settings, setSettings] = useState<AppSettings>(loadSettings);
   const [workspacePath, setWorkspacePath] = useState<string | null>(loadWorkspacePath);
   const [providerCatalog, setProviderCatalog] = useState<ProviderCatalogEntry[]>([]);
+  const [providerKeyStatus, setProviderKeyStatus] = useState<Record<string, ProviderKeyStatus>>({});
 
   const currentNav = navHistory[navIndex] ?? { page: 'new-task', traceId: null };
   const activePage = currentNav.page;
@@ -241,23 +245,57 @@ export function App() {
         const catalog = data.providers ?? [];
         if (cancelled || catalog.length === 0) return;
         setProviderCatalog(catalog);
+
+        try {
+          const statusMap = await window.arsideskAgent?.getProviderKeyStatus?.();
+          if (!cancelled && statusMap) {
+            setProviderKeyStatus(statusMap);
+          }
+        } catch {
+          // Ignore key status lookup errors
+        }
+
         setSettings((prev) => {
-          const allModels = catalog.flatMap((p) =>
-            p.models.map((m) => ({ provider: p.id, model: m }))
+          const installed =
+            prev.installedProviders && prev.installedProviders.length > 0
+              ? prev.installedProviders
+              : catalog.filter((p) => p.installedByDefault).map((p) => p.id);
+          const hasProvider = installed.some(
+            (id) => id.toLowerCase() === prev.provider.toLowerCase()
           );
-          const hasCurrent = allModels.some(
-            (entry) =>
-              entry.provider.toLowerCase() === prev.provider.toLowerCase() &&
-              entry.model === prev.model
-          );
-          if (hasCurrent) return prev;
-          const preferred = catalog.find((p) => p.configured && p.models.length > 0) ?? catalog[0];
+          if (hasProvider && prev.model) {
+            return prev.installedProviders ? prev : { ...prev, installedProviders: installed };
+          }
+          const preferred =
+            catalog.find((p) => installed.includes(p.id) && p.models.length > 0) ??
+            catalog.find((p) => installed.includes(p.id)) ??
+            catalog[0];
           return {
             ...prev,
+            installedProviders: installed,
             provider: preferred.id,
-            model: preferred.models[0] ?? '',
+            model: prev.model || preferred.models[0] || '',
           };
         });
+
+        // Fetch live model lists for configured providers
+        for (const entry of catalog) {
+          if (entry.configured) {
+            void fetch(`${conn.baseUrl}/providers/${encodeURIComponent(entry.id)}/models`, {
+              headers: { Authorization: `Bearer ${conn.token}` },
+            })
+              .then((r) => (r.ok ? r.json() : null))
+              .then((payload: { models?: string[] } | null) => {
+                if (cancelled || !payload?.models) return;
+                setProviderCatalog((prevCat) =>
+                  prevCat.map((item) =>
+                    item.id === entry.id ? { ...item, models: payload.models ?? item.models } : item
+                  )
+                );
+              })
+              .catch(() => {});
+          }
+        }
       } catch {
         if (!cancelled && attempts < 20) {
           timer = setTimeout(() => void loadProviders(attempts + 1), 500);
@@ -524,6 +562,38 @@ export function App() {
                 settings={settings}
                 onUpdateSettings={handleUpdateSettings}
                 providerCatalog={providerCatalog}
+                providerKeyStatus={providerKeyStatus}
+                onSetProviderKey={async (providerId, apiKey) => {
+                  if (!window.arsideskAgent?.setProviderKey) return;
+                  const nextStatus = await window.arsideskAgent.setProviderKey(providerId, apiKey);
+                  setProviderKeyStatus((prev) => ({ ...prev, [providerId]: nextStatus }));
+                  setProviderCatalog((prev) =>
+                    prev.map((item) =>
+                      item.id === providerId ? { ...item, configured: nextStatus.configured } : item
+                    )
+                  );
+                  if (nextStatus.configured) {
+                    const conn = await window.arsideskAgent.getConnection();
+                    if (conn) {
+                      const resp = await fetch(
+                        `${conn.baseUrl}/providers/${encodeURIComponent(providerId)}/models`,
+                        { headers: { Authorization: `Bearer ${conn.token}` } }
+                      );
+                      if (resp.ok) {
+                        const data = (await resp.json()) as { models?: string[] };
+                        if (data.models) {
+                          setProviderCatalog((prev) =>
+                            prev.map((item) =>
+                              item.id === providerId
+                                ? { ...item, models: data.models ?? item.models }
+                                : item
+                            )
+                          );
+                        }
+                      }
+                    }
+                  }
+                }}
               />
             )}
           </main>
