@@ -259,27 +259,27 @@ export function SettingsPage({
                   Active installed provider used by the task planner.
                 </div>
               </div>
-              <div className="segmented-control" role="group" aria-label="Model provider">
+              <select
+                className="select-input"
+                aria-label="Language model provider"
+                value={activeProviderEntry?.id ?? settings.provider}
+                onChange={(e) => {
+                  const nextId = e.target.value;
+                  const nextEntry = installedProviders.find(
+                    (p) => p.id.toLowerCase() === nextId.toLowerCase()
+                  );
+                  onUpdateSettings({
+                    provider: nextEntry?.id ?? nextId,
+                    model: nextEntry?.models[0] ?? '',
+                  });
+                }}
+              >
                 {installedProviders.map((entry) => (
-                  <button
-                    key={entry.id}
-                    type="button"
-                    className={`segment-btn ${
-                      settings.provider.toLowerCase() === entry.id.toLowerCase() ? 'active' : ''
-                    }`}
-                    style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
-                    onClick={() =>
-                      onUpdateSettings({
-                        provider: entry.id,
-                        model: entry.models[0] ?? '',
-                      })
-                    }
-                  >
-                    <ProviderIcon provider={entry.id} size={13} />
-                    <span>{entry.name || entry.id}</span>
-                  </button>
+                  <option key={entry.id} value={entry.id}>
+                    {entry.name || entry.id}
+                  </option>
                 ))}
-              </div>
+              </select>
             </div>
 
             {activeProviderEntry && (
