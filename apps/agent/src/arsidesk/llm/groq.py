@@ -35,7 +35,7 @@ class GroqProvider(LLMProvider):
         self.max_completion_tokens = (
             max_completion_tokens
             if max_completion_tokens is not None
-            else int(os.getenv("ARSIDESK_GROQ_MAX_TOKENS", "512"))
+            else int(os.getenv("ARSIDESK_GROQ_MAX_TOKENS", "2048"))
         )
         self.top_p = top_p
         self.reasoning_effort = reasoning_effort
