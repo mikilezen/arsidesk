@@ -48,16 +48,16 @@ function writeRawStore(data: Record<string, StoredKeyRecord>): void {
   fs.writeFileSync(storePath, JSON.stringify(data, null, 2), 'utf8');
 }
 
-function decryptRecord(record: StoredKeyRecord | undefined): string {
+async function decryptRecord(record: StoredKeyRecord | undefined): Promise<string> {
   if (!record || typeof record.value !== 'string' || !record.value) {
     return '';
   }
   if (record.encrypted) {
-    if (!safeStorage.isEncryptionAvailable()) {
+    if (!(await safeStorage.isAsyncEncryptionAvailable())) {
       return '';
     }
     try {
-      return safeStorage.decryptString(Buffer.from(record.value, 'base64'));
+      return await safeStorage.decryptStringAsync(Buffer.from(record.value, 'base64'));
     } catch {
       return '';
     }
@@ -65,9 +65,9 @@ function decryptRecord(record: StoredKeyRecord | undefined): string {
   return record.value;
 }
 
-function encryptValue(plain: string): StoredKeyRecord {
-  if (safeStorage.isEncryptionAvailable()) {
-    const buf = safeStorage.encryptString(plain);
+async function encryptValue(plain: string): Promise<StoredKeyRecord> {
+  if (await safeStorage.isAsyncEncryptionAvailable()) {
+    const buf = await safeStorage.encryptStringAsync(plain);
     return { encrypted: true, value: buf.toString('base64') };
   }
   return { encrypted: false, value: plain };
@@ -80,11 +80,11 @@ function maskKey(plain: string): string {
   return `${trimmed.slice(0, 4)}••••${trimmed.slice(-4)}`;
 }
 
-export function getAllProviderKeys(): Record<string, string> {
+export async function getAllProviderKeys(): Promise<Record<string, string>> {
   const raw = readRawStore();
   const result: Record<string, string> = {};
   for (const providerId of Object.keys(PROVIDER_ENV_KEYS)) {
-    const decrypted = decryptRecord(raw[providerId]).trim();
+    const decrypted = (await decryptRecord(raw[providerId])).trim();
     if (decrypted) {
       result[providerId] = decrypted;
     }
@@ -92,8 +92,8 @@ export function getAllProviderKeys(): Record<string, string> {
   return result;
 }
 
-export function getProviderEnvOverrides(): Record<string, string> {
-  const keys = getAllProviderKeys();
+export async function getProviderEnvOverrides(): Promise<Record<string, string>> {
+  const keys = await getAllProviderKeys();
   const envOverrides: Record<string, string> = {};
   for (const [providerId, envName] of Object.entries(PROVIDER_ENV_KEYS)) {
     if (keys[providerId]) {
@@ -103,8 +103,8 @@ export function getProviderEnvOverrides(): Record<string, string> {
   return envOverrides;
 }
 
-export function getProviderKeyStatusMap(): Record<string, ProviderKeyStatus> {
-  const keys = getAllProviderKeys();
+export async function getProviderKeyStatusMap(): Promise<Record<string, ProviderKeyStatus>> {
+  const keys = await getAllProviderKeys();
   const statusMap: Record<string, ProviderKeyStatus> = {};
   for (const providerId of Object.keys(PROVIDER_ENV_KEYS)) {
     const val = keys[providerId] ?? '';
@@ -169,7 +169,7 @@ export function registerProviderStoreIpc(
     if (!isTrustedSender(senderUrl)) {
       throw new Error('Untrusted renderer origin.');
     }
-    return getProviderKeyStatusMap();
+    return await getProviderKeyStatusMap();
   });
 
   ipcMain.removeHandler('providers:set-key');
@@ -187,7 +187,7 @@ export function registerProviderStoreIpc(
       const cleaned = String(apiKey || '').trim();
       const raw = readRawStore();
       if (cleaned) {
-        raw[key] = encryptValue(cleaned);
+        raw[key] = await encryptValue(cleaned);
       } else {
         delete raw[key];
       }

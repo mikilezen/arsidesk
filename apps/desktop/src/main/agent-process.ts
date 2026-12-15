@@ -152,7 +152,7 @@ export async function startAgentProcess(): Promise<AgentConnectionInfo> {
 
     const env: NodeJS.ProcessEnv = {
       ...sanitizedProcessEnv,
-      ...getProviderEnvOverrides(),
+      ...(await getProviderEnvOverrides()),
       ARSIDESK_TRACE_DIR:
         process.env.ARSIDESK_TRACE_DIR ?? path.join(app.getPath('userData'), 'trace'),
       ARSIDESK_AGENT_HOST: AGENT_HOST,
