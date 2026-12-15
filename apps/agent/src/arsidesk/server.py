@@ -17,7 +17,7 @@ from typing import Any
 from fastapi import Depends, FastAPI, HTTPException, Path, Request, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, SecretStr, field_validator
 
 from arsidesk.agent.loop import ArsiDeskGraph
 from arsidesk.agent.planner import TaskPlanner
@@ -236,6 +236,13 @@ class ProviderKeysUpdateRequest(BaseModel):
     """Runtime API key updates pushed from the desktop secure store."""
 
     keys: dict[str, str] = Field(default_factory=dict)
+
+
+class ProviderKeyCheckRequest(BaseModel):
+    """Payload for validating a provider API key via its models list endpoint."""
+
+    api_key: SecretStr | None = None
+    model: str | None = None
 
 
 _UTILITY_MODEL_TOKENS = (
@@ -598,6 +605,89 @@ def create_app(
             )
         models, error = _fetch_provider_models(key)
         return {"provider": key, "models": models, "error": error}
+
+    @app.post("/providers/{provider_id}/check", dependencies=[Depends(require_auth)])
+    async def check_provider_key(
+        provider_id: str,
+        payload: ProviderKeyCheckRequest,
+    ) -> dict[str, Any]:
+        key_id = provider_id.strip().casefold()
+        meta = _PROVIDER_METADATA.get(key_id)
+        if meta is None:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail=f"Unknown provider {provider_id!r}.",
+            )
+
+        raw_key = payload.api_key.get_secret_value().strip() if payload.api_key else ""
+        if not raw_key:
+            env_key = _PROVIDER_ENV_KEYS.get(key_id, "")
+            raw_key = os.getenv(env_key, "").strip() if env_key else ""
+
+        if not raw_key:
+            return {"valid": False, "message": "No API key provided"}
+
+        import httpx
+
+        url = ""
+        headers: dict[str, str] = {}
+        params: dict[str, str] = {}
+        if key_id == "openai":
+            url = "https://api.openai.com/v1/models"
+            headers = {"Authorization": f"Bearer {raw_key}"}
+        elif key_id == "groq":
+            url = "https://api.groq.com/openai/v1/models"
+            headers = {"Authorization": f"Bearer {raw_key}"}
+        elif key_id == "openrouter":
+            url = "https://openrouter.ai/api/v1/models"
+            headers = {"Authorization": f"Bearer {raw_key}"}
+        elif key_id == "anthropic":
+            url = "https://api.anthropic.com/v1/models"
+            headers = {"x-api-key": raw_key, "anthropic-version": "2023-06-01"}
+        elif key_id == "gemini":
+            url = "https://generativelanguage.googleapis.com/v1beta/models"
+            params = {"key": raw_key}
+
+        try:
+            async with httpx.AsyncClient(timeout=10.0) as client:
+                response = await client.get(url, headers=headers, params=params)
+        except Exception as exc:
+            return {"valid": False, "message": f"Connection failed: {exc}"}
+
+        if response.status_code == 401 or (key_id == "gemini" and response.status_code == 400):
+            return {"valid": False, "message": "Invalid API key"}
+        if response.status_code == 403:
+            return {"valid": False, "message": "Access or permission denied"}
+        if response.status_code == 429:
+            return {"valid": False, "message": "Rate limit or quota issue"}
+        if response.status_code != 200:
+            return {
+                "valid": False,
+                "message": f"{meta['name']} returned HTTP {response.status_code}",
+            }
+
+        body = response.json()
+        raw_items: list[tuple[str, int]] = []
+        if key_id == "gemini":
+            for item in body.get("models", []):
+                methods = item.get("supportedGenerationMethods") or []
+                if not methods or any("generatecontent" in str(m).lower() for m in methods):
+                    name = str(item.get("name", "")).removeprefix("models/").strip()
+                    if name:
+                        raw_items.append((name, 0))
+        else:
+            for item in body.get("data", []):
+                model_id = str(item.get("id", "")).strip()
+                if model_id:
+                    raw_items.append((model_id, int(item.get("created", 0) or 0)))
+
+        model_ids = _rank_frontier_models(raw_items)
+        return {
+            "valid": True,
+            "message": "API key is valid",
+            "model_available": (payload.model in model_ids if payload.model else None),
+            "models": model_ids,
+        }
 
     @app.get("/memory/short-term", dependencies=[Depends(require_auth)])
     def get_short_term_memory() -> dict[str, Any]:
