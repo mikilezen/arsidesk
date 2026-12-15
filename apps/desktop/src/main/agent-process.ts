@@ -143,8 +143,15 @@ export async function startAgentProcess(): Promise<AgentConnectionInfo> {
       process.env.PYTHONPATH ?? '',
     ].filter(Boolean);
 
+    const sanitizedProcessEnv: NodeJS.ProcessEnv = { ...process.env };
+    delete sanitizedProcessEnv.GEMINI_API_KEY;
+    delete sanitizedProcessEnv.ANTHROPIC_API_KEY;
+    delete sanitizedProcessEnv.OPENAI_API_KEY;
+    delete sanitizedProcessEnv.GROQ_API_KEY;
+    delete sanitizedProcessEnv.OPENROUTER_API_KEY;
+
     const env: NodeJS.ProcessEnv = {
-      ...process.env,
+      ...sanitizedProcessEnv,
       ...getProviderEnvOverrides(),
       ARSIDESK_TRACE_DIR:
         process.env.ARSIDESK_TRACE_DIR ?? path.join(app.getPath('userData'), 'trace'),
