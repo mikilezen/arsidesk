@@ -21,6 +21,13 @@ let connectionInfo: AgentConnectionInfo | null = null;
 let startPromise: Promise<AgentConnectionInfo> | null = null;
 
 function findRepoRoot(): string {
+  const configuredRoot = process.env.ARSIDESK_REPO_ROOT?.trim();
+  if (configuredRoot) {
+    return path.resolve(configuredRoot);
+  }
+  if (app.isPackaged) {
+    return process.resourcesPath;
+  }
   // Compiled output lives in apps/desktop/dist/main; repo root is 4 levels up.
   return path.resolve(__dirname, '../../../..');
 }
@@ -31,8 +38,10 @@ function resolvePythonExecutable(repoRoot: string): string {
     return configured;
   }
   const candidates = [
+    path.join(repoRoot, 'backend', 'python', 'python.exe'),
     path.join(repoRoot, 'env', 'Scripts', 'python.exe'),
     path.join(repoRoot, '.venv', 'Scripts', 'python.exe'),
+    path.join(repoRoot, 'python', 'python.exe'),
     path.join(repoRoot, 'env', 'bin', 'python'),
     path.join(repoRoot, '.venv', 'bin', 'python'),
   ];
@@ -132,14 +141,22 @@ export async function startAgentProcess(): Promise<AgentConnectionInfo> {
 
   startPromise = (async () => {
     const repoRoot = findRepoRoot();
+    const bundledAgentExe = app.isPackaged
+      ? path.join(process.resourcesPath, 'arsidesk-agent', 'arsidesk-agent.exe')
+      : '';
+    const hasBundledExe = Boolean(bundledAgentExe && fs.existsSync(bundledAgentExe));
     const pythonExe = resolvePythonExecutable(repoRoot);
     const port = await getFreePort();
     const token = crypto.randomBytes(32).toString('hex');
     const baseUrl = `http://${AGENT_HOST}:${port}`;
 
     const pythonPaths = [
+      path.join(repoRoot, 'backend', 'agent', 'src'),
+      path.join(repoRoot, 'backend', 'cua', 'src'),
       path.join(repoRoot, 'apps', 'agent', 'src'),
       path.join(repoRoot, 'packages', 'cua', 'src'),
+      path.join(repoRoot, 'agent', 'src'),
+      path.join(repoRoot, 'cua', 'src'),
       process.env.PYTHONPATH ?? '',
     ].filter(Boolean);
 
@@ -164,12 +181,19 @@ export async function startAgentProcess(): Promise<AgentConnectionInfo> {
       PYTHONPATH: pythonPaths.join(path.delimiter),
     };
 
-    const child = spawn(pythonExe, ['-m', 'arsidesk.main'], {
-      cwd: repoRoot,
-      env,
-      stdio: ['ignore', 'pipe', 'pipe'],
-      windowsHide: true,
-    });
+    const child = hasBundledExe
+      ? spawn(bundledAgentExe, [], {
+          cwd: path.dirname(bundledAgentExe),
+          env,
+          stdio: ['ignore', 'pipe', 'pipe'],
+          windowsHide: true,
+        })
+      : spawn(pythonExe, ['-m', 'arsidesk.main'], {
+          cwd: repoRoot,
+          env,
+          stdio: ['ignore', 'pipe', 'pipe'],
+          windowsHide: true,
+        });
 
     agentChild = child;
 
