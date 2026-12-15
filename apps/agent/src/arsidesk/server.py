@@ -203,7 +203,7 @@ _PROVIDER_METADATA: dict[str, dict[str, Any]] = {
         "name": "Gemini",
         "description": "Google Gemini models (pre-installed).",
         "installedByDefault": True,
-        "defaultModels": ["gemini-4-hydrogen", "gemini-3.5-flash"],
+        "defaultModels": [],
     },
     "anthropic": {
         "name": "Anthropic",
@@ -254,25 +254,27 @@ _UTILITY_MODEL_TOKENS = (
 
 
 def _rank_frontier_models(items: list[tuple[str, int]]) -> list[str]:
-    """Sort models so frontier chat/reasoning models appear first, newest created first."""
-    def sort_key(entry: tuple[str, int]) -> tuple[int, int, str]:
+    """Sort models so hydrogen/frontier chat models appear first, newest first."""
+    def sort_key(entry: tuple[str, int]) -> tuple[int, int, int, tuple[int, ...], str]:
         model_id, created = entry
         lower = model_id.lower()
         is_utility = 1 if any(tok in lower for tok in _UTILITY_MODEL_TOKENS) else 0
-        return (is_utility, -created, lower)
+        is_hydrogen = 0 if "hydrogen" in lower else 1
+        version_nums = tuple(-int(n) for n in re.findall(r"\d+", lower)[:3])
+        return (is_utility, is_hydrogen, -created, version_nums, lower)
 
     return [model_id for model_id, _ in sorted(items, key=sort_key)]
 
 
-def _fetch_provider_models(provider_id: str) -> list[str]:
+def _fetch_provider_models(provider_id: str) -> tuple[list[str], str | None]:
     meta = _PROVIDER_METADATA.get(provider_id)
     if meta is None:
-        return []
+        return [], f"Unknown provider {provider_id!r}."
     defaults = list(meta["defaultModels"])
     env_key = _PROVIDER_ENV_KEYS.get(provider_id, "")
     api_key = os.getenv(env_key, "").strip() if env_key else ""
     if not api_key and provider_id != "openrouter":
-        return defaults
+        return defaults, None
 
     try:
         fetched: list[str] = []
@@ -285,7 +287,7 @@ def _fetch_provider_models(provider_id: str) -> list[str]:
                 methods = getattr(item, "supported_actions", None) or getattr(
                     item, "supported_generation_methods", None
                 ) or []
-                if not methods or "generateContent" in methods:
+                if not methods or any("generatecontent" in str(m).lower() for m in methods):
                     name = str(getattr(item, "name", "")).removeprefix("models/").strip()
                     if name:
                         raw_items.append((name, 0))
@@ -373,10 +375,10 @@ def _fetch_provider_models(provider_id: str) -> list[str]:
             if model_id and model_id not in seen:
                 seen.add(model_id)
                 merged.append(model_id)
-        return merged
+        return merged, None
     except Exception as exc:
         logger.warning("Failed to fetch live models for %s: %s", provider_id, exc)
-        return defaults
+        return defaults, str(exc)
 
 
 def _load_provider_catalog() -> list[dict[str, Any]]:
@@ -594,7 +596,8 @@ def create_app(
                 status_code=status.HTTP_404_NOT_FOUND,
                 detail=f"Unknown provider {provider_id!r}.",
             )
-        return {"provider": key, "models": _fetch_provider_models(key)}
+        models, error = _fetch_provider_models(key)
+        return {"provider": key, "models": models, "error": error}
 
     @app.get("/memory/short-term", dependencies=[Depends(require_auth)])
     def get_short_term_memory() -> dict[str, Any]:

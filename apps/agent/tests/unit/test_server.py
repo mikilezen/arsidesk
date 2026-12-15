@@ -73,7 +73,8 @@ def test_providers_endpoint_requires_auth_and_returns_models() -> None:
     assert "gemini" in ids
     assert "openai" in ids
     gemini_entry = next(p for p in providers if p["id"] == "gemini")
-    assert "gemini-4-hydrogen" in gemini_entry["models"]
+    assert gemini_entry["installedByDefault"] is True
+    assert isinstance(gemini_entry["models"], list)
 
 
 def test_input_validation_rejects_control_chars_and_invalid_models() -> None:
