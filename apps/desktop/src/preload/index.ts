@@ -76,3 +76,40 @@ contextBridge.exposeInMainWorld('arsideskAgent', {
   getConnection: (): Promise<AgentConnectionInfo | null> =>
     ipcRenderer.invoke('agent:get-connection'),
 });
+
+export interface ProviderConfigPublic {
+  id: string;
+  label: string;
+  kind: 'openai' | 'gemini' | 'anthropic' | 'groq' | 'openrouter' | 'openai-compatible';
+  installed: boolean;
+  baseUrl?: string;
+  models: string[];
+  hasApiKey: boolean;
+  apiKeyPreview?: string;
+}
+
+export interface UpsertProviderInput {
+  id: string;
+  label?: string;
+  kind?: 'openai' | 'gemini' | 'anthropic' | 'groq' | 'openrouter' | 'openai-compatible';
+  installed?: boolean;
+  baseUrl?: string;
+  models?: string[];
+  apiKey?: string;
+  clearApiKey?: boolean;
+}
+
+contextBridge.exposeInMainWorld('arsideskProviders', {
+  list: (): Promise<ProviderConfigPublic[]> => ipcRenderer.invoke('providers:list'),
+  install: (id: string): Promise<ProviderConfigPublic[]> =>
+    ipcRenderer.invoke('providers:install', id),
+  upsert: (input: UpsertProviderInput): Promise<ProviderConfigPublic[]> =>
+    ipcRenderer.invoke('providers:upsert', input),
+  remove: (id: string): Promise<ProviderConfigPublic[]> =>
+    ipcRenderer.invoke('providers:remove', id),
+  test: (input: {
+    id: string;
+    apiKey?: string;
+    baseUrl?: string;
+  }): Promise<{ ok: boolean; message: string }> => ipcRenderer.invoke('providers:test', input),
+});
