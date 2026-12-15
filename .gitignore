@@ -58,3 +58,5 @@ dbdata/
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+dataset/
