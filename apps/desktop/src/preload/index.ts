@@ -72,7 +72,16 @@ export interface AgentConnectionInfo {
   token: string;
 }
 
+export interface ProviderKeyStatus {
+  configured: boolean;
+  masked: string;
+}
+
 contextBridge.exposeInMainWorld('arsideskAgent', {
   getConnection: (): Promise<AgentConnectionInfo | null> =>
     ipcRenderer.invoke('agent:get-connection'),
+  getProviderKeyStatus: (): Promise<Record<string, ProviderKeyStatus>> =>
+    ipcRenderer.invoke('providers:get-key-status'),
+  setProviderKey: (providerId: string, apiKey: string): Promise<ProviderKeyStatus> =>
+    ipcRenderer.invoke('providers:set-key', providerId, apiKey),
 });

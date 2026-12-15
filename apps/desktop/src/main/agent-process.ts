@@ -1,10 +1,11 @@
-import { ipcMain } from 'electron';
+import { app, ipcMain } from 'electron';
 import { ChildProcess, spawn } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import http from 'node:http';
 import net from 'node:net';
 import path from 'node:path';
+import { getProviderEnvOverrides } from './provider-store';
 
 export interface AgentConnectionInfo {
   baseUrl: string;
@@ -117,6 +118,10 @@ export function registerAgentIpc(): void {
   });
 }
 
+export function getAgentConnectionInfo(): AgentConnectionInfo | null {
+  return connectionInfo;
+}
+
 export async function startAgentProcess(): Promise<AgentConnectionInfo> {
   if (connectionInfo) {
     return connectionInfo;
@@ -140,6 +145,9 @@ export async function startAgentProcess(): Promise<AgentConnectionInfo> {
 
     const env: NodeJS.ProcessEnv = {
       ...process.env,
+      ...getProviderEnvOverrides(),
+      ARSIDESK_TRACE_DIR:
+        process.env.ARSIDESK_TRACE_DIR ?? path.join(app.getPath('userData'), 'trace'),
       ARSIDESK_AGENT_HOST: AGENT_HOST,
       ARSIDESK_AGENT_PORT: String(port),
       ARSIDESK_AGENT_TOKEN: token,
