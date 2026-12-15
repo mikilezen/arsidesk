@@ -1,8 +1,5 @@
 
 from addisai import AddisAI, ulid
-from dotenv import load_dotenv
-
-load_dotenv()  # Load environment variables from .env file
 
 request_id = ulid()  # Save before sending audio
 with AddisAI() as addis, open("audio.wav", "rb") as audio:
