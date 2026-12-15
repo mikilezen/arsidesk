@@ -1,14 +1,16 @@
-"""Model provider router selecting OpenAI, Gemini, or Groq."""
+"""Model provider router selecting OpenAI, Gemini, Anthropic, Groq, or OpenRouter."""
 
 from __future__ import annotations
 
 import os
 
+from arsidesk.llm.anthropic import AnthropicProvider
 from arsidesk.llm.base import LLMProvider
 from arsidesk.llm.gemini import GeminiProvider
 from arsidesk.llm.groq import GroqProvider
 from arsidesk.llm.openai import OpenAIProvider
 from arsidesk.llm.openrouter import OpenRouterProvider
+from arsidesk.storage.secrets import get_provider_api_key
 
 
 class LLMRouter:
@@ -26,13 +28,14 @@ class LLMRouter:
 
     @classmethod
     def with_defaults(cls, default_provider: str | None = None) -> LLMRouter:
-        """Create a router pre-registered with OpenAI, Gemini, and Groq providers."""
+        """Create a router pre-registered with default providers and stored API keys."""
         return cls(
             providers={
-                "openai": OpenAIProvider(),
-                "gemini": GeminiProvider(),
-                "groq": GroqProvider(),
-                "openrouter": OpenRouterProvider(),
+                "openai": OpenAIProvider(api_key=get_provider_api_key("openai")),
+                "gemini": GeminiProvider(api_key=get_provider_api_key("gemini")),
+                "anthropic": AnthropicProvider(api_key=get_provider_api_key("anthropic")),
+                "groq": GroqProvider(api_key=get_provider_api_key("groq")),
+                "openrouter": OpenRouterProvider(api_key=get_provider_api_key("openrouter")),
             },
             default_provider=default_provider,
         )
