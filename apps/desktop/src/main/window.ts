@@ -13,6 +13,7 @@ const APP_ICON_PATH = app.isPackaged
 
 let mainWindowRef: BrowserWindow | null = null;
 let miniDeskWindowRef: BrowserWindow | null = null;
+let screenBorderWindowRef: BrowserWindow | null = null;
 let miniResizeTimer: NodeJS.Timeout | null = null;
 let miniAnchorX = 0;
 let miniAnchorBottomY = 0;
@@ -95,6 +96,63 @@ function createMiniDeskWindow(): BrowserWindow {
   return miniWindow;
 }
 
+function setScreenBorderActive(active: boolean): void {
+  if (!active) {
+    if (screenBorderWindowRef && !screenBorderWindowRef.isDestroyed()) {
+      screenBorderWindowRef.hide();
+    }
+    return;
+  }
+
+  if (screenBorderWindowRef && !screenBorderWindowRef.isDestroyed()) {
+    screenBorderWindowRef.showInactive();
+    return;
+  }
+
+  const { bounds } = screen.getPrimaryDisplay();
+  const overlay = new BrowserWindow({
+    x: bounds.x,
+    y: bounds.y,
+    width: bounds.width,
+    height: bounds.height,
+    show: false,
+    frame: false,
+    transparent: true,
+    backgroundColor: '#00000000',
+    alwaysOnTop: true,
+    skipTaskbar: true,
+    focusable: false,
+    hasShadow: false,
+    resizable: false,
+    movable: false,
+    enableLargerThanScreen: true,
+    webPreferences: {
+      preload: path.join(__dirname, '../preload/index.js'),
+      contextIsolation: true,
+      nodeIntegration: false,
+    },
+  });
+
+  overlay.setIgnoreMouseEvents(true, { forward: true });
+  overlay.setAlwaysOnTop(true, 'screen-saver');
+
+  overlay.once('ready-to-show', () => {
+    if (!overlay.isDestroyed()) {
+      overlay.showInactive();
+    }
+  });
+
+  overlay.on('closed', () => {
+    screenBorderWindowRef = null;
+  });
+
+  void overlay.loadFile(path.join(__dirname, '../renderer/index.html'), {
+    hash: 'screen-border',
+  });
+
+  screenBorderWindowRef = overlay;
+}
+
 export function focusMainWindow(): void {
   if (!mainWindowRef || mainWindowRef.isDestroyed()) return;
   if (mainWindowRef.isMinimized()) {
@@ -169,6 +227,9 @@ export function createMainWindow(): BrowserWindow {
       }
     },
     getActiveTask: () => activeTaskRef,
+    onSetScreenBorder: (active: boolean) => {
+      setScreenBorderActive(active);
+    },
     onResizeMiniDesk: (requestedHeight: number) => {
       if (!miniDeskWindowRef || miniDeskWindowRef.isDestroyed()) return;
       const targetHeight = Math.round(
@@ -218,6 +279,9 @@ export function createMainWindow(): BrowserWindow {
   mainWindow.on('closed', () => {
     if (miniDeskWindowRef && !miniDeskWindowRef.isDestroyed()) {
       miniDeskWindowRef.close();
+    }
+    if (screenBorderWindowRef && !screenBorderWindowRef.isDestroyed()) {
+      screenBorderWindowRef.close();
     }
     mainWindowRef = null;
   });
