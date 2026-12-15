@@ -247,20 +247,30 @@ export function App() {
         if (cancelled || catalog.length === 0) return;
         setProviderCatalog(catalog);
 
+        let configuredFromStore: string[] = [];
         try {
           const statusMap = await window.arsideskAgent?.getProviderKeyStatus?.();
           if (!cancelled && statusMap) {
             setProviderKeyStatus(statusMap);
+            configuredFromStore = Object.entries(statusMap)
+              .filter(([, st]) => st.configured)
+              .map(([id]) => id.toLowerCase());
           }
         } catch {
           // Ignore key status lookup errors
         }
 
         setSettings((prev) => {
-          const installed =
+          const baseInstalled =
             prev.installedProviders && prev.installedProviders.length > 0
               ? prev.installedProviders
               : catalog.filter((p) => p.installedByDefault).map((p) => p.id);
+          const installed = Array.from(
+            new Set([
+              ...baseInstalled.map((id) => id.toLowerCase()),
+              ...configuredFromStore,
+            ])
+          );
           const hasProvider = installed.some(
             (id) => id.toLowerCase() === prev.provider.toLowerCase()
           );

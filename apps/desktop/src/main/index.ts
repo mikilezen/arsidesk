@@ -1,5 +1,4 @@
 import { app, BrowserWindow } from 'electron';
-import os from 'node:os';
 import path from 'node:path';
 import {
   getAgentConnectionInfo,
@@ -11,7 +10,7 @@ import { registerProviderStoreIpc } from './provider-store';
 import { createMainWindow } from './window';
 
 app.commandLine.appendSwitch('disable-gpu-shader-disk-cache');
-app.setPath('sessionData', path.join(os.tmpdir(), 'arsidesk-desktop-session'));
+app.setPath('sessionData', path.join(app.getPath('userData'), 'session'));
 
 app.whenReady().then(() => {
   registerAgentIpc();
