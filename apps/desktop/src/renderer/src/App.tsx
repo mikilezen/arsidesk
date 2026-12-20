@@ -664,7 +664,11 @@ export function App() {
                       },
                       body: JSON.stringify({
                         api_key: draftKey?.trim() ? draftKey.trim() : undefined,
-                        model: settings.model || undefined,
+                        model:
+                          settings.provider.toLowerCase() === providerId.toLowerCase() &&
+                          settings.model
+                            ? settings.model
+                            : undefined,
                       }),
                     }
                   );

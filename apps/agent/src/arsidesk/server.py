@@ -706,30 +706,39 @@ def create_app(
         model_ids = _rank_frontier_models(raw_items)
 
         if key_id == "nvidia":
-            test_model = payload.model or (model_ids[0] if model_ids else None)
-            if test_model:
+            candidates = (
+                [payload.model]
+                if payload.model and payload.model in model_ids
+                else model_ids[:3]
+            )
+            if candidates:
+                last_status = 200
                 try:
                     async with httpx.AsyncClient(timeout=10.0) as client:
-                        auth_resp = await client.post(
-                            "https://integrate.api.nvidia.com/v1/chat/completions",
-                            headers={
-                                "Authorization": f"Bearer {raw_key}",
-                                "Content-Type": "application/json",
-                            },
-                            json={
-                                "model": test_model,
-                                "messages": [{"role": "user", "content": "hi"}],
-                                "max_tokens": 1,
-                                "stream": False,
-                            },
-                        )
+                        for candidate_model in candidates:
+                            auth_resp = await client.post(
+                                "https://integrate.api.nvidia.com/v1/chat/completions",
+                                headers={
+                                    "Authorization": f"Bearer {raw_key}",
+                                    "Content-Type": "application/json",
+                                },
+                                json={
+                                    "model": candidate_model,
+                                    "messages": [{"role": "user", "content": "hi"}],
+                                    "max_tokens": 1,
+                                    "stream": False,
+                                },
+                            )
+                            last_status = auth_resp.status_code
+                            if last_status == 401:
+                                return {"valid": False, "message": "Invalid API key"}
+                            if last_status == 200:
+                                break
                 except (httpx.HTTPError, OSError) as exc:
                     return {"valid": False, "message": f"Connection failed: {exc}"}
-                if auth_resp.status_code == 401:
-                    return {"valid": False, "message": "Invalid API key"}
-                if auth_resp.status_code == 403:
+                if last_status == 403:
                     return {"valid": False, "message": "Access or permission denied"}
-                if auth_resp.status_code == 429:
+                if last_status == 429:
                     return {"valid": False, "message": "Rate limit or quota issue"}
 
         return {
