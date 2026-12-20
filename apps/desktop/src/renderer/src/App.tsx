@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Component, type ErrorInfo, type ReactNode, useEffect, useRef, useState } from 'react';
 import { AgentToolbar } from './components/AgentToolbar';
 import { LocationBar } from './components/LocationBar';
 import {
@@ -175,7 +175,7 @@ interface NavEntry {
   traceId: string | null;
 }
 
-export function App() {
+function MainApp() {
   const [navHistory, setNavHistory] = useState<NavEntry[]>([
     { page: 'new-task', traceId: null },
   ]);
@@ -200,9 +200,15 @@ export function App() {
   const canGoForward = navIndex < navHistory.length - 1;
 
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const skipNextSettingsPersistRef = useRef(false);
+  const syncTasksInFlightRef = useRef(false);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', settings.theme);
+    if (skipNextSettingsPersistRef.current) {
+      skipNextSettingsPersistRef.current = false;
+      return;
+    }
     try {
       localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settings));
     } catch {
@@ -214,8 +220,10 @@ export function App() {
     const handleStorage = (e: StorageEvent) => {
       if (e.key === SETTINGS_STORAGE_KEY && e.newValue) {
         try {
+          skipNextSettingsPersistRef.current = true;
           setSettings({ ...DEFAULT_SETTINGS, ...JSON.parse(e.newValue) });
         } catch {
+          skipNextSettingsPersistRef.current = false;
           // Ignore malformed storage value
         }
       }
@@ -371,7 +379,6 @@ export function App() {
   };
 
   useWindowShortcuts({
-    activePage,
     onFocusSearch: handleFocusSearch,
     onNewTask: () => navigateTo('new-task'),
   });
@@ -392,36 +399,38 @@ export function App() {
     setContexts((prev) => prev.filter((item) => item !== label));
   };
 
-  const syncTasksFromAgent = async () => {
-    if (!window.arsideskAgent) return;
+  const syncTasksFromAgent = async (isCancelled?: () => boolean) => {
+    if (!window.arsideskAgent || syncTasksInFlightRef.current) return;
+    syncTasksInFlightRef.current = true;
     try {
       const conn = await window.arsideskAgent.getConnection();
-      if (!conn) return;
+      if (!conn || isCancelled?.()) return;
       const resp = await fetch(`${conn.baseUrl}/tasks`, {
         headers: { Authorization: `Bearer ${conn.token}` },
       });
-      if (!resp.ok) return;
+      if (!resp.ok || isCancelled?.()) return;
       const list = (await resp.json()) as BackendTaskSnapshot[];
+      if (isCancelled?.()) return;
       setHistoryItems(list.map(toHistoryItem));
       setTraces(list.map(toTraceItem));
-      const hasActive = list.some(
-        (t) =>
-          t.status === 'queued' ||
-          t.status === 'running' ||
-          t.status === 'awaiting_approval'
-      );
-      window.arsideskWindow?.setScreenBorderActive(hasActive);
     } catch {
       // Keep current state if backend is unreachable
+    } finally {
+      syncTasksInFlightRef.current = false;
     }
   };
 
   useEffect(() => {
-    void syncTasksFromAgent();
+    let cancelled = false;
+    const checkCancelled = () => cancelled;
+    void syncTasksFromAgent(checkCancelled);
     const interval = setInterval(() => {
-      void syncTasksFromAgent();
+      void syncTasksFromAgent(checkCancelled);
     }, 1000);
-    return () => clearInterval(interval);
+    return () => {
+      cancelled = true;
+      clearInterval(interval);
+    };
   }, []);
 
   const submitTaskToAgent = (text: string) => {
@@ -480,21 +489,6 @@ export function App() {
     setContexts([]);
     window.arsideskWindow?.enterMiniDesk();
   };
-
-  if (window.location.hash === '#screen-border') {
-    document.documentElement.classList.add('screen-border-mode');
-    document.documentElement.style.background = 'transparent';
-    document.body.style.background = 'transparent';
-    const rootEl = document.getElementById('root');
-    if (rootEl) {
-      rootEl.style.background = 'transparent';
-    }
-    return <div className="screen-border-overlay" aria-hidden="true" />;
-  }
-
-  if (window.location.hash === '#mini') {
-    return <MiniDeskPage />;
-  }
 
   const handleUpdateSettings = (patch: Partial<AppSettings>) => {
     setSettings((prev) => ({ ...prev, ...patch }));
@@ -740,6 +734,79 @@ export function App() {
         </div>
       </div>
     </div>
+  );
+}
+
+interface ErrorBoundaryState {
+  hasError: boolean;
+  message: string;
+}
+
+class AppErrorBoundary extends Component<{ children: ReactNode }, ErrorBoundaryState> {
+  state: ErrorBoundaryState = { hasError: false, message: '' };
+
+  static getDerivedStateFromError(error: Error): ErrorBoundaryState {
+    return {
+      hasError: true,
+      message: error?.message || 'Unexpected renderer error.',
+    };
+  }
+
+  componentDidCatch(error: Error, info: ErrorInfo): void {
+    console.error('ArsiDesk renderer error boundary caught error:', error, info);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div
+          style={{
+            height: '100vh',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: 12,
+            padding: 24,
+            background: 'var(--bg-canvas)',
+            color: 'var(--text-primary)',
+            textAlign: 'center',
+          }}
+        >
+          <div style={{ fontSize: 15, fontWeight: 600 }}>ArsiDesk hit an unexpected error</div>
+          <div style={{ fontSize: 12, color: 'var(--text-muted)', maxWidth: 360 }}>
+            {this.state.message}
+          </div>
+          <button
+            type="button"
+            onClick={() => this.setState({ hasError: false, message: '' })}
+            style={{
+              padding: '6px 14px',
+              borderRadius: 6,
+              background: 'var(--accent-primary)',
+              color: '#ffffff',
+              fontSize: 12,
+              fontWeight: 500,
+            }}
+          >
+            Try again
+          </button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
+export function App() {
+  if (window.location.hash === '#screen-border') {
+    return null;
+  }
+
+  return (
+    <AppErrorBoundary>
+      {window.location.hash === '#mini' ? <MiniDeskPage /> : <MainApp />}
+    </AppErrorBoundary>
   );
 }
 
