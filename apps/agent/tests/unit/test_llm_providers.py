@@ -146,8 +146,8 @@ def test_nvidia_provider_streaming_and_params() -> None:
     captured: dict[str, Any] = {}
     payload = _sample_action_json()
     sse_lines = [
-        f"data: {json.dumps({'choices': [{'delta': {'content': payload[:20]}}]})}".encode("utf-8"),
-        f"data: {json.dumps({'choices': [{'delta': {'content': payload[20:]}}]})}".encode("utf-8"),
+        f"data: {json.dumps({'choices': [{'delta': {'content': payload[:20]}}]})}".encode(),
+        f"data: {json.dumps({'choices': [{'delta': {'content': payload[20:]}}]})}".encode(),
         b"data: [DONE]",
     ]
 
@@ -157,7 +157,7 @@ def test_nvidia_provider_streaming_and_params() -> None:
         def __enter__(self):
             return self
 
-        def __exit__(self, *args: Any) -> None:
+        def __exit__(self, *args: object) -> None:
             return None
 
         def raise_for_status(self) -> None:
