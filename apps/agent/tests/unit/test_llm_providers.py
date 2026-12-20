@@ -6,7 +6,13 @@ import json
 from types import SimpleNamespace
 from typing import Any
 
-from arsidesk.llm import GeminiProvider, GroqProvider, LLMRouter, OpenAIProvider
+from arsidesk.llm import (
+    GeminiProvider,
+    GroqProvider,
+    LLMRouter,
+    NvidiaProvider,
+    OpenAIProvider,
+)
 
 
 def _sample_action_json() -> str:
@@ -132,4 +138,91 @@ def test_router_registers_all_three_providers() -> None:
     assert isinstance(router.get("groq"), GroqProvider)
     assert isinstance(router.get("openai"), OpenAIProvider)
     assert isinstance(router.get("gemini"), GeminiProvider)
+    assert isinstance(router.get("nvidia"), NvidiaProvider)
     assert isinstance(router.get(), GroqProvider)
+
+
+def test_nvidia_provider_streaming_and_params() -> None:
+    captured: dict[str, Any] = {}
+    payload = _sample_action_json()
+    sse_lines = [
+        f"data: {json.dumps({'choices': [{'delta': {'content': payload[:20]}}]})}".encode("utf-8"),
+        f"data: {json.dumps({'choices': [{'delta': {'content': payload[20:]}}]})}".encode("utf-8"),
+        b"data: [DONE]",
+    ]
+
+    class _FakeStreamResponse:
+        status_code = 200
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args: Any) -> None:
+            return None
+
+        def raise_for_status(self) -> None:
+            return None
+
+        def iter_lines(self):
+            return iter(sse_lines)
+
+    class _FakeHttpClient:
+        def stream(self, method: str, url: str, **kwargs: Any):
+            captured["method"] = method
+            captured["url"] = url
+            captured.update(kwargs)
+            return _FakeStreamResponse()
+
+    provider = NvidiaProvider(api_key="nvapi-test", client=_FakeHttpClient())
+    action = provider.propose_action(
+        instruction="Type Hello in Word",
+        observation={"ui": {"window": {"title": "Word"}}},
+        plan=["Type Hello"],
+        trace_events=[],
+        system_prompt="System",
+    )
+
+    assert captured["method"] == "POST"
+    assert captured["url"] == "https://integrate.api.nvidia.com/v1/chat/completions"
+    assert captured["headers"]["Authorization"] == "Bearer nvapi-test"
+    assert captured["headers"]["Accept"] == "text/event-stream"
+    assert captured["json"]["model"] == "minimaxai/minimax-m3.1-flash"
+    assert captured["json"]["max_tokens"] == 16384
+    assert captured["json"]["seed"] == 0
+    assert captured["json"]["stream"] is True
+    assert captured["json"]["temperature"] == 1.0
+    assert captured["json"]["top_p"] == 0.95
+    assert action.app == "word"
+    assert action.operation == "type"
+    assert action.parameters == {"value": "Hello"}
+
+
+def test_nvidia_provider_non_streaming() -> None:
+    captured: dict[str, Any] = {}
+
+    class _FakeResponse:
+        status_code = 200
+
+        def raise_for_status(self) -> None:
+            return None
+
+        def json(self) -> dict[str, Any]:
+            return {"choices": [{"message": {"content": _sample_action_json()}}]}
+
+    class _FakeHttpClient:
+        def post(self, url: str, **kwargs: Any):
+            captured["url"] = url
+            captured.update(kwargs)
+            return _FakeResponse()
+
+    provider = NvidiaProvider(api_key="nvapi-test", client=_FakeHttpClient(), stream=False)
+    action = provider.propose_action(
+        instruction="Type Hello",
+        observation={},
+        plan=[],
+        trace_events=[],
+        system_prompt="System",
+    )
+    assert captured["headers"]["Accept"] == "application/json"
+    assert captured["json"]["stream"] is False
+    assert action.operation == "type"

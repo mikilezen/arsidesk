@@ -72,10 +72,13 @@ def test_providers_endpoint_requires_auth_and_returns_models() -> None:
     assert "groq" in ids
     assert "gemini" in ids
     assert "openai" in ids
+    assert "nvidia" in ids
+    nvidia_entry = next(p for p in providers if p["id"] == "nvidia")
+    assert nvidia_entry["installedByDefault"] is False
+    assert nvidia_entry["models"] == []
     gemini_entry = next(p for p in providers if p["id"] == "gemini")
     assert gemini_entry["installedByDefault"] is True
-    assert "gemini-4-hydrogen" in gemini_entry["models"]
-    assert "gemini-3.5-flash" in gemini_entry["models"]
+    assert gemini_entry["models"] == []
 
 
 def test_input_validation_rejects_control_chars_and_invalid_models() -> None:
@@ -103,6 +106,15 @@ def test_input_validation_rejects_control_chars_and_invalid_models() -> None:
         json={"instruction": "open word", "provider": "unknownprovider"},
     )
     assert bad_provider.status_code == 400
+
+    # Missing API key returns 400 immediately instead of failing in background worker
+    missing_key = client.post(
+        "/tasks",
+        headers=headers,
+        json={"instruction": "open word", "provider": "nvidia"},
+    )
+    assert missing_key.status_code == 400
+    assert "NVIDIA_API_KEY" in missing_key.json()["detail"]
 
     bad_task_id = client.get("/tasks/bad$id!", headers=headers)
     assert bad_task_id.status_code == 422

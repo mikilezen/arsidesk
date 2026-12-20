@@ -195,6 +195,7 @@ _PROVIDER_ENV_KEYS = {
     "openai": "OPENAI_API_KEY",
     "groq": "GROQ_API_KEY",
     "openrouter": "OPENROUTER_API_KEY",
+    "nvidia": "NVIDIA_API_KEY",
 }
 
 _PROVIDER_METADATA: dict[str, dict[str, Any]] = {
@@ -202,7 +203,7 @@ _PROVIDER_METADATA: dict[str, dict[str, Any]] = {
         "name": "Gemini",
         "description": "Google Gemini models (pre-installed).",
         "installedByDefault": True,
-        "defaultModels": ["gemini-4-hydrogen", "gemini-3.5-flash"],
+        "defaultModels": [],
     },
     "anthropic": {
         "name": "Anthropic",
@@ -228,6 +229,12 @@ _PROVIDER_METADATA: dict[str, dict[str, Any]] = {
         "installedByDefault": False,
         "defaultModels": [],
     },
+    "nvidia": {
+        "name": "NVIDIA",
+        "description": "NVIDIA NIM inference API (OpenAI-compatible).",
+        "installedByDefault": False,
+        "defaultModels": [],
+    },
 }
 
 
@@ -244,30 +251,25 @@ class ProviderKeyCheckRequest(BaseModel):
     model: str | None = None
 
 
-_UTILITY_MODEL_TOKENS = (
-    "embedding",
-    "embed",
-    "whisper",
-    "tts",
-    "dall-e",
-    "moderation",
-    "transcribe",
-    "aqa",
-    "imagen",
-    "veo",
-    "lyria",
-)
+def _is_api_text_llm(item: Any) -> bool:
+    """Use API-returned metadata (when present) to keep text/multimodal LLMs."""
+    arch = getattr(item, "architecture", None)
+    if arch is None and hasattr(item, "model_extra") and isinstance(item.model_extra, dict):
+        arch = item.model_extra.get("architecture")
+    if isinstance(arch, dict):
+        out_mods = arch.get("output_modalities")
+        if isinstance(out_mods, list) and out_mods:
+            return any(str(m).lower() == "text" for m in out_mods)
+    return True
 
 
 def _rank_frontier_models(items: list[tuple[str, int]]) -> list[str]:
-    """Sort models so hydrogen/frontier chat models appear first, newest first."""
-    def sort_key(entry: tuple[str, int]) -> tuple[int, int, int, tuple[int, ...], str]:
+    """Sort models newest/frontier first."""
+    def sort_key(entry: tuple[str, int]) -> tuple[int, tuple[int, ...], str]:
         model_id, created = entry
         lower = model_id.lower()
-        is_utility = 1 if any(tok in lower for tok in _UTILITY_MODEL_TOKENS) else 0
-        is_hydrogen = 0 if "hydrogen" in lower else 1
         version_nums = tuple(-int(n) for n in re.findall(r"\d+", lower)[:3])
-        return (is_utility, is_hydrogen, -created, version_nums, lower)
+        return (-created, version_nums, lower)
 
     return [model_id for model_id, _ in sorted(items, key=sort_key)]
 
@@ -362,6 +364,24 @@ def _fetch_provider_models(provider_id: str) -> tuple[list[str], str | None]:
             client = OpenAI(
                 base_url="https://openrouter.ai/api/v1",
                 api_key=api_key or "openrouter-public",
+                timeout=8.0,
+            )
+            page = client.models.list()
+            raw_items = [
+                (
+                    str(getattr(item, "id", "")).strip(),
+                    int(getattr(item, "created", 0) or 0),
+                )
+                for item in getattr(page, "data", page)
+                if getattr(item, "id", None) and _is_api_text_llm(item)
+            ]
+            fetched = _rank_frontier_models(raw_items)
+        elif provider_id == "nvidia":
+            from openai import OpenAI
+
+            client = OpenAI(
+                base_url="https://integrate.api.nvidia.com/v1",
+                api_key=api_key,
                 timeout=8.0,
             )
             page = client.models.list()
@@ -640,6 +660,9 @@ def create_app(
         elif key_id == "openrouter":
             url = "https://openrouter.ai/api/v1/models"
             headers = {"Authorization": f"Bearer {raw_key}"}
+        elif key_id == "nvidia":
+            url = "https://integrate.api.nvidia.com/v1/models"
+            headers = {"Authorization": f"Bearer {raw_key}"}
         elif key_id == "anthropic":
             url = "https://api.anthropic.com/v1/models"
             headers = {"x-api-key": raw_key, "anthropic-version": "2023-06-01"}
@@ -681,6 +704,34 @@ def create_app(
                     raw_items.append((model_id, int(item.get("created", 0) or 0)))
 
         model_ids = _rank_frontier_models(raw_items)
+
+        if key_id == "nvidia":
+            test_model = payload.model or (model_ids[0] if model_ids else None)
+            if test_model:
+                try:
+                    async with httpx.AsyncClient(timeout=10.0) as client:
+                        auth_resp = await client.post(
+                            "https://integrate.api.nvidia.com/v1/chat/completions",
+                            headers={
+                                "Authorization": f"Bearer {raw_key}",
+                                "Content-Type": "application/json",
+                            },
+                            json={
+                                "model": test_model,
+                                "messages": [{"role": "user", "content": "hi"}],
+                                "max_tokens": 1,
+                                "stream": False,
+                            },
+                        )
+                except (httpx.HTTPError, OSError) as exc:
+                    return {"valid": False, "message": f"Connection failed: {exc}"}
+                if auth_resp.status_code == 401:
+                    return {"valid": False, "message": "Invalid API key"}
+                if auth_resp.status_code == 403:
+                    return {"valid": False, "message": "Access or permission denied"}
+                if auth_resp.status_code == 429:
+                    return {"valid": False, "message": "Rate limit or quota issue"}
+
         return {
             "valid": True,
             "message": "API key is valid",
@@ -723,6 +774,16 @@ def create_app(
                     status_code=status.HTTP_400_BAD_REQUEST,
                     detail=str(exc),
                 ) from exc
+
+        active_provider = (payload.provider or os.getenv("ARSIDESK_LLM_PROVIDER", "groq")).casefold()
+        env_key = _PROVIDER_ENV_KEYS.get(active_provider)
+        if env_key and not os.getenv(env_key, "").strip():
+            meta = _PROVIDER_METADATA.get(active_provider, {})
+            label = meta.get("name") or active_provider
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=f"{label} API key ({env_key}) is not set. Save your API key in Settings first.",
+            )
 
         task_id = f"task-{uuid.uuid4().hex[:8]}"
         record = _TaskRecord(task_id=task_id, instruction=payload.instruction)

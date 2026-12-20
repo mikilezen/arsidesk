@@ -8,6 +8,7 @@ from arsidesk.llm.anthropic import AnthropicProvider
 from arsidesk.llm.base import LLMProvider
 from arsidesk.llm.gemini import GeminiProvider
 from arsidesk.llm.groq import GroqProvider
+from arsidesk.llm.nvidia import NvidiaProvider
 from arsidesk.llm.openai import OpenAIProvider
 from arsidesk.llm.openrouter import OpenRouterProvider
 
@@ -35,6 +36,7 @@ class LLMRouter:
                 "openai": OpenAIProvider(),
                 "groq": GroqProvider(),
                 "openrouter": OpenRouterProvider(),
+                "nvidia": NvidiaProvider(),
             },
             default_provider=default_provider,
         )
