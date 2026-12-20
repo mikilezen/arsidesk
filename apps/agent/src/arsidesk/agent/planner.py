@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from arsidesk.agent.schemas import ProposedAction
+from arsidesk.guardrail import mask_pii, sanitize_text_for_llm
 from arsidesk.llm.router import LLMRouter
 
 logger = logging.getLogger(__name__)
@@ -69,7 +70,7 @@ class TaskPlanner:
             sections.append(skill_prompt)
         if short_term_memory.strip():
             sections.append(
-                "## Recent Session Memory\n" + short_term_memory.strip()
+                "## Recent Session Memory\n" + sanitize_text_for_llm(short_term_memory.strip())
             )
         if available_actions:
             compact_actions = [
@@ -80,7 +81,7 @@ class TaskPlanner:
             sections.append(
                 "## Available CUA Actions\n" + ", ".join(compact_actions)
             )
-        combined_prompt = "\n\n".join(s for s in sections if s).strip()
+        combined_prompt = mask_pii("\n\n".join(s for s in sections if s).strip())
         primary = (self.provider_name or self.router.default_provider).casefold()
         candidates = [primary] + [
             name.casefold() for name in self.fallback_providers if name.casefold() != primary
