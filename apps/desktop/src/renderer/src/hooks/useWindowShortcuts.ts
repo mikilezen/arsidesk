@@ -1,14 +1,11 @@
 import { useEffect } from 'react';
-import type { PageId } from '../types';
 
 interface UseWindowShortcutsOptions {
-  activePage: PageId;
   onFocusSearch: () => void;
   onNewTask: () => void;
 }
 
 export function useWindowShortcuts({
-  activePage,
   onFocusSearch,
   onNewTask,
 }: UseWindowShortcutsOptions): void {
@@ -34,5 +31,5 @@ export function useWindowShortcuts({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [activePage, onFocusSearch, onNewTask]);
+  }, [onFocusSearch, onNewTask]);
 }

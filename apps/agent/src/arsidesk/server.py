@@ -385,7 +385,7 @@ def _fetch_provider_models(provider_id: str) -> tuple[list[str], str | None]:
             client = OpenAI(
                 base_url="https://integrate.api.nvidia.com/v1",
                 api_key=api_key,
-                timeout=8.0,
+                timeout=20.0,
             )
             page = client.models.list()
             raw_items = [

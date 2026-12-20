@@ -49,7 +49,9 @@ export function useDictation({ language = 'English', onTranscript }: UseDictatio
   const [isListening, setIsListening] = useState(false);
   const recognitionRef = useRef<SpeechRecognitionInstance | null>(null);
   const onTranscriptRef = useRef(onTranscript);
-  onTranscriptRef.current = onTranscript;
+  useEffect(() => {
+    onTranscriptRef.current = onTranscript;
+  }, [onTranscript]);
 
   const speechWindow = window as SpeechWindow;
   const SpeechRecognitionCtor =
