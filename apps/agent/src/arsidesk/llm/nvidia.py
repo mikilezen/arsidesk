@@ -47,7 +47,7 @@ class NvidiaProvider(LLMProvider):
         )
         self.seed = seed
         self.stream = stream
-        self.timeout = timeout if timeout is not None else float(os.getenv("ARSIDESK_LLM_TIMEOUT", "30"))
+        self.timeout = timeout if timeout is not None else float(os.getenv("ARSIDESK_LLM_TIMEOUT", "60"))
 
     @property
     def api_key(self) -> str:
