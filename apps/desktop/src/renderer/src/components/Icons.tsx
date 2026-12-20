@@ -341,6 +341,18 @@ export function IconOpenRouter({ size = 14, className }: IconProps) {
   );
 }
 
+export function IconNvidia({ size = 14, className }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 48 48" fill="none" className={className} aria-hidden="true">
+      <rect width="48" height="48" rx="8" fill="#76B900" />
+      <path
+        d="M14 34V14H19.4L28.6 26.2V14H34V34H28.6L19.4 21.8V34H14Z"
+        fill="#FFFFFF"
+      />
+    </svg>
+  );
+}
+
 export function ProviderIcon({
   provider,
   size = 14,
@@ -355,6 +367,7 @@ export function ProviderIcon({
   if (key === 'groq') return <IconGroq size={size} className={className} />;
   if (key === 'anthropic') return <IconAnthropic size={size} className={className} />;
   if (key === 'openrouter') return <IconOpenRouter size={size} className={className} />;
+  if (key === 'nvidia') return <IconNvidia size={size} className={className} />;
   return <IconGemini size={size} className={className} />;
 }
 
