@@ -265,11 +265,13 @@ def _is_api_text_llm(item: Any) -> bool:
 
 def _rank_frontier_models(items: list[tuple[str, int]]) -> list[str]:
     """Sort models newest/frontier first."""
-    def sort_key(entry: tuple[str, int]) -> tuple[int, tuple[int, ...], str]:
+    def sort_key(entry: tuple[str, int]) -> tuple[int, int, tuple[int, ...], str]:
         model_id, created = entry
         lower = model_id.lower()
-        version_nums = tuple(-int(n) for n in re.findall(r"\d+", lower)[:3])
-        return (-created, version_nums, lower)
+        digits = re.findall(r"\d+", lower)
+        has_version = 0 if digits else 1
+        version_nums = tuple(-int(n) for n in digits[:3])
+        return (-created, has_version, version_nums, lower)
 
     return [model_id for model_id, _ in sorted(items, key=sort_key)]
 
@@ -709,10 +711,11 @@ def create_app(
             candidates = (
                 [payload.model]
                 if payload.model and payload.model in model_ids
-                else model_ids[:3]
+                else model_ids[:5]
             )
             if candidates:
                 last_status = 200
+                last_detail = ""
                 try:
                     async with httpx.AsyncClient(timeout=10.0) as client:
                         for candidate_model in candidates:
@@ -730,14 +733,29 @@ def create_app(
                                 },
                             )
                             last_status = auth_resp.status_code
-                            if last_status == 401:
-                                return {"valid": False, "message": "Invalid API key"}
                             if last_status == 200:
                                 break
+                            try:
+                                err_body = auth_resp.json()
+                                last_detail = str(
+                                    err_body.get("detail")
+                                    or (err_body.get("error") or {}).get("message")
+                                    or err_body.get("title")
+                                    or ""
+                                ).strip()
+                            except Exception:  # noqa: BLE001
+                                last_detail = (auth_resp.text or "").strip()[:200]
+                            if last_status == 401:
+                                return {"valid": False, "message": "Invalid API key"}
+                            if last_status == 403 and "authorization failed" in last_detail.lower():
+                                return {"valid": False, "message": "Invalid API key"}
                 except (httpx.HTTPError, OSError) as exc:
                     return {"valid": False, "message": f"Connection failed: {exc}"}
                 if last_status == 403:
-                    return {"valid": False, "message": "Access or permission denied"}
+                    return {
+                        "valid": False,
+                        "message": last_detail or "Access or permission denied",
+                    }
                 if last_status == 429:
                     return {"valid": False, "message": "Rate limit or quota issue"}
 
