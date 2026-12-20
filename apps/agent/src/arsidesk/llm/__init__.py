@@ -8,6 +8,7 @@ from arsidesk.llm.base import (
 )
 from arsidesk.llm.gemini import GeminiProvider
 from arsidesk.llm.groq import GroqProvider
+from arsidesk.llm.nvidia import NvidiaProvider
 from arsidesk.llm.openai import OpenAIProvider
 from arsidesk.llm.openrouter import OpenRouterProvider
 from arsidesk.llm.router import LLMRouter
@@ -18,6 +19,7 @@ __all__ = [
     "GroqProvider",
     "LLMProvider",
     "LLMRouter",
+    "NvidiaProvider",
     "OpenAIProvider",
     "OpenRouterProvider",
     "build_planner_user_message",

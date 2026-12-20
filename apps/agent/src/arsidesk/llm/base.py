@@ -8,6 +8,11 @@ from abc import ABC, abstractmethod
 from typing import Any
 
 from arsidesk.agent.schemas import ProposedAction
+from arsidesk.guardrail import (
+    MAX_LLM_PAYLOAD_CHARS,
+    sanitize_text_for_llm,
+    sanitize_value_for_llm,
+)
 
 _FENCE_RE = re.compile(r"```(?:json)?\s*(\{.*?\})\s*```", re.DOTALL)
 _THINK_RE = re.compile(r"<think>.*?</think>", re.DOTALL | re.IGNORECASE)
@@ -104,14 +109,24 @@ def build_planner_user_message(
     plan: list[str],
     trace_events: list[dict[str, Any]],
 ) -> str:
-    """Build a deterministic, screenshot-free structured input message for the LLM."""
+    """Build a deterministic, screenshot-free, PII-masked structured input message for the LLM."""
     payload = {
-        "instruction": instruction,
-        "plan": plan,
-        "observation": _compact_observation(observation),
-        "recent_trace": _compact_trace(trace_events),
+        "instruction": sanitize_text_for_llm(instruction),
+        "plan": sanitize_value_for_llm(plan),
+        "observation": sanitize_value_for_llm(_compact_observation(observation)),
+        "recent_trace": sanitize_value_for_llm(_compact_trace(trace_events)),
     }
-    return json.dumps(payload, ensure_ascii=True, default=str)
+    encoded = json.dumps(payload, ensure_ascii=True, default=str)
+    if len(encoded) > MAX_LLM_PAYLOAD_CHARS:
+        # Trim observation elements first if payload exceeds budget
+        obs = payload.get("observation")
+        if isinstance(obs, dict) and isinstance(obs.get("ui"), dict):
+            ui = dict(obs["ui"])
+            ui["elements"] = (ui.get("elements") or [])[:20]
+            ui["truncated"] = True
+            obs["ui"] = ui
+        encoded = json.dumps(payload, ensure_ascii=True, default=str)[:MAX_LLM_PAYLOAD_CHARS]
+    return encoded
 
 
 def parse_proposed_action(raw_text: str) -> ProposedAction:

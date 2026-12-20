@@ -166,6 +166,7 @@ export async function startAgentProcess(): Promise<AgentConnectionInfo> {
     delete sanitizedProcessEnv.OPENAI_API_KEY;
     delete sanitizedProcessEnv.GROQ_API_KEY;
     delete sanitizedProcessEnv.OPENROUTER_API_KEY;
+    delete sanitizedProcessEnv.NVIDIA_API_KEY;
 
     const env: NodeJS.ProcessEnv = {
       ...sanitizedProcessEnv,

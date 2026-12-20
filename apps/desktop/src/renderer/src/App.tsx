@@ -281,11 +281,13 @@ export function App() {
             catalog.find((p) => installed.includes(p.id) && p.models.length > 0) ??
             catalog.find((p) => installed.includes(p.id)) ??
             catalog[0];
+          const preferredConfigured =
+            preferred.configured || preferred.id === 'openrouter' || preferred.models.length > 0;
           return {
             ...prev,
             installedProviders: installed,
             provider: preferred.id,
-            model: prev.model || preferred.models[0] || '',
+            model: preferredConfigured ? (prev.model || preferred.models[0] || '') : '',
           };
         });
 
@@ -312,10 +314,7 @@ export function App() {
                   setSettings((prev) => {
                     if (prev.provider.toLowerCase() !== entry.id.toLowerCase()) return prev;
                     if (prev.model && fetchedModels.includes(prev.model)) return prev;
-                    const preferred =
-                      fetchedModels.find((m) => m.toLowerCase().includes('hydrogen')) ??
-                      fetchedModels[0];
-                    return { ...prev, model: preferred };
+                    return { ...prev, model: fetchedModels[0] };
                   });
                 }
               })
@@ -622,14 +621,22 @@ export function App() {
                           )
                         );
                         if (fetchedModels.length > 0) {
-                          const preferred =
-                            fetchedModels.find((m) => m.toLowerCase().includes('hydrogen')) ??
-                            fetchedModels[0];
-                          setSettings((prev) =>
-                            prev.provider.toLowerCase() === providerId.toLowerCase()
-                              ? { ...prev, model: preferred }
-                              : prev
-                          );
+                          const topModel = fetchedModels[0];
+                          setSettings((prev) => {
+                            const prevInstalled = prev.installedProviders ?? [];
+                            const hasInstalled = prevInstalled.some(
+                              (id) => id.toLowerCase() === providerId.toLowerCase()
+                            );
+                            const nextInstalled = hasInstalled
+                              ? prevInstalled
+                              : [...prevInstalled, providerId.toLowerCase()];
+                            return {
+                              ...prev,
+                              installedProviders: nextInstalled,
+                              provider: providerId,
+                              model: topModel,
+                            };
+                          });
                         }
                       }
                     }
@@ -657,7 +664,11 @@ export function App() {
                       },
                       body: JSON.stringify({
                         api_key: draftKey?.trim() ? draftKey.trim() : undefined,
-                        model: settings.model || undefined,
+                        model:
+                          settings.provider.toLowerCase() === providerId.toLowerCase() &&
+                          settings.model
+                            ? settings.model
+                            : undefined,
                       }),
                     }
                   );
@@ -678,18 +689,48 @@ export function App() {
                       )
                     );
                     if (validModels.length > 0) {
-                      const preferred =
-                        validModels.find((m) => m.toLowerCase().includes('hydrogen')) ??
-                        validModels[0];
                       setSettings((prev) =>
                         prev.provider.toLowerCase() === providerId.toLowerCase() &&
                         (!prev.model || !validModels.includes(prev.model))
-                          ? { ...prev, model: preferred }
+                          ? { ...prev, model: validModels[0] }
                           : prev
                       );
                     }
                   }
                   return data;
+                }}
+                onResetSettings={() => {
+                  try {
+                    localStorage.removeItem(SETTINGS_STORAGE_KEY);
+                  } catch {
+                    // Ignore storage errors
+                  }
+                  const configuredIds = Object.entries(providerKeyStatus)
+                    .filter(([, st]) => st.configured)
+                    .map(([id]) => id.toLowerCase());
+                  const defaultInstalled = providerCatalog
+                    .filter((p) => p.installedByDefault)
+                    .map((p) => p.id.toLowerCase());
+                  const installed = Array.from(
+                    new Set([
+                      ...(defaultInstalled.length > 0 ? defaultInstalled : ['gemini']),
+                      ...configuredIds,
+                    ])
+                  );
+                  const preferred =
+                    providerCatalog.find(
+                      (p) => installed.includes(p.id.toLowerCase()) && p.models.length > 0
+                    ) ??
+                    providerCatalog.find((p) => installed.includes(p.id.toLowerCase())) ??
+                    providerCatalog[0];
+                  const nextProvider = preferred?.id ?? DEFAULT_SETTINGS.provider;
+                  const nextModel = preferred?.models[0] ?? '';
+                  setSettings({
+                    ...DEFAULT_SETTINGS,
+                    installedProviders: installed,
+                    provider: nextProvider,
+                    model: nextModel,
+                  });
                 }}
               />
             )}
