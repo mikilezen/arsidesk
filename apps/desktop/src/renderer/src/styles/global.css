@@ -470,7 +470,7 @@ button {
   flex: 1;
   min-height: 0;
   background: var(--bg-panel);
-  border: .1px solid var(--border-hairline);
+  border: none;
   border-radius: 13px;
   display: flex;
   flex-direction: column;
@@ -1764,7 +1764,7 @@ button {
   height: 100vh;
   padding: 12px;
   background: var(--bg-panel);
-  border: 1px solid var(--border-hairline);
+  border: none;
   display: flex;
   flex-direction: column;
   -webkit-app-region: drag;
@@ -1773,15 +1773,14 @@ button {
 .mini-desk-card {
   flex: 1;
   min-height: 0;
-  background:
-    linear-gradient(var(--bg-elevated), var(--bg-elevated)) padding-box,
-    linear-gradient(180deg, var(--composer-border-top) 0%, var(--border-hairline) 65%) border-box;
-  border: 1px solid transparent;
+  background: var(--bg-elevated);
+  border: none;
   border-radius: 12px;
   padding: 12px 14px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  -webkit-app-region: no-drag;
 }
 
 .mini-desk-top {
@@ -1871,6 +1870,7 @@ button {
 .mini-desk-dictate-btn {
   width: 28px;
   height: 28px;
+  -webkit-app-region: no-drag;
 }
 
 .mini-desk-send-btn {
@@ -2018,11 +2018,7 @@ html.screen-border-mode #root {
 }
 
 .screen-border-overlay {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background: transparent;
-  border: 3px solid rgba(128, 0, 255, 0.9);
-  animation: screen-border-pulse 2s ease-in-out infinite;
-  z-index: 99999;
+  display: none;
+  border: none;
+  animation: none;
 }
