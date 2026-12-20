@@ -17,6 +17,7 @@ import {
   ProviderIcon,
   ArsiDeskborder
 } from '../components/Icons';
+import { ModelPicker } from '../components/ModelPicker';
 import { useDictation } from '../hooks/useDictation';
 
 const AUTOMATION_PROMPTS = [
@@ -144,8 +145,7 @@ export function NewTaskPage({
 }: NewTaskPageProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const footerRef = useRef<HTMLDivElement>(null);
-  const [openMenu, setOpenMenu] = useState<'permission' | 'model' | null>(null);
-  const [modelSearch, setModelSearch] = useState('');
+  const [openMenu, setOpenMenu] = useState<'permission' | null>(null);
   const approvalMode: ApprovalMode = settings.approvalMode ?? 'ask';
   const activeApproval =
     APPROVAL_OPTIONS.find((opt) => opt.id === approvalMode) ?? APPROVAL_OPTIONS[0];
@@ -160,7 +160,7 @@ export function NewTaskPage({
   }, [settings.installedProviders, providerCatalog]);
 
   const modelOptions = useMemo(() => {
-    const options: Array<{ id: string; provider: string }> = [];
+    const options: Array<{ id: string; provider: string; providerName?: string }> = [];
     const seen = new Set<string>();
     for (const entry of providerCatalog) {
       if (!installedProviderIds.includes(entry.id.toLowerCase())) continue;
@@ -169,24 +169,16 @@ export function NewTaskPage({
         const key = `${entry.id.toLowerCase()}:${trimmed}`;
         if (trimmed && !seen.has(key)) {
           seen.add(key);
-          options.push({ id: trimmed, provider: entry.id });
+          options.push({
+            id: trimmed,
+            provider: entry.id,
+            providerName: entry.name || entry.id,
+          });
         }
       }
     }
     return options;
   }, [providerCatalog, installedProviderIds]);
-
-  const filteredModelOptions = useMemo(() => {
-    const query = modelSearch.trim().toLowerCase();
-    if (!query) return modelOptions.slice(0, 10);
-    return modelOptions
-      .filter(
-        (opt) =>
-          opt.id.toLowerCase().includes(query) ||
-          opt.provider.toLowerCase().includes(query)
-      )
-      .slice(0, 10);
-  }, [modelOptions, modelSearch]);
 
   const activeModel =
     modelOptions.find(
@@ -376,83 +368,20 @@ export function NewTaskPage({
               </div>
 
               <div className="composer-submit-group">
-                <div className="composer-picker-wrap">
-                  <button
-                    type="button"
-                    className="composer-picker-btn"
-                    onClick={() =>
-                      setOpenMenu((prev) => (prev === 'model' ? null : 'model'))
-                    }
-                    aria-expanded={openMenu === 'model'}
-                    aria-haspopup="menu"
-                    title="Select model"
-                  >
-                    {settings.model ? (
-                      <ProviderIcon provider={activeModel.provider} size={13} />
-                    ) : (
-                      <ArsiDeskLogo size={14} />
-                    )}
-                    <span>{activeModel.id}</span>
-                    <IconChevronDown size={11} />
-                  </button>
-
-                  {openMenu === 'model' && (
-                    <div
-                      className="composer-popover-menu model-popover"
-                      role="menu"
-                      aria-label="Select model"
-                    >
-                      <div className="model-popover-search-wrap">
-                        <input
-                          type="text"
-                          className="model-popover-search"
-                          placeholder="Search available models..."
-                          value={modelSearch}
-                          onChange={(e) => setModelSearch(e.target.value)}
-                          autoFocus
-                        />
-                      </div>
-
-                      {filteredModelOptions.length === 0 ? (
-                        <div className="composer-popover-header">
-                          {modelOptions.length === 0
-                            ? 'Save an API key in Settings to load models.'
-                            : 'No matching models found.'}
-                        </div>
-                      ) : (
-                        filteredModelOptions.map((modelOption) => {
-                        const isSelected =
-                          activeModel.id === modelOption.id &&
-                          activeModel.provider.toLowerCase() === modelOption.provider.toLowerCase();
-                        return (
-                          <button
-                            key={`${modelOption.provider}:${modelOption.id}`}
-                            type="button"
-                            role="menuitemradio"
-                            aria-checked={isSelected}
-                            className={`composer-popover-item compact ${isSelected ? 'selected' : ''}`}
-                            onClick={() => {
-                              onUpdateSettings({
-                                provider: modelOption.provider,
-                                model: modelOption.id,
-                              });
-                              setOpenMenu(null);
-                            }}
-                          >
-                            <span className="model-option-left">
-                              <ProviderIcon provider={modelOption.provider} size={13} />
-                              <span className="composer-popover-title">{modelOption.id}</span>
-                            </span>
-                            <span className="composer-popover-check">
-                              {isSelected && <IconCheck size={12} />}
-                            </span>
-                          </button>
-                        );
-                      })
-                      )}
-                    </div>
-                  )}
-                </div>
+                <ModelPicker
+                  selectedModel={settings.model ? activeModel.id : ''}
+                  selectedProvider={activeModel.provider}
+                  options={modelOptions}
+                  onSelect={(opt) =>
+                    onUpdateSettings({
+                      provider: opt.provider,
+                      model: opt.id,
+                    })
+                  }
+                  direction="up"
+                  showProviderBadge
+                  maxTopVisible={5}
+                />
 
                 <button
                   type="button"

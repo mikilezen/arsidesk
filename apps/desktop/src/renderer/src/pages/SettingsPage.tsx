@@ -7,6 +7,7 @@ import type {
   ThemeMode,
 } from '../types';
 import { IconCheck, IconChevronDown, IconPlus, IconTrash, ProviderIcon } from '../components/Icons';
+import { ModelPicker } from '../components/ModelPicker';
 
 interface ProviderKeyTestResult {
   valid: boolean;
@@ -25,6 +26,7 @@ interface SettingsPageProps {
     providerId: string,
     draftKey?: string
   ) => Promise<ProviderKeyTestResult>;
+  onResetSettings: () => void;
 }
 
 const LANGUAGES: SupportedLanguage[] = ['English', 'Amharic', 'Afaan Oromoo', 'Tigrinya'];
@@ -35,7 +37,7 @@ const FALLBACK_PROVIDERS: ProviderCatalogEntry[] = [
     name: 'Gemini',
     description: 'Google Gemini models (pre-installed).',
     installedByDefault: true,
-    models: ['gemini-4-hydrogen', 'gemini-3.5-flash'],
+    models: [],
     configured: false,
   },
   {
@@ -70,6 +72,14 @@ const FALLBACK_PROVIDERS: ProviderCatalogEntry[] = [
     models: [],
     configured: false,
   },
+  {
+    id: 'nvidia',
+    name: 'NVIDIA',
+    description: 'NVIDIA NIM inference API (OpenAI-compatible).',
+    installedByDefault: false,
+    models: [],
+    configured: false,
+  },
 ];
 
 export function SettingsPage({
@@ -80,6 +90,7 @@ export function SettingsPage({
   providerModelErrors,
   onSetProviderKey,
   onTestProviderKey,
+  onResetSettings,
 }: SettingsPageProps) {
   const [keyDrafts, setKeyDrafts] = useState<Record<string, string>>({});
   const [savingProvider, setSavingProvider] = useState<string | null>(null);
@@ -133,7 +144,16 @@ export function SettingsPage({
     installedProviders.find(
       (p) => p.id.toLowerCase() === settings.provider.toLowerCase()
     ) ?? installedProviders[0];
-  const activeModels = (activeProviderEntry?.models ?? []).slice(0, 10);
+  const activeModels = activeProviderEntry?.models ?? [];
+  const activeModelOptions = useMemo(
+    () =>
+      activeModels.map((id) => ({
+        id,
+        provider: activeProviderEntry?.id ?? settings.provider,
+        providerName: activeProviderEntry?.name || activeProviderEntry?.id,
+      })),
+    [activeModels, activeProviderEntry, settings.provider]
+  );
 
   const handleToggleInstall = (entry: ProviderCatalogEntry) => {
     const id = entry.id.toLowerCase();
@@ -330,18 +350,15 @@ export function SettingsPage({
                   </div>
                 </div>
                 {activeModels.length > 0 ? (
-                  <select
-                    className="select-input"
-                    aria-label="Model"
-                    value={settings.model || activeModels[0]}
-                    onChange={(e) => onUpdateSettings({ model: e.target.value })}
-                  >
-                    {activeModels.map((modelId) => (
-                      <option key={modelId} value={modelId}>
-                        {modelId}
-                      </option>
-                    ))}
-                  </select>
+                  <ModelPicker
+                    selectedModel={settings.model || activeModels[0]}
+                    selectedProvider={activeProviderEntry.id}
+                    options={activeModelOptions}
+                    onSelect={(opt) => onUpdateSettings({ model: opt.id })}
+                    direction="down"
+                    ariaLabel="Model"
+                    maxTopVisible={5}
+                  />
                 ) : (
                   <span className="settings-desc">
                     {providerModelErrors?.[activeProviderEntry.id]
@@ -544,6 +561,21 @@ export function SettingsPage({
                 }
               >
                 {settings.allowReplaceDelete ? 'Enabled (Approval required)' : 'Disabled'}
+              </button>
+            </div>
+            <div className="settings-row">
+              <div>
+                <div className="settings-label">Reset settings</div>
+                <div className="settings-desc">
+                  Clear saved preferences and start fresh with the top model from your configured provider.
+                </div>
+              </div>
+              <button
+                type="button"
+                className="btn-secondary"
+                onClick={onResetSettings}
+              >
+                Reset
               </button>
             </div>
           </div>
