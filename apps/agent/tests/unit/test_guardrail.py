@@ -9,7 +9,6 @@ from typing import Any
 from arsidesk.agent.planner import TaskPlanner
 from arsidesk.guardrail import (
     mask_pii,
-    sanitize_text_for_llm,
     sanitize_value_for_llm,
     strip_code_and_file_leaks,
 )
