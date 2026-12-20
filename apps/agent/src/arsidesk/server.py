@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hmac
+import json
 import logging
 import os
 import re
@@ -711,15 +712,17 @@ def create_app(
             candidates = (
                 [payload.model]
                 if payload.model and payload.model in model_ids
-                else model_ids[:5]
+                else model_ids[:3]
             )
             if candidates:
-                last_status = 200
+                last_status = 0
                 last_detail = ""
-                try:
-                    async with httpx.AsyncClient(timeout=10.0) as client:
-                        for candidate_model in candidates:
-                            auth_resp = await client.post(
+                last_error = ""
+                async with httpx.AsyncClient(timeout=6.0) as client:
+                    for candidate_model in candidates:
+                        try:
+                            async with client.stream(
+                                "POST",
                                 "https://integrate.api.nvidia.com/v1/chat/completions",
                                 headers={
                                     "Authorization": f"Bearer {raw_key}",
@@ -729,28 +732,36 @@ def create_app(
                                     "model": candidate_model,
                                     "messages": [{"role": "user", "content": "hi"}],
                                     "max_tokens": 1,
-                                    "stream": False,
+                                    "stream": True,
                                 },
-                            )
-                            last_status = auth_resp.status_code
-                            if last_status == 200:
-                                break
-                            try:
-                                err_body = auth_resp.json()
-                                last_detail = str(
-                                    err_body.get("detail")
-                                    or (err_body.get("error") or {}).get("message")
-                                    or err_body.get("title")
-                                    or ""
-                                ).strip()
-                            except Exception:  # noqa: BLE001
-                                last_detail = (auth_resp.text or "").strip()[:200]
-                            if last_status == 401:
-                                return {"valid": False, "message": "Invalid API key"}
-                            if last_status == 403 and "authorization failed" in last_detail.lower():
-                                return {"valid": False, "message": "Invalid API key"}
-                except (httpx.HTTPError, OSError) as exc:
-                    return {"valid": False, "message": f"Connection failed: {exc}"}
+                            ) as auth_resp:
+                                last_status = auth_resp.status_code
+                                if last_status == 200:
+                                    last_error = ""
+                                    break
+                                raw_body = (await auth_resp.aread()).decode("utf-8", errors="replace")
+                                try:
+                                    err_body = json.loads(raw_body)
+                                    last_detail = str(
+                                        err_body.get("detail")
+                                        or (err_body.get("error") or {}).get("message")
+                                        or err_body.get("title")
+                                        or ""
+                                    ).strip()
+                                except Exception:  # noqa: BLE001
+                                    last_detail = raw_body.strip()[:200]
+                                if last_status == 401:
+                                    return {"valid": False, "message": "Invalid API key"}
+                                if last_status == 403 and "authorization failed" in last_detail.lower():
+                                    return {"valid": False, "message": "Invalid API key"}
+                        except httpx.TimeoutException:
+                            last_error = "Connection timed out"
+                            continue
+                        except (httpx.HTTPError, OSError) as exc:
+                            last_error = f"Connection failed: {exc}"
+                            continue
+                if last_status == 0 and last_error:
+                    return {"valid": False, "message": last_error}
                 if last_status == 403:
                     return {
                         "valid": False,
