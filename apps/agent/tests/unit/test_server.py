@@ -78,7 +78,7 @@ def test_providers_endpoint_requires_auth_and_returns_models() -> None:
     assert nvidia_entry["models"] == []
     gemini_entry = next(p for p in providers if p["id"] == "gemini")
     assert gemini_entry["installedByDefault"] is True
-    assert gemini_entry["models"] == []
+    assert gemini_entry["models"] == ["gemini-4-live"]
 
 
 def test_input_validation_rejects_control_chars_and_invalid_models() -> None:

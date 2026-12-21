@@ -29,11 +29,13 @@ def classify_action(action: ProposedAction) -> RiskAssessment:
     params = action.parameters or {}
     signals: list[str] = []
 
+    op_tokens = set(op.split("_"))
+
     if op in _SEND_OPS or _is_outlook_send(action):
         signals.append("external_send_operation")
         return RiskAssessment(category=ActionCategory.EXTERNAL_SEND, risk_score=0.9, signals=signals)
 
-    if op in _DELETE_OPS or params.get("replace_existing"):
+    if op in _DELETE_OPS or (op_tokens & _DELETE_OPS) or params.get("replace_existing"):
         signals.append("destructive_or_replace")
         return RiskAssessment(category=ActionCategory.REPLACE_DELETE, risk_score=0.95, signals=signals)
 

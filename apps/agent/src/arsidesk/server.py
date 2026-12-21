@@ -27,6 +27,7 @@ from arsidesk.executor.tool_router import ToolRouter
 from arsidesk.llm.router import LLMRouter
 from arsidesk.memory.short_term import ShortTermMemory
 from arsidesk.policy.engine import PolicyConfig, PolicyEngine
+from arsidesk.policy.kill_switch import ControlPlane
 
 logger = logging.getLogger(__name__)
 _bearer_scheme = HTTPBearer(auto_error=False)
@@ -127,6 +128,14 @@ class TaskCreateRequest(BaseModel):
         ]
 
 
+class InterruptRequest(BaseModel):
+    """Out-of-band interrupt signal from desktop UI, hotkey, mouse, or audio barge-in."""
+
+    kind: str = Field(default="stop_button", max_length=32)
+    delta_px: int = Field(default=0, ge=0, le=10000)
+    synthetic: bool = False
+
+
 class ApprovalRequest(BaseModel):
     """User decision for a pending action approval."""
 
@@ -204,7 +213,7 @@ _PROVIDER_METADATA: dict[str, dict[str, Any]] = {
         "name": "Gemini",
         "description": "Google Gemini models (pre-installed).",
         "installedByDefault": True,
-        "defaultModels": [],
+        "defaultModels": ["gemini-4-live"],
     },
     "anthropic": {
         "name": "Anthropic",
@@ -292,13 +301,16 @@ def _fetch_provider_models(provider_id: str) -> tuple[list[str], str | None]:
         if provider_id == "gemini":
             from google import genai
 
-            client = genai.Client(api_key=api_key)
+            client = genai.Client(api_key=api_key, http_options={"api_version": "v1beta"})
             raw_items: list[tuple[str, int]] = []
             for item in client.models.list():
                 methods = getattr(item, "supported_actions", None) or getattr(
                     item, "supported_generation_methods", None
                 ) or []
-                if not methods or any("generatecontent" in str(m).lower() for m in methods):
+                if not methods or any(
+                    "generatecontent" in str(m).lower() or "bidigeneratecontent" in str(m).lower()
+                    for m in methods
+                ):
                     name = str(getattr(item, "name", "")).removeprefix("models/").strip()
                     if name:
                         raw_items.append((name, 0))
@@ -431,6 +443,7 @@ def _run_task_worker(
     record: _TaskRecord,
     request: TaskCreateRequest,
     short_term_memory: ShortTermMemory,
+    control_plane: ControlPlane | None = None,
 ) -> None:
     try:
         with record.lock:
@@ -443,12 +456,12 @@ def _run_task_worker(
         active_provider = (
             request.provider or os.getenv("ARSIDESK_LLM_PROVIDER", "")
         ).strip().casefold() or None
+        if request.model:
+            # Set before LLMRouter.with_defaults() so newly constructed providers pick it up.
+            target_provider = (active_provider or "groq").upper()
+            os.environ[f"ARSIDESK_{target_provider}_MODEL"] = request.model
         router = LLMRouter.with_defaults(default_provider=active_provider)
         router.get()
-
-        if request.model:
-            provider_key = router.default_provider.upper()
-            os.environ[f"ARSIDESK_{provider_key}_MODEL"] = request.model
 
         def on_step(label: str, payload: dict[str, Any]) -> None:
             with record.lock:
@@ -499,26 +512,58 @@ def _run_task_worker(
                 authorized_scope=list(request.authorized_scope),
             )
         )
-        graph = ArsiDeskGraph(
-            planner=planner,
-            executor=executor,
-            policy_engine=policy_engine,
-            approval_callback=approval_callback,
-            on_step=on_step,
-            pause_check=pause_check,
-            observe_timeout=request.observe_timeout,
-            enable_vision_fallback=request.enable_vision_fallback,
-            enable_tool_discovery=True,
-        )
-        initial_state: AgentState = {
-            "task_id": record.task_id,
-            "instruction": request.instruction,
-            "plan": list(request.plan),
-            "short_term_memory": short_term_memory.format_context(),
-            "authorized_scope": list(request.authorized_scope),
-            "max_iterations": request.max_iterations,
-        }
-        result = graph.invoke(initial_state)
+        selected_gemini_model = (
+            request.model or os.getenv("ARSIDESK_GEMINI_MODEL", "")
+        ).strip()
+        disable_live = os.getenv("ARSIDESK_DISABLE_LIVE_LOOP", "").strip() == "1"
+        if active_provider == "gemini" and not disable_live:
+            import asyncio
+
+            from arsidesk.agent.live_loop import DEFAULT_LIVE_MODEL, LiveVideoAgentLoop
+
+            live_model = (
+                selected_gemini_model
+                if "live" in selected_gemini_model.casefold()
+                else os.getenv("ARSIDESK_GEMINI_LIVE_MODEL", DEFAULT_LIVE_MODEL)
+            )
+            live_loop = LiveVideoAgentLoop(
+                executor=executor,
+                policy_engine=policy_engine,
+                approval_callback=approval_callback,
+                on_step=on_step,
+                pause_check=pause_check,
+                model=live_model,
+                max_iterations=request.max_iterations,
+                control_plane=control_plane,
+            )
+            result = asyncio.run(
+                live_loop.run(
+                    task_id=record.task_id,
+                    instruction=request.instruction,
+                    authorized_scope=list(request.authorized_scope),
+                )
+            )
+        else:
+            graph = ArsiDeskGraph(
+                planner=planner,
+                executor=executor,
+                policy_engine=policy_engine,
+                approval_callback=approval_callback,
+                on_step=on_step,
+                pause_check=pause_check,
+                observe_timeout=request.observe_timeout,
+                enable_vision_fallback=request.enable_vision_fallback,
+                enable_tool_discovery=True,
+            )
+            initial_state: AgentState = {
+                "task_id": record.task_id,
+                "instruction": request.instruction,
+                "plan": list(request.plan),
+                "short_term_memory": short_term_memory.format_context(),
+                "authorized_scope": list(request.authorized_scope),
+                "max_iterations": request.max_iterations,
+            }
+            result = graph.invoke(initial_state)
         with record.lock:
             record.status = str(result.get("status") or "completed")
             record.trace_events = list(result.get("trace_events") or [])
@@ -580,6 +625,7 @@ def create_app(
     tasks: dict[str, _TaskRecord] = {}
     tasks_lock = threading.Lock()
     short_term_memory = ShortTermMemory(max_items=10)
+    control_plane = ControlPlane(mouse_deadzone_px=4, double_esc_window_ms=1000.0)
 
     def require_auth(
         credentials: HTTPAuthorizationCredentials | None = Depends(_bearer_scheme),  # noqa: B008
@@ -598,6 +644,47 @@ def create_app(
     @app.get("/health")
     def health() -> dict[str, str]:
         return {"status": "ok"}
+
+    @app.get("/interrupt", dependencies=[Depends(require_auth)])
+    def get_interrupt_state() -> dict[str, Any]:
+        evt = control_plane.last_event
+        return {
+            "cancel_epoch": control_plane.snapshot_epoch(),
+            "last_event": (
+                {"epoch": evt.epoch, "kind": evt.kind, "timestamp_ms": evt.timestamp_ms}
+                if evt is not None
+                else None
+            ),
+        }
+
+    @app.post("/interrupt", dependencies=[Depends(require_auth)])
+    def trigger_interrupt(payload: InterruptRequest) -> dict[str, Any]:
+        kind = payload.kind.strip().casefold()
+        if kind == "mouse_override":
+            cancelled = control_plane.trigger_mouse_override(
+                payload.delta_px, synthetic=payload.synthetic
+            )
+        elif kind == "double_esc":
+            cancelled = control_plane.trigger_esc_key()
+        elif kind == "audio_barge_in":
+            cancelled = control_plane.trigger_audio_barge_in()
+        elif kind == "stop_button":
+            cancelled = control_plane.trigger_stop_button()
+        else:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=f"Unsupported interrupt kind {payload.kind!r}.",
+            )
+        evt = control_plane.last_event
+        return {
+            "cancelled": cancelled,
+            "cancel_epoch": control_plane.snapshot_epoch(),
+            "last_event": (
+                {"epoch": evt.epoch, "kind": evt.kind, "timestamp_ms": evt.timestamp_ms}
+                if evt is not None
+                else None
+            ),
+        }
 
     @app.get("/providers", dependencies=[Depends(require_auth)])
     def list_providers() -> dict[str, Any]:
@@ -696,7 +783,10 @@ def create_app(
         if key_id == "gemini":
             for item in body.get("models", []):
                 methods = item.get("supportedGenerationMethods") or []
-                if not methods or any("generatecontent" in str(m).lower() for m in methods):
+                if not methods or any(
+                    "generatecontent" in str(m).lower() or "bidigeneratecontent" in str(m).lower()
+                    for m in methods
+                ):
                     name = str(item.get("name", "")).removeprefix("models/").strip()
                     if name:
                         raw_items.append((name, 0))
@@ -830,7 +920,7 @@ def create_app(
 
         worker = threading.Thread(
             target=_run_task_worker,
-            args=(record, payload, short_term_memory),
+            args=(record, payload, short_term_memory, control_plane),
             daemon=True,
         )
         worker.start()
