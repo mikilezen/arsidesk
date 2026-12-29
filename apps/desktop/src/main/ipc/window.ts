@@ -42,6 +42,17 @@ function sanitizeText(value: unknown, maxLength = MAX_INSTRUCTION_LENGTH): strin
   return value.replace(CONTROL_CHARS_RE, '').trim().slice(0, maxLength);
 }
 
+function isTrustedSender(senderUrl: string): boolean {
+  if (!senderUrl) return false;
+  return (
+    senderUrl.startsWith('file://') ||
+    senderUrl.startsWith('http://localhost:') ||
+    senderUrl.startsWith('http://127.0.0.1:')
+  );
+}
+
+let activeMaximizedListener: (() => void) | null = null;
+
 export function registerWindowIpc(
   mainWindow: BrowserWindow,
   callbacks: WindowIpcCallbacks
@@ -59,11 +70,22 @@ export function registerWindowIpc(
   ipcMain.removeAllListeners(WINDOW_CHANNELS.setActiveTask);
   ipcMain.removeAllListeners(WINDOW_CHANNELS.setScreenBorder);
 
-  ipcMain.on(WINDOW_CHANNELS.minimize, () => {
-    mainWindow.minimize();
+  if (activeMaximizedListener) {
+    mainWindow.removeListener('maximize', activeMaximizedListener);
+    mainWindow.removeListener('unmaximize', activeMaximizedListener);
+    activeMaximizedListener = null;
+  }
+
+  ipcMain.on(WINDOW_CHANNELS.minimize, (event) => {
+    if (!isTrustedSender(event.senderFrame?.url ?? '')) return;
+    if (!mainWindow.isDestroyed()) {
+      mainWindow.minimize();
+    }
   });
 
-  ipcMain.on(WINDOW_CHANNELS.toggleMaximize, () => {
+  ipcMain.on(WINDOW_CHANNELS.toggleMaximize, (event) => {
+    if (!isTrustedSender(event.senderFrame?.url ?? '')) return;
+    if (mainWindow.isDestroyed()) return;
     if (mainWindow.isMaximized()) {
       mainWindow.unmaximize();
     } else {
@@ -71,30 +93,38 @@ export function registerWindowIpc(
     }
   });
 
-  ipcMain.on(WINDOW_CHANNELS.close, () => {
-    mainWindow.close();
+  ipcMain.on(WINDOW_CHANNELS.close, (event) => {
+    if (!isTrustedSender(event.senderFrame?.url ?? '')) return;
+    if (!mainWindow.isDestroyed()) {
+      mainWindow.close();
+    }
   });
 
-  ipcMain.on(WINDOW_CHANNELS.enterMiniDesk, () => {
+  ipcMain.on(WINDOW_CHANNELS.enterMiniDesk, (event) => {
+    if (!isTrustedSender(event.senderFrame?.url ?? '')) return;
     callbacks.onEnterMiniDesk();
   });
 
-  ipcMain.on(WINDOW_CHANNELS.restoreMain, () => {
+  ipcMain.on(WINDOW_CHANNELS.restoreMain, (event) => {
+    if (!isTrustedSender(event.senderFrame?.url ?? '')) return;
     callbacks.onRestoreMain();
   });
 
-  ipcMain.on(WINDOW_CHANNELS.miniSend, (_event, text: string) => {
+  ipcMain.on(WINDOW_CHANNELS.miniSend, (event, text: string) => {
+    if (!isTrustedSender(event.senderFrame?.url ?? '')) return;
     const clean = sanitizeText(text);
     if (!clean) return;
     callbacks.onMiniSend(clean);
   });
 
-  ipcMain.on(WINDOW_CHANNELS.resizeMiniDesk, (_event, height: number) => {
+  ipcMain.on(WINDOW_CHANNELS.resizeMiniDesk, (event, height: number) => {
+    if (!isTrustedSender(event.senderFrame?.url ?? '')) return;
     if (typeof height !== 'number' || !Number.isFinite(height)) return;
     callbacks.onResizeMiniDesk(height);
   });
 
-  ipcMain.on(WINDOW_CHANNELS.setActiveTask, (_event, task: ActiveTaskInfo | null) => {
+  ipcMain.on(WINDOW_CHANNELS.setActiveTask, (event, task: ActiveTaskInfo | null) => {
+    if (!isTrustedSender(event.senderFrame?.url ?? '')) return;
     if (task === null) {
       callbacks.onSetActiveTask(null);
       return;
@@ -113,15 +143,30 @@ export function registerWindowIpc(
     });
   });
 
-  ipcMain.on(WINDOW_CHANNELS.setScreenBorder, (_event, active: boolean) => {
+  ipcMain.on(WINDOW_CHANNELS.setScreenBorder, (event, active: boolean) => {
+    if (!isTrustedSender(event.senderFrame?.url ?? '')) return;
     callbacks.onSetScreenBorder(Boolean(active));
   });
 
-  ipcMain.handle(WINDOW_CHANNELS.getActiveTask, () => callbacks.getActiveTask());
+  ipcMain.handle(WINDOW_CHANNELS.getActiveTask, (event) => {
+    if (!isTrustedSender(event.senderFrame?.url ?? '')) {
+      throw new Error('Untrusted renderer origin.');
+    }
+    return callbacks.getActiveTask();
+  });
 
-  ipcMain.handle(WINDOW_CHANNELS.isMaximized, () => mainWindow.isMaximized());
+  ipcMain.handle(WINDOW_CHANNELS.isMaximized, (event) => {
+    if (!isTrustedSender(event.senderFrame?.url ?? '')) {
+      throw new Error('Untrusted renderer origin.');
+    }
+    return mainWindow.isDestroyed() ? false : mainWindow.isMaximized();
+  });
 
-  ipcMain.handle(WINDOW_CHANNELS.selectWorkspaceFolder, async () => {
+  ipcMain.handle(WINDOW_CHANNELS.selectWorkspaceFolder, async (event) => {
+    if (!isTrustedSender(event.senderFrame?.url ?? '')) {
+      throw new Error('Untrusted renderer origin.');
+    }
+    if (mainWindow.isDestroyed()) return null;
     const result = await dialog.showOpenDialog(mainWindow, {
       title: 'Choose workspace folder',
       properties: ['openDirectory'],
@@ -141,6 +186,7 @@ export function registerWindowIpc(
     }
   };
 
+  activeMaximizedListener = notifyMaximized;
   mainWindow.on('maximize', notifyMaximized);
   mainWindow.on('unmaximize', notifyMaximized);
 }

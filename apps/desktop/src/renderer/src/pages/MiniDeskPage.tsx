@@ -69,11 +69,16 @@ export function MiniDeskPage() {
   useEffect(() => {
     const api = window.arsideskWindow;
     if (!api) return;
-    void api.getActiveTask().then((task) => {
-      if (task?.taskId) {
-        setActiveTaskId(task.taskId);
-      }
-    });
+    void api
+      .getActiveTask()
+      .then((task) => {
+        if (task?.taskId) {
+          setActiveTaskId(task.taskId);
+        }
+      })
+      .catch(() => {
+        // Ignore IPC lookup errors during window teardown
+      });
     return api.onActiveTaskChanged((task) => {
       if (task?.taskId) {
         setActiveTaskId(task.taskId);
@@ -93,7 +98,12 @@ export function MiniDeskPage() {
         const resp = await fetch(`${conn.baseUrl}/tasks/${activeTaskId}`, {
           headers: { Authorization: `Bearer ${conn.token}` },
         });
-        if (!resp.ok || cancelled) return;
+        if (!resp.ok) {
+          if (!cancelled && resp.status >= 500) {
+            timer = setTimeout(poll, 1000);
+          }
+          return;
+        }
         const data = (await resp.json()) as TaskStatusSnapshot;
         if (cancelled) return;
         setTaskState(data);
@@ -160,8 +170,6 @@ export function MiniDeskPage() {
       current_step: 'ArsiDesk is thinking...',
     });
 
-    window.arsideskWindow?.sendFromMini(trimmed);
-
     try {
       const conn = await window.arsideskAgent?.getConnection();
       if (!conn) {
@@ -208,6 +216,7 @@ export function MiniDeskPage() {
         taskId: data.task_id,
         instruction: trimmed,
       });
+      window.arsideskWindow?.sendFromMini(trimmed);
     } catch (err) {
       setTaskState({
         task_id: '',
@@ -222,34 +231,42 @@ export function MiniDeskPage() {
 
   const handleApproval = async (approved: boolean) => {
     if (!activeTaskId || !window.arsideskAgent) return;
-    const conn = await window.arsideskAgent.getConnection();
-    if (!conn) return;
-    const resp = await fetch(`${conn.baseUrl}/tasks/${activeTaskId}/approve`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${conn.token}`,
-      },
-      body: JSON.stringify({ approved }),
-    });
-    if (resp.ok) {
-      const data = (await resp.json()) as TaskStatusSnapshot;
-      setTaskState(data);
+    try {
+      const conn = await window.arsideskAgent.getConnection();
+      if (!conn) return;
+      const resp = await fetch(`${conn.baseUrl}/tasks/${activeTaskId}/approve`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${conn.token}`,
+        },
+        body: JSON.stringify({ approved }),
+      });
+      if (resp.ok) {
+        const data = (await resp.json()) as TaskStatusSnapshot;
+        setTaskState(data);
+      }
+    } catch {
+      // Keep mini desk responsive if agent request fails
     }
   };
 
   const handlePauseResume = async () => {
     if (!activeTaskId || !taskState || !window.arsideskAgent) return;
-    const conn = await window.arsideskAgent.getConnection();
-    if (!conn) return;
-    const endpoint = taskState.status === 'paused' ? 'resume' : 'pause';
-    const resp = await fetch(`${conn.baseUrl}/tasks/${activeTaskId}/${endpoint}`, {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${conn.token}` },
-    });
-    if (resp.ok) {
-      const data = (await resp.json()) as TaskStatusSnapshot;
-      setTaskState(data);
+    try {
+      const conn = await window.arsideskAgent.getConnection();
+      if (!conn) return;
+      const endpoint = taskState.status === 'paused' ? 'resume' : 'pause';
+      const resp = await fetch(`${conn.baseUrl}/tasks/${activeTaskId}/${endpoint}`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${conn.token}` },
+      });
+      if (resp.ok) {
+        const data = (await resp.json()) as TaskStatusSnapshot;
+        setTaskState(data);
+      }
+    } catch {
+      // Keep mini desk responsive if agent request fails
     }
   };
 
@@ -281,10 +298,6 @@ export function MiniDeskPage() {
   const activeModelLabel = activeSettings.model || activeSettings.provider || '';
   const isAwaitingApproval =
     taskState?.status === 'awaiting_approval' && Boolean(taskState.pending_approval);
-
-  useEffect(() => {
-    window.arsideskWindow?.setScreenBorderActive(isRunning || isAwaitingApproval);
-  }, [isRunning, isAwaitingApproval]);
   const approvalLabel = taskState?.pending_approval
     ? taskState.pending_approval.approval_prompt ||
       `Approve ${taskState.pending_approval.app}.${taskState.pending_approval.operation}?`
