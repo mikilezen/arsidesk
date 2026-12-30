@@ -29,7 +29,7 @@ class GeminiProvider(LLMProvider):
         max_retries: int | None = None,
         retry_delay: float = 1.0,
     ) -> None:
-        self.model = model or os.getenv("ARSIDESK_GEMINI_MODEL", "gemini-4-hydrogen")
+        self.model = model or os.getenv("ARSIDESK_GEMINI_MODEL", "gemini-helium")
         self._client = client
         self.temperature = temperature
         self.max_retries = (

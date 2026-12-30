@@ -402,7 +402,7 @@ class LiveVideoAgentLoop:
         frame_capture: FrameCapture | None = None,
         frame_interval_s: float = 0.5,
         model: str | None = None,
-        max_iterations: int = 25,
+        max_iterations: int = 250,
         client: Any | None = None,
         system_instruction: str = "",
         response_modalities: list[str] | None = None,

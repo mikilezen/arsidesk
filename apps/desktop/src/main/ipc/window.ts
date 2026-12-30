@@ -51,6 +51,10 @@ function isTrustedSender(senderUrl: string): boolean {
   );
 }
 
+function getSenderUrl(event: Electron.IpcMainEvent | Electron.IpcMainInvokeEvent): string {
+  return event.senderFrame?.url || event.sender.getURL() || '';
+}
+
 let activeMaximizedListener: (() => void) | null = null;
 
 export function registerWindowIpc(
@@ -77,14 +81,14 @@ export function registerWindowIpc(
   }
 
   ipcMain.on(WINDOW_CHANNELS.minimize, (event) => {
-    if (!isTrustedSender(event.senderFrame?.url ?? '')) return;
+    if (!isTrustedSender(getSenderUrl(event))) return;
     if (!mainWindow.isDestroyed()) {
       mainWindow.minimize();
     }
   });
 
   ipcMain.on(WINDOW_CHANNELS.toggleMaximize, (event) => {
-    if (!isTrustedSender(event.senderFrame?.url ?? '')) return;
+    if (!isTrustedSender(getSenderUrl(event))) return;
     if (mainWindow.isDestroyed()) return;
     if (mainWindow.isMaximized()) {
       mainWindow.unmaximize();
@@ -94,37 +98,37 @@ export function registerWindowIpc(
   });
 
   ipcMain.on(WINDOW_CHANNELS.close, (event) => {
-    if (!isTrustedSender(event.senderFrame?.url ?? '')) return;
+    if (!isTrustedSender(getSenderUrl(event))) return;
     if (!mainWindow.isDestroyed()) {
       mainWindow.close();
     }
   });
 
   ipcMain.on(WINDOW_CHANNELS.enterMiniDesk, (event) => {
-    if (!isTrustedSender(event.senderFrame?.url ?? '')) return;
+    if (!isTrustedSender(getSenderUrl(event))) return;
     callbacks.onEnterMiniDesk();
   });
 
   ipcMain.on(WINDOW_CHANNELS.restoreMain, (event) => {
-    if (!isTrustedSender(event.senderFrame?.url ?? '')) return;
+    if (!isTrustedSender(getSenderUrl(event))) return;
     callbacks.onRestoreMain();
   });
 
   ipcMain.on(WINDOW_CHANNELS.miniSend, (event, text: string) => {
-    if (!isTrustedSender(event.senderFrame?.url ?? '')) return;
+    if (!isTrustedSender(getSenderUrl(event))) return;
     const clean = sanitizeText(text);
     if (!clean) return;
     callbacks.onMiniSend(clean);
   });
 
   ipcMain.on(WINDOW_CHANNELS.resizeMiniDesk, (event, height: number) => {
-    if (!isTrustedSender(event.senderFrame?.url ?? '')) return;
+    if (!isTrustedSender(getSenderUrl(event))) return;
     if (typeof height !== 'number' || !Number.isFinite(height)) return;
     callbacks.onResizeMiniDesk(height);
   });
 
   ipcMain.on(WINDOW_CHANNELS.setActiveTask, (event, task: ActiveTaskInfo | null) => {
-    if (!isTrustedSender(event.senderFrame?.url ?? '')) return;
+    if (!isTrustedSender(getSenderUrl(event))) return;
     if (task === null) {
       callbacks.onSetActiveTask(null);
       return;
@@ -144,26 +148,26 @@ export function registerWindowIpc(
   });
 
   ipcMain.on(WINDOW_CHANNELS.setScreenBorder, (event, active: boolean) => {
-    if (!isTrustedSender(event.senderFrame?.url ?? '')) return;
+    if (!isTrustedSender(getSenderUrl(event))) return;
     callbacks.onSetScreenBorder(Boolean(active));
   });
 
   ipcMain.handle(WINDOW_CHANNELS.getActiveTask, (event) => {
-    if (!isTrustedSender(event.senderFrame?.url ?? '')) {
+    if (!isTrustedSender(getSenderUrl(event))) {
       throw new Error('Untrusted renderer origin.');
     }
     return callbacks.getActiveTask();
   });
 
   ipcMain.handle(WINDOW_CHANNELS.isMaximized, (event) => {
-    if (!isTrustedSender(event.senderFrame?.url ?? '')) {
+    if (!isTrustedSender(getSenderUrl(event))) {
       throw new Error('Untrusted renderer origin.');
     }
     return mainWindow.isDestroyed() ? false : mainWindow.isMaximized();
   });
 
   ipcMain.handle(WINDOW_CHANNELS.selectWorkspaceFolder, async (event) => {
-    if (!isTrustedSender(event.senderFrame?.url ?? '')) {
+    if (!isTrustedSender(getSenderUrl(event))) {
       throw new Error('Untrusted renderer origin.');
     }
     if (mainWindow.isDestroyed()) return null;

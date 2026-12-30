@@ -117,6 +117,8 @@ class Recorder:
 
     # ------------------------------------------------------------ screenshots
     def capture(self) -> Any:
+        if not self.runner.config.capture_screenshots:
+            return None
         try:
             return self.runner.input.screenshot().convert("RGB")
         except Exception as exc:  # noqa: BLE001

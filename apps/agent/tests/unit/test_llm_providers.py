@@ -226,3 +226,116 @@ def test_nvidia_provider_non_streaming() -> None:
     assert captured["headers"]["Accept"] == "application/json"
     assert captured["json"]["stream"] is False
     assert action.operation == "type"
+
+
+def test_nvidia_provider_retries_read_timeout() -> None:
+    import httpx
+
+    calls = 0
+    payload = _sample_action_json()
+    sse_lines = [
+        f"data: {json.dumps({'choices': [{'delta': {'content': payload}}]})}".encode(),
+        b"data: [DONE]",
+    ]
+
+    class _FakeStreamResponse:
+        status_code = 200
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args: object) -> None:
+            return None
+
+        def raise_for_status(self) -> None:
+            return None
+
+        def iter_lines(self):
+            return iter(sse_lines)
+
+    class _FakeHttpClient:
+        def stream(self, method: str, url: str, **kwargs: Any):
+            nonlocal calls
+            calls += 1
+            if calls == 1:
+                raise httpx.ReadTimeout("The read operation timed out")
+            return _FakeStreamResponse()
+
+    provider = NvidiaProvider(
+        api_key="nvapi-test",
+        client=_FakeHttpClient(),
+        max_retries=2,
+        retry_delay=0.0,
+    )
+    action = provider.propose_action(
+        instruction="Type Hello in Word",
+        observation={},
+        plan=[],
+        trace_events=[],
+        system_prompt="System",
+    )
+    assert calls == 2
+    assert action.app == "word"
+    assert action.operation == "type"
+
+
+def test_nvidia_provider_retry_exhaustion_raises_contextual_error() -> None:
+    import httpx
+    import pytest
+
+    calls = 0
+
+    class _AlwaysTimeoutClient:
+        def stream(self, method: str, url: str, **kwargs: Any):
+            nonlocal calls
+            calls += 1
+            raise httpx.ReadTimeout("The read operation timed out")
+
+    provider = NvidiaProvider(
+        api_key="nvapi-test",
+        model="test/model",
+        client=_AlwaysTimeoutClient(),
+        timeout=12.0,
+        max_retries=1,
+        retry_delay=0.0,
+    )
+    with pytest.raises(RuntimeError, match="test/model.*2 attempt\\(s\\).*timeout=12.0s") as exc_info:
+        provider.propose_action(
+            instruction="Type Hello in Word",
+            observation={},
+            plan=[],
+            trace_events=[],
+            system_prompt="System",
+        )
+    assert calls == 2
+    assert isinstance(exc_info.value.__cause__, httpx.ReadTimeout)
+
+
+def test_nvidia_provider_clamps_negative_max_retries() -> None:
+    import httpx
+    import pytest
+
+    calls = 0
+
+    class _AlwaysTimeoutClient:
+        def stream(self, method: str, url: str, **kwargs: Any):
+            nonlocal calls
+            calls += 1
+            raise httpx.ReadTimeout("timed out")
+
+    provider = NvidiaProvider(
+        api_key="nvapi-test",
+        client=_AlwaysTimeoutClient(),
+        max_retries=-3,
+        retry_delay=0.0,
+    )
+    assert provider.max_retries == 0
+    with pytest.raises(RuntimeError, match="1 attempt\\(s\\)"):
+        provider.propose_action(
+            instruction="Type Hello",
+            observation={},
+            plan=[],
+            trace_events=[],
+            system_prompt="System",
+        )
+    assert calls == 1

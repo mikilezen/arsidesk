@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import time
 from typing import Any
 
 import httpx
@@ -34,6 +35,8 @@ class NvidiaProvider(LLMProvider):
         seed: int = 0,
         stream: bool = True,
         timeout: float | None = None,
+        max_retries: int | None = None,
+        retry_delay: float = 1.0,
     ) -> None:
         self.model = model or os.getenv("ARSIDESK_NVIDIA_MODEL", "minimaxai/minimax-m3.1-flash")
         self._api_key = api_key
@@ -48,6 +51,13 @@ class NvidiaProvider(LLMProvider):
         self.seed = seed
         self.stream = stream
         self.timeout = timeout if timeout is not None else float(os.getenv("ARSIDESK_LLM_TIMEOUT", "60"))
+        self.max_retries = max(
+            0,
+            max_retries
+            if max_retries is not None
+            else int(os.getenv("ARSIDESK_NVIDIA_MAX_RETRIES", "2")),
+        )
+        self.retry_delay = retry_delay
 
     @property
     def api_key(self) -> str:
@@ -115,39 +125,59 @@ class NvidiaProvider(LLMProvider):
             "top_p": self.top_p,
         }
 
-        if self._client is not None:
-            if self.stream and hasattr(self._client, "stream"):
-                with self._client.stream("POST", self.invoke_url, headers=headers, json=payload) as response:
-                    if getattr(response, "status_code", 200) >= 400:
-                        raise RuntimeError(
-                            f"NVIDIA API {response.status_code}: {getattr(response, 'text', '')[:300]}"
-                        )
-                    response.raise_for_status()
+        def _send_once() -> ProposedAction:
+            if self._client is not None:
+                if self.stream and hasattr(self._client, "stream"):
+                    with self._client.stream("POST", self.invoke_url, headers=headers, json=payload) as response:
+                        if getattr(response, "status_code", 200) >= 400:
+                            raise RuntimeError(
+                                f"NVIDIA API {response.status_code}: {getattr(response, 'text', '')[:300]}"
+                            )
+                        response.raise_for_status()
+                        return parse_proposed_action(self._collect_stream(response))
+                response = self._client.post(self.invoke_url, headers=headers, json=payload)
+                if getattr(response, "status_code", 200) >= 400:
+                    raise RuntimeError(
+                        f"NVIDIA API {response.status_code}: {getattr(response, 'text', '')[:300]}"
+                    )
+                response.raise_for_status()
+                if self.stream:
                     return parse_proposed_action(self._collect_stream(response))
-            response = self._client.post(self.invoke_url, headers=headers, json=payload)
-            if getattr(response, "status_code", 200) >= 400:
-                raise RuntimeError(
-                    f"NVIDIA API {response.status_code}: {getattr(response, 'text', '')[:300]}"
-                )
-            response.raise_for_status()
-            if self.stream:
-                return parse_proposed_action(self._collect_stream(response))
-            data = response.json()
-            content = data["choices"][0]["message"]["content"]
-            return parse_proposed_action(content or "")
+                data = response.json()
+                content = data["choices"][0]["message"]["content"]
+                return parse_proposed_action(content or "")
 
-        with httpx.Client(timeout=self.timeout) as client:
-            if self.stream:
-                with client.stream("POST", self.invoke_url, headers=headers, json=payload) as response:
-                    if response.status_code >= 400:
-                        body = response.read().decode("utf-8", errors="replace")
-                        raise RuntimeError(f"NVIDIA API {response.status_code}: {body[:300]}")
-                    response.raise_for_status()
-                    return parse_proposed_action(self._collect_stream(response))
-            response = client.post(self.invoke_url, headers=headers, json=payload)
-            if response.status_code >= 400:
-                raise RuntimeError(f"NVIDIA API {response.status_code}: {response.text[:300]}")
-            response.raise_for_status()
-            data = response.json()
-            content = data["choices"][0]["message"]["content"]
-            return parse_proposed_action(content or "")
+            http_timeout = httpx.Timeout(
+                connect=min(15.0, self.timeout),
+                read=self.timeout,
+                write=min(30.0, self.timeout),
+                pool=min(15.0, self.timeout),
+            )
+            with httpx.Client(timeout=http_timeout) as client:
+                if self.stream:
+                    with client.stream("POST", self.invoke_url, headers=headers, json=payload) as response:
+                        if response.status_code >= 400:
+                            body = response.read().decode("utf-8", errors="replace")
+                            raise RuntimeError(f"NVIDIA API {response.status_code}: {body[:300]}")
+                        response.raise_for_status()
+                        return parse_proposed_action(self._collect_stream(response))
+                response = client.post(self.invoke_url, headers=headers, json=payload)
+                if response.status_code >= 400:
+                    raise RuntimeError(f"NVIDIA API {response.status_code}: {response.text[:300]}")
+                response.raise_for_status()
+                data = response.json()
+                content = data["choices"][0]["message"]["content"]
+                return parse_proposed_action(content or "")
+
+        for attempt in range(self.max_retries + 1):
+            try:
+                return _send_once()
+            except (httpx.TimeoutException, httpx.TransportError) as exc:
+                if attempt >= self.max_retries:
+                    raise RuntimeError(
+                        f"NVIDIA API request to '{self.model}' failed after {attempt + 1} "
+                        f"attempt(s) (timeout={self.timeout}s): {exc}"
+                    ) from exc
+                time.sleep(self.retry_delay * (2**attempt))
+
+        raise RuntimeError("Unreachable: NVIDIA retry loop exited without returning or raising.")

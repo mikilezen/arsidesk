@@ -153,7 +153,6 @@ export function createMainWindow(): BrowserWindow {
     minHeight: 640,
     show: false,
     frame: false,
-    thickFrame: false,
     hasShadow: false,
     roundedCorners: false,
     autoHideMenuBar: true,

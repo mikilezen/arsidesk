@@ -84,7 +84,7 @@ class TaskCreateRequest(BaseModel):
     fallback_providers: list[str] = Field(default_factory=list, max_length=5)
     authorized_scope: list[str] = Field(default_factory=list, max_length=50)
     plan: list[str] = Field(default_factory=list, max_length=50)
-    max_iterations: int = Field(default=20, ge=1, le=100)
+    max_iterations: int = Field(default=50, ge=1, le=100)
     allow_replace_delete: bool = False
     observe_timeout: float = Field(default=15.0, gt=0.0, le=120.0)
     enable_vision_fallback: bool = False
